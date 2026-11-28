@@ -1,7 +1,7 @@
 import XCTest
 
 @MainActor
-final class SwiftUI_SotkaAppUITests: XCTestCase {
+final class SwiftUISotkaAppUITests: XCTestCase {
     private var app: XCUIApplication!
 
     override func setUp() async throws {
@@ -46,7 +46,7 @@ final class SwiftUI_SotkaAppUITests: XCTestCase {
     }
 }
 
-private extension SwiftUI_SotkaAppUITests {
+private extension SwiftUISotkaAppUITests {
     var tabbar: XCUIElement {
         app.tabBars.firstMatch
     }

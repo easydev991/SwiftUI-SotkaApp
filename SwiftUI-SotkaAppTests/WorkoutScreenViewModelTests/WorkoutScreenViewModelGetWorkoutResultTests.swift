@@ -33,12 +33,10 @@ extension WorkoutScreenViewModelTests {
             viewModel.workoutStartTime = startTime
             viewModel.totalRestTime = 60
 
-            for _ in 0 ..< viewModel.stepStates.count {
-                if viewModel.currentStepIndex < viewModel.stepStates.count {
-                    viewModel.completeCurrentStep(appSettings: appSettings)
-                    if viewModel.showTimer {
-                        viewModel.handleTimerFinish(force: false, appSettings: appSettings)
-                    }
+            for _ in 0 ..< viewModel.stepStates.count where viewModel.currentStepIndex < viewModel.stepStates.count {
+                viewModel.completeCurrentStep(appSettings: appSettings)
+                if viewModel.showTimer {
+                    viewModel.handleTimerFinish(force: false, appSettings: appSettings)
                 }
             }
 
@@ -131,12 +129,10 @@ extension WorkoutScreenViewModelTests {
                 restTime: 60
             )
 
-            for _ in 0 ..< viewModel.stepStates.count {
-                if viewModel.currentStepIndex < viewModel.stepStates.count {
-                    viewModel.completeCurrentStep(appSettings: appSettings)
-                    if viewModel.showTimer {
-                        viewModel.handleTimerFinish(force: false, appSettings: appSettings)
-                    }
+            for _ in 0 ..< viewModel.stepStates.count where viewModel.currentStepIndex < viewModel.stepStates.count {
+                viewModel.completeCurrentStep(appSettings: appSettings)
+                if viewModel.showTimer {
+                    viewModel.handleTimerFinish(force: false, appSettings: appSettings)
                 }
             }
 
@@ -166,12 +162,10 @@ extension WorkoutScreenViewModelTests {
             viewModel.workoutStartTime = nil
             viewModel.totalRestTime = 60
 
-            for _ in 0 ..< viewModel.stepStates.count {
-                if viewModel.currentStepIndex < viewModel.stepStates.count {
-                    viewModel.completeCurrentStep(appSettings: appSettings)
-                    if viewModel.showTimer {
-                        viewModel.handleTimerFinish(force: false, appSettings: appSettings)
-                    }
+            for _ in 0 ..< viewModel.stepStates.count where viewModel.currentStepIndex < viewModel.stepStates.count {
+                viewModel.completeCurrentStep(appSettings: appSettings)
+                if viewModel.showTimer {
+                    viewModel.handleTimerFinish(force: false, appSettings: appSettings)
                 }
             }
 
@@ -199,12 +193,10 @@ extension WorkoutScreenViewModelTests {
                 restTime: 60
             )
 
-            for _ in 0 ..< viewModel.stepStates.count {
-                if viewModel.currentStepIndex < viewModel.stepStates.count {
-                    viewModel.completeCurrentStep(appSettings: appSettings)
-                    if viewModel.showTimer {
-                        viewModel.handleTimerFinish(force: false, appSettings: appSettings)
-                    }
+            for _ in 0 ..< viewModel.stepStates.count where viewModel.currentStepIndex < viewModel.stepStates.count {
+                viewModel.completeCurrentStep(appSettings: appSettings)
+                if viewModel.showTimer {
+                    viewModel.handleTimerFinish(force: false, appSettings: appSettings)
                 }
             }
 
@@ -476,12 +468,10 @@ extension WorkoutScreenViewModelTests {
             )
 
             // Завершаем все этапы тренировки
-            for _ in 0 ..< viewModel.stepStates.count {
-                if viewModel.currentStepIndex < viewModel.stepStates.count {
-                    viewModel.completeCurrentStep(appSettings: appSettings)
-                    if viewModel.showTimer {
-                        viewModel.handleTimerFinish(force: false, appSettings: appSettings)
-                    }
+            for _ in 0 ..< viewModel.stepStates.count where viewModel.currentStepIndex < viewModel.stepStates.count {
+                viewModel.completeCurrentStep(appSettings: appSettings)
+                if viewModel.showTimer {
+                    viewModel.handleTimerFinish(force: false, appSettings: appSettings)
                 }
             }
 
@@ -550,12 +540,10 @@ extension WorkoutScreenViewModelTests {
             )
 
             // Завершаем все этапы тренировки
-            for _ in 0 ..< viewModel.stepStates.count {
-                if viewModel.currentStepIndex < viewModel.stepStates.count {
-                    viewModel.completeCurrentStep(appSettings: appSettings)
-                    if viewModel.showTimer {
-                        viewModel.handleTimerFinish(force: false, appSettings: appSettings)
-                    }
+            for _ in 0 ..< viewModel.stepStates.count where viewModel.currentStepIndex < viewModel.stepStates.count {
+                viewModel.completeCurrentStep(appSettings: appSettings)
+                if viewModel.showTimer {
+                    viewModel.handleTimerFinish(force: false, appSettings: appSettings)
                 }
             }
 

@@ -17,7 +17,13 @@ enum PreviewModelContainer {
             ]
         )
         let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
-        let container = try! ModelContainer(for: schema, configurations: config)
+        let container: ModelContainer
+        do {
+            container = try ModelContainer(for: schema, configurations: config)
+        } catch {
+            // Preview-контейнер обязателен для превью — без него рендер невозможен
+            fatalError("Failed to create preview ModelContainer: \(error)")
+        }
         container.mainContext.insert(user)
 
         // Создаем активности после вставки user в контекст

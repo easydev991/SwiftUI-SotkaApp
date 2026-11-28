@@ -25,7 +25,7 @@ extension WorkoutProgramCreator {
         activity.shouldDelete = false
         activity.comment = comment
 
-        let activityTrainings = trainings.enumerated().map { _, training in
+        let activityTrainings = trainings.map { training in
             DayActivityTraining(from: training, dayActivity: nil)
         }
         activity.trainings = activityTrainings

@@ -23,12 +23,10 @@ struct WorkoutViewModelFinishTests {
             restTime: 60
         )
 
-        for _ in 0 ..< viewModel.stepStates.count {
-            if viewModel.currentStep != nil {
-                viewModel.completeCurrentStep()
-                if viewModel.showTimer {
-                    viewModel.handleRestTimerFinish(force: false)
-                }
+        for _ in 0 ..< viewModel.stepStates.count where viewModel.currentStep != nil {
+            viewModel.completeCurrentStep()
+            if viewModel.showTimer {
+                viewModel.handleRestTimerFinish(force: false)
             }
         }
 
@@ -94,12 +92,10 @@ struct WorkoutViewModelFinishTests {
         )
 
         // Завершаем все этапы тренировки
-        for _ in 0 ..< viewModel.stepStates.count {
-            if viewModel.currentStep != nil {
-                viewModel.completeCurrentStep()
-                if viewModel.showTimer {
-                    viewModel.handleRestTimerFinish(force: false)
-                }
+        for _ in 0 ..< viewModel.stepStates.count where viewModel.currentStep != nil {
+            viewModel.completeCurrentStep()
+            if viewModel.showTimer {
+                viewModel.handleRestTimerFinish(force: false)
             }
         }
 

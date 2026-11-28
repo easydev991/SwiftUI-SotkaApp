@@ -97,7 +97,7 @@ Key `.swiftformat` settings applied by `make format`:
 - MVVM with `@Observable` view models/services.
 - Modular structure: `Screens`, `Services`, `Models`, `Extensions`, `PreviewContent`.
 - Dependency injection via SwiftUI `Environment` (services are `@Observable` classes) and init parameters.
-- Services are assembled in `SwiftUI_SotkaAppApp.init` and injected with `.environment(...)`.
+- Services are assembled in `SwiftUISotkaApp.init` and injected with `.environment(...)`.
 
 ## Imports, Types, and Concurrency
 

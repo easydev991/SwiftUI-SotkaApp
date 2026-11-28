@@ -24,7 +24,7 @@
 
 ## 3. Интеграция и DI
 
-- `AnalyticsService` создается в `SwiftUI_SotkaAppApp` и передается через `Environment` (`\.analyticsService`).
+- `AnalyticsService` создается в `SwiftUISotkaApp` и передается через `Environment` (`\.analyticsService`).
 - В `View` используется `@Environment(\.analyticsService)`.
 - Для открытия экранов используется `View.trackScreen(...)`.
 - Для сервисов/VM аналитика передается через инъекцию (`init(analytics:)` или `setAnalytics(...)`).

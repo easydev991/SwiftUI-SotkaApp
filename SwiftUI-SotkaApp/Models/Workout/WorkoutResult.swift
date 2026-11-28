@@ -7,9 +7,9 @@ struct WorkoutResult: Equatable, Codable {
     /// Длительность тренировки в секундах (nil, если время начала не было засечено)
     let duration: Int?
     /// Дата начала тренировки (nil, если не зафиксирована) — для записи в HealthKit
-    var startDate: Date? = nil
+    var startDate: Date?
     /// Дата завершения тренировки — момент формирования результата (nil, если не зафиксирована)
-    var endDate: Date? = nil
+    var endDate: Date?
     /// Признак прерванной тренировки (путь «Стоп»)
     var isInterrupted = false
 

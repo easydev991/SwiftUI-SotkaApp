@@ -100,8 +100,7 @@ private extension HomeActivitySectionView {
                     .frame(maxHeight: 80)
                     .overlay {
                         activityType.image
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
+                            .resizable().scaledToFit()
                             .frame(width: 40, height: 40)
                             .foregroundStyle(.white)
                     }

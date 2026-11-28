@@ -58,7 +58,7 @@ struct ReviewManagerTests {
     private func makeSUT(
         attemptedMilestones: [ReviewMilestone] = [],
         completedWorkoutCount: Int = 0
-    ) throws -> (ReviewManager, ReviewStorage, WorkoutCompletionsCounter, ModelContainer) {
+    ) throws -> (ReviewManager, ReviewStorage, ModelContainer) {
         let userDefaults = try MockUserDefaults.create()
         userDefaults.set(attemptedMilestones.map(\.rawValue), forKey: ReviewStorage.attemptedMilestones)
         let store = ReviewStorage(userDefaults: userDefaults)
@@ -72,14 +72,14 @@ struct ReviewManagerTests {
             completionsCounter: counter,
             currentUserIdProvider: { 1 }
         )
-        return (manager, store, counter, container)
+        return (manager, store, container)
     }
 
     // MARK: - Eligibility: milestone reached
 
     @Test("Выставляет pendingRequest при достижении milestone 1")
     func setsPendingOnFirstMilestone() async throws {
-        let (manager, _, _, _) = try makeSUT(completedWorkoutCount: 1)
+        let (manager, _, _) = try makeSUT(completedWorkoutCount: 1)
 
         await manager.workoutCompletedSuccessfully(
             hadRecentError: false
@@ -91,7 +91,7 @@ struct ReviewManagerTests {
 
     @Test("Выставляет pendingRequest при достижении milestone 10")
     func setsPendingOnTenthMilestone() async throws {
-        let (manager, _, _, _) = try makeSUT(completedWorkoutCount: 10)
+        let (manager, _, _) = try makeSUT(completedWorkoutCount: 10)
 
         await manager.workoutCompletedSuccessfully(
             hadRecentError: false
@@ -103,7 +103,7 @@ struct ReviewManagerTests {
 
     @Test("Выставляет pendingRequest при достижении milestone 30")
     func setsPendingOnThirtiethMilestone() async throws {
-        let (manager, _, _, _) = try makeSUT(completedWorkoutCount: 30)
+        let (manager, _, _) = try makeSUT(completedWorkoutCount: 30)
 
         await manager.workoutCompletedSuccessfully(
             hadRecentError: false
@@ -115,7 +115,7 @@ struct ReviewManagerTests {
 
     @Test("Не выставляет pendingRequest для count=0")
     func noPendingForZeroCount() async throws {
-        let (manager, _, _, _) = try makeSUT(completedWorkoutCount: 0)
+        let (manager, _, _) = try makeSUT(completedWorkoutCount: 0)
 
         await manager.workoutCompletedSuccessfully(
             hadRecentError: false
@@ -126,7 +126,7 @@ struct ReviewManagerTests {
 
     @Test("Выставляет pendingRequest=.first для count в диапазоне 1-9")
     func pendingFirstForCount1to9() async throws {
-        let (manager, _, _, _) = try makeSUT(completedWorkoutCount: 5)
+        let (manager, _, _) = try makeSUT(completedWorkoutCount: 5)
 
         await manager.workoutCompletedSuccessfully(
             hadRecentError: false
@@ -137,7 +137,7 @@ struct ReviewManagerTests {
 
     @Test("Выставляет pendingRequest=.tenth для count в диапазоне 10-29")
     func pendingTenthForCount10to29() async throws {
-        let (manager, _, _, _) = try makeSUT(completedWorkoutCount: 11)
+        let (manager, _, _) = try makeSUT(completedWorkoutCount: 11)
 
         await manager.workoutCompletedSuccessfully(
             hadRecentError: false
@@ -150,7 +150,7 @@ struct ReviewManagerTests {
 
     @Test("Не выставляет pendingRequest если milestone уже attempted")
     func noPendingForAlreadyAttemptedMilestone() async throws {
-        let (manager, _, _, _) = try makeSUT(
+        let (manager, _, _) = try makeSUT(
             attemptedMilestones: [.first],
             completedWorkoutCount: 1
         )
@@ -166,7 +166,7 @@ struct ReviewManagerTests {
 
     @Test("Не выставляет pendingRequest повторно в текущей сессии")
     func noPendingTwiceInSameSession() async throws {
-        let (manager, _, _, container) = try makeSUT(completedWorkoutCount: 1)
+        let (manager, _, container) = try makeSUT(completedWorkoutCount: 1)
 
         await manager.workoutCompletedSuccessfully(
             hadRecentError: false
@@ -186,7 +186,7 @@ struct ReviewManagerTests {
 
     @Test("Не выставляет pendingRequest при hadRecentError = true")
     func noPendingWhenRecentError() async throws {
-        let (manager, _, _, _) = try makeSUT(completedWorkoutCount: 1)
+        let (manager, _, _) = try makeSUT(completedWorkoutCount: 1)
 
         await manager.workoutCompletedSuccessfully(
             hadRecentError: true
@@ -199,7 +199,7 @@ struct ReviewManagerTests {
 
     @Test("markConsumed сбрасывает pendingRequest и сохраняет attempt")
     func markConsumedClearsPendingAndSavesAttempt() async throws {
-        let (manager, store, _, _) = try makeSUT(completedWorkoutCount: 1)
+        let (manager, store, _) = try makeSUT(completedWorkoutCount: 1)
 
         await manager.workoutCompletedSuccessfully(
             hadRecentError: false
@@ -215,14 +215,14 @@ struct ReviewManagerTests {
 
     @Test("markConsumed без pendingRequest не падает")
     func markConsumedWhenNoPendingDoesNotCrash() throws {
-        let (manager, _, _, _) = try makeSUT(completedWorkoutCount: 0)
+        let (manager, _, _) = try makeSUT(completedWorkoutCount: 0)
         manager.markConsumed()
         #expect(manager.pendingRequest == nil)
     }
 
     @Test("pendingRequest выставляется только один раз за сессию даже после markConsumed")
     func pendingOnlyOncePerSessionEvenAfterConsumed() async throws {
-        let (manager, _, _, container) = try makeSUT(completedWorkoutCount: 1)
+        let (manager, _, container) = try makeSUT(completedWorkoutCount: 1)
 
         await manager.workoutCompletedSuccessfully(
             hadRecentError: false
@@ -239,7 +239,7 @@ struct ReviewManagerTests {
 
     @Test("Не зависит от факта реального показа prompt — markConsumed сохраняет attempt")
     func doesNotDependOnActualPromptDisplay() async throws {
-        let (manager, store, _, _) = try makeSUT(completedWorkoutCount: 1)
+        let (manager, store, _) = try makeSUT(completedWorkoutCount: 1)
 
         await manager.workoutCompletedSuccessfully(
             hadRecentError: false
@@ -251,7 +251,7 @@ struct ReviewManagerTests {
 
     @Test("reset очищает pendingRequest и разрешает повторный review в новой сессии")
     func resetClearsStateAndAllowsNewSession() async throws {
-        let (manager, store, _, container) = try makeSUT(completedWorkoutCount: 1)
+        let (manager, store, container) = try makeSUT(completedWorkoutCount: 1)
 
         await manager.workoutCompletedSuccessfully(
             hadRecentError: false

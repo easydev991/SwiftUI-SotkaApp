@@ -60,7 +60,7 @@ struct ImageAssetManagerTests {
         // Проверяем, что содержимое изменилось (файл теперь содержит данные изображения, а не текст)
         let data = try Data(contentsOf: destinationURL)
         #expect(data.count > 0)
-        let originalData = try #require("test content".data(using: .utf8))
+        let originalData = Data("test content".utf8)
         #expect(data.count != originalData.count)
 
         // Очистка после теста

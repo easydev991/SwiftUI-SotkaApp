@@ -1,6 +1,14 @@
 import Foundation
 @testable import SotkaWatch_Watch_App
 
+struct SentWorkoutResult {
+    let day: Int
+    let result: WorkoutResult
+    let executionType: ExerciseExecutionType
+    let trainings: [WorkoutPreviewTraining]
+    let comment: String?
+}
+
 /// Мок для WatchConnectivityService для тестирования
 @MainActor
 final class MockWatchConnectivityService: WatchConnectivityServiceProtocol {
@@ -20,13 +28,7 @@ final class MockWatchConnectivityService: WatchConnectivityServiceProtocol {
     var requestCurrentActivityDelay: UInt64 = 0
     private(set) var requestedCurrentActivityCallCount = 0
     private(set) var requestedWorkoutDataDay: Int?
-    private(set) var sentWorkoutResult: (
-        day: Int,
-        result: WorkoutResult,
-        executionType: ExerciseExecutionType,
-        trainings: [WorkoutPreviewTraining],
-        comment: String?
-    )?
+    private(set) var sentWorkoutResult: SentWorkoutResult?
     private(set) var deletedActivityDay: Int?
 
     func sendActivityType(day: Int, activityType: DayActivityType) async throws {
@@ -69,7 +71,13 @@ final class MockWatchConnectivityService: WatchConnectivityServiceProtocol {
         trainings: [WorkoutPreviewTraining],
         comment: String?
     ) async throws {
-        sentWorkoutResult = (day, result, executionType, trainings, comment)
+        sentWorkoutResult = SentWorkoutResult(
+            day: day,
+            result: result,
+            executionType: executionType,
+            trainings: trainings,
+            comment: comment
+        )
         if !shouldSucceed {
             throw mockError ?? WatchConnectivityError.sessionUnavailable
         }

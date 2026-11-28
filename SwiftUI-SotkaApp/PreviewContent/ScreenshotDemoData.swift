@@ -3,6 +3,13 @@ import Foundation
 import SwiftData
 
 enum ScreenshotDemoData {
+    private struct DemoExercise {
+        let id: String
+        let name: String
+        let imageId: Int
+        let dayOffset: Int
+    }
+
     static func setup(context: ModelContext) {
         // Делаем seed детерминированным: очищаем предыдущие данные пользователей
         // (каскадно удаляются связанные активности/упражнения/прогресс), чтобы UITest
@@ -106,17 +113,17 @@ enum ScreenshotDemoData {
         context.insert(progress)
 
         // 3 демо-упражнения
-        let demoExercises: [(id: String, name: String, imageId: Int, dayOffset: Int)] = [
-            ("demo-exercise-1", String(localized: .demoExerciseClapPushUps), 0, -5),
-            ("demo-exercise-2", String(localized: .demoExerciseBoxJumps), 2, -3),
-            ("demo-exercise-3", String(localized: .demoExerciseBurpees), 11, -2)
+        let demoExercises: [DemoExercise] = [
+            DemoExercise(id: "demo-exercise-1", name: String(localized: .demoExerciseClapPushUps), imageId: 0, dayOffset: -5),
+            DemoExercise(id: "demo-exercise-2", name: String(localized: .demoExerciseBoxJumps), imageId: 2, dayOffset: -3),
+            DemoExercise(id: "demo-exercise-3", name: String(localized: .demoExerciseBurpees), imageId: 11, dayOffset: -2)
         ]
-        for (id, name, imageId, dayOffset) in demoExercises {
-            guard let exerciseDate = calendar.date(byAdding: .day, value: dayOffset, to: now) else { continue }
+        for demo in demoExercises {
+            guard let exerciseDate = calendar.date(byAdding: .day, value: demo.dayOffset, to: now) else { continue }
             let exercise = CustomExercise(
-                id: id,
-                name: name,
-                imageId: imageId,
+                id: demo.id,
+                name: demo.name,
+                imageId: demo.imageId,
                 createDate: exerciseDate,
                 modifyDate: exerciseDate,
                 user: user

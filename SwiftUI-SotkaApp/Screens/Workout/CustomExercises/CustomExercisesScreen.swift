@@ -57,8 +57,7 @@ private extension CustomExercisesScreen {
             NavigationLink(destination: CustomExerciseScreen(exercise: exercise)) {
                 HStack {
                     exercise.image
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
+                        .resizable().scaledToFit()
                         .frame(width: 36, height: 36)
                     Text(exercise.name)
                         .frame(maxWidth: .infinity, alignment: .leading)

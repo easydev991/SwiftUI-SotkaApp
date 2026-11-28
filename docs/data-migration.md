@@ -6,7 +6,7 @@
 
 Текущее состояние проекта:
 
-- используется явная схема `Schema([...])` в `SwiftUI_SotkaAppApp.swift`;
+- используется явная схема `Schema([...])` в `SwiftUISotkaAppApp.swift`;
 - добавлены миграционные тесты на открытие legacy-store и идемпотентное повторное открытие контейнера;
 - для текущих изменений применяется lightweight-подход;
 - `VersionedSchema/SchemaMigrationPlan` пока не внедрены (отложенная задача).
@@ -15,7 +15,7 @@
 
 При создании новой модели SwiftData:
 
-1. **Добавить модель в схему** в `SwiftUI_SotkaAppApp.swift`:
+1. **Добавить модель в схему** в `SwiftUISotkaAppApp.swift`:
 
    ```swift
    let schema = Schema(

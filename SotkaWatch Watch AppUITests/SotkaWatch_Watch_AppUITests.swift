@@ -1,7 +1,7 @@
 import XCTest
 
 @MainActor
-final class SotkaWatch_Watch_AppUITests: XCTestCase {
+final class SotkaWatchAppUITests: XCTestCase {
     private var app: XCUIApplication!
 
     override func setUp() async throws {
@@ -41,7 +41,7 @@ final class SotkaWatch_Watch_AppUITests: XCTestCase {
     }
 }
 
-private extension SotkaWatch_Watch_AppUITests {
+private extension SotkaWatchAppUITests {
     var editActivityButton: XCUIElement {
         app.buttons["SelectedActivityView.editButton"].firstMatch
     }

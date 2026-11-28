@@ -217,31 +217,29 @@ struct InfopostResourceManager {
         for (imageName, actualExtension) in imageExtensionsMap {
             let possibleExtensions = ["jpg", "png", "jpeg", "gif"]
 
-            for oldExtension in possibleExtensions {
-                if oldExtension != actualExtension {
-                    let oldPattern = "src=\"img/\(imageName)\\.\(oldExtension)\""
-                    let newPattern = "src=\"img/\(imageName)\\.\(actualExtension)\""
+            for oldExtension in possibleExtensions where oldExtension != actualExtension {
+                let oldPattern = "src=\"img/\(imageName)\\.\(oldExtension)\""
+                let newPattern = "src=\"img/\(imageName)\\.\(actualExtension)\""
 
-                    if updatedHTML.contains(oldPattern) {
-                        updatedHTML = updatedHTML.replacingOccurrences(of: oldPattern, with: newPattern)
-                    } else {
-                        // Попробуем найти с помощью регулярного выражения
-                        do {
-                            let regexPattern = "src=\"img/\(imageName)\\.\(oldExtension)\""
-                            let regex = try NSRegularExpression(pattern: regexPattern)
-                            let matches = regex.matches(in: updatedHTML, range: NSRange(updatedHTML.startIndex..., in: updatedHTML))
+                if updatedHTML.contains(oldPattern) {
+                    updatedHTML = updatedHTML.replacingOccurrences(of: oldPattern, with: newPattern)
+                } else {
+                    // Попробуем найти с помощью регулярного выражения
+                    do {
+                        let regexPattern = "src=\"img/\(imageName)\\.\(oldExtension)\""
+                        let regex = try NSRegularExpression(pattern: regexPattern)
+                        let matches = regex.matches(in: updatedHTML, range: NSRange(updatedHTML.startIndex..., in: updatedHTML))
 
-                            if !matches.isEmpty {
-                                updatedHTML = regex.stringByReplacingMatches(
-                                    in: updatedHTML,
-                                    options: [],
-                                    range: NSRange(updatedHTML.startIndex..., in: updatedHTML),
-                                    withTemplate: newPattern
-                                )
-                            }
-                        } catch {
-                            logger.error("❌ Ошибка regex: \(error.localizedDescription)")
+                        if !matches.isEmpty {
+                            updatedHTML = regex.stringByReplacingMatches(
+                                in: updatedHTML,
+                                options: [],
+                                range: NSRange(updatedHTML.startIndex..., in: updatedHTML),
+                                withTemplate: newPattern
+                            )
                         }
+                    } catch {
+                        logger.error("❌ Ошибка regex: \(error.localizedDescription)")
                     }
                 }
             }

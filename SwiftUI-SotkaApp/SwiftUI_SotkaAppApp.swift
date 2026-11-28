@@ -7,11 +7,11 @@ import TipKit
 
 private let logger = Logger(
     subsystem: Bundle.main.bundleIdentifier ?? "SotkaApp",
-    category: String(describing: SwiftUI_SotkaAppApp.self)
+    category: String(describing: SwiftUISotkaApp.self)
 )
 
 @main
-struct SwiftUI_SotkaAppApp: App {
+struct SwiftUISotkaApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
     @Environment(\.scenePhase) private var scenePhase
     private let youtubeVideoService: YouTubeVideoService
@@ -183,7 +183,7 @@ struct SwiftUI_SotkaAppApp: App {
     }
 }
 
-private extension SwiftUI_SotkaAppApp {
+private extension SwiftUISotkaApp {
     /// Удаляет файлы хранилища SwiftData (sqlite + wal/shm журналы) перед пересозданием.
     static func deleteStoreFiles(at storeURL: URL) {
         let fileManager = FileManager.default
@@ -207,7 +207,7 @@ private extension SwiftUI_SotkaAppApp {
 }
 
 #if DEBUG
-private extension SwiftUI_SotkaAppApp {
+private extension SwiftUISotkaApp {
     static func createMockServices(modelContainer: ModelContainer) -> (
         statusManager: StatusManager,
         authHelper: AuthHelperImp

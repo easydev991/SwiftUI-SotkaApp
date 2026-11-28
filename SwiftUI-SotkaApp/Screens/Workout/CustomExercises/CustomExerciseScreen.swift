@@ -71,8 +71,7 @@ struct CustomExerciseScreen: View {
         VStack(alignment: .leading, spacing: 8) {
             makeSectionHeader(String(localized: .icon))
             exercise.image
-                .resizable()
-                .aspectRatio(contentMode: .fit)
+                .resizable().scaledToFit()
                 .frame(width: 64, height: 64)
                 .padding(16)
                 .clipShape(.rect(cornerRadius: 12))

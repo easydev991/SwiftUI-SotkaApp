@@ -29,7 +29,7 @@ extension AllWorkoutProgramCreatorTests {
             day: Int,
             count: Int?,
             plannedCount: Int?,
-            executionType: ExerciseExecutionType?,
+            executionType: ExerciseExecutionType? = nil,
             trainings: [DayActivityTraining] = [],
             user: User?,
             context: ModelContext

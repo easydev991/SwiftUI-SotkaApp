@@ -118,12 +118,10 @@ extension WorkoutScreenViewModelTests {
             )
 
             // Завершаем все этапы тренировки
-            for _ in 0 ..< workoutViewModel.stepStates.count {
-                if workoutViewModel.currentStepIndex < workoutViewModel.stepStates.count {
-                    workoutViewModel.completeCurrentStep(appSettings: appSettings)
-                    if workoutViewModel.showTimer {
-                        workoutViewModel.handleTimerFinish(force: false, appSettings: appSettings)
-                    }
+            for _ in 0 ..< workoutViewModel.stepStates.count where workoutViewModel.currentStepIndex < workoutViewModel.stepStates.count {
+                workoutViewModel.completeCurrentStep(appSettings: appSettings)
+                if workoutViewModel.showTimer {
+                    workoutViewModel.handleTimerFinish(force: false, appSettings: appSettings)
                 }
             }
 
