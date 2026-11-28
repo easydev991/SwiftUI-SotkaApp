@@ -76,7 +76,7 @@ private extension ProgressCalculator {
         let hasInfopost = user.readInfopostDays.contains(day)
 
         // Зеленый: активность + инфопост
-        if hasActivityForDay && hasInfopost {
+        if hasActivityForDay, hasInfopost {
             return .completed
         }
 
