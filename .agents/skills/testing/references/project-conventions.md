@@ -1,6 +1,6 @@
 # Конвенции тестирования из правил проекта
 
-Источники: `.agents/rules/test-driven-development.mdc`, `.agents/rules/safe-optional-unwrapping.mdc`, `AGENTS.md` (Test Strategy, Read-Only Mode, Hard Constraints).
+Источники: `.agents/rules/test-driven-development.md`, `.agents/rules/safe-optional-unwrapping.md`, `AGENTS.md` (Test Strategy, Read-Only Mode, Hard Constraints).
 
 ## TDD: Красный → Зелёный → Рефакторинг
 
@@ -12,7 +12,7 @@
 
 ## Опционалы: без force unwrap
 
-- `!` запрещён везде, включая тесты (`.agents/rules/safe-optional-unwrapping.mdc`).
+- `!` запрещён везде, включая тесты (`.agents/rules/safe-optional-unwrapping.md`).
 - В тестах единственный санкционированный способ разворота — `try #require(optionalValue)`.
 - В production-коде: `if let`, `guard let`, `??`, optional chaining — никогда `!`.
 

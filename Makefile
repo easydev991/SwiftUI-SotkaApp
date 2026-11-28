@@ -1,4 +1,4 @@
-.PHONY: help setup setup_hook setup_snapshot setup_fastlane setup_ssh setup_markdownlint setup_periphery update update_fastlane update_swiftformat update_readme_versions test_readme_versions test_scripts test_ui_preflight_script test_get_video_titles_script get_video_titles format screenshots ui_preflight_test_ui ui_preflight_screenshots upload_screenshots testflight fastlane increment_build build test test_ui test_watch scan_unused_code
+.PHONY: help setup setup_hook setup_snapshot setup_fastlane setup_ssh setup_markdownlint setup_periphery update update_fastlane update_swiftformat update_readme_versions test_readme_versions test_scripts test_ui_preflight_script test_get_video_titles_script get_video_titles format screenshots ui_preflight_test_ui ui_preflight_screenshots upload_screenshots testflight fastlane increment_build test_ui scan_unused_code
 
 # Цвета и шрифт
 YELLOW=\033[1;33m
@@ -19,7 +19,6 @@ SHELL := /bin/bash
 BUNDLE_EXEC := RBENV_VERSION=$(RUBY_VERSION) bundle exec
 UI_PREFLIGHT_SCRIPT := ./scripts/simulator_ui_preflight.sh
 IOS_SIM_DEST ?= platform=iOS Simulator,name=iPhone 17
-WATCH_SIM_DEST ?= platform=watchOS Simulator,name=Apple Watch Ultra 4 (49mm)
 TEST_DERIVED_DATA_PATH ?= /tmp/SwiftUI-SotkaApp-test-derived-data
 APP_BUNDLE_ID ?= com.oleg991.SwiftUI-SotkaApp
 UI_PREFLIGHT_PERMISSIONS ?= photos,microphone,media-library,motion
@@ -323,7 +322,7 @@ format:
 	@printf "$(GREEN)Форматирование Swift-кода завершено!$(RESET)\n"
 	@if command -v markdownlint >/dev/null 2>&1; then \
 		printf "$(YELLOW)Форматирование Markdown-файлов...$(RESET)\\n"; \
-		markdownlint --fix "**/*.md" ".agents/rules/*.mdc" && printf "$(GREEN_NORMAL)Markdown-файлы успешно отформатированы$(RESET)\\n"; \
+		markdownlint --fix "**/*.md" ".agents/rules/*.md" && printf "$(GREEN_NORMAL)Markdown-файлы успешно отформатированы$(RESET)\\n"; \
 	else \
 		echo "$(YELLOW)markdownlint-cli не установлен. Для установки: npm install -g markdownlint-cli$(RESET)"; \
 	fi
@@ -375,11 +374,7 @@ watch_screenshots:
 	$(BUNDLE_EXEC) fastlane watch_screenshots; \
 	'
 
-## build: Сборка проекта в терминале
-build:
-	xcodebuild -project SwiftUI-SotkaApp.xcodeproj -scheme SwiftUI-SotkaApp -sdk iphonesimulator -destination '$(IOS_SIM_DEST)' build
-
-## scan_unused_code: Запустить поиск неиспользуемого кода через Periphery (предварительно собери проект: make build или xcode MCP BuildProject)
+## scan_unused_code: Запустить поиск неиспользуемого кода через Periphery (предварительно собери проект: xcode MCP BuildProject)
 scan_unused_code:
 	@PERIPHERY=$$(command -v periphery 2>/dev/null || echo "$$HOME/.mint/bin/periphery"); \
 	if [ ! -x "$$PERIPHERY" ]; then \
@@ -389,46 +384,16 @@ scan_unused_code:
 	printf "$(YELLOW)Поиск неиспользуемого кода через Periphery...$(RESET)\n"; \
 	BUILD_DIR=$$(xcodebuild -project SwiftUI-SotkaApp.xcodeproj -scheme SwiftUI-SotkaApp -showBuildSettings 2>/dev/null | grep -m1 "^    BUILD_DIR = " | sed 's/^    BUILD_DIR = //'); \
 	if [ -z "$$BUILD_DIR" ]; then \
-		printf "$(RED)Не удалось определить BUILD_DIR. Собери проект: make build$(RESET)\n"; \
+		printf "$(RED)Не удалось определить BUILD_DIR. Собери проект: xcode MCP BuildProject$(RESET)\n"; \
 		exit 1; \
 	fi; \
 	INDEX_STORE="$$(dirname "$$(dirname "$$BUILD_DIR")")/Index.noindex/DataStore"; \
 	if [ ! -d "$$INDEX_STORE" ]; then \
 		printf "$(YELLOW)IndexStore не найден: $$INDEX_STORE$(RESET)\n"; \
-		printf "$(YELLOW)Собери проект: make build$(RESET)\n"; \
+		printf "$(YELLOW)Собери проект: xcode MCP BuildProject$(RESET)\n"; \
 		exit 1; \
 	fi; \
 	"$$PERIPHERY" scan --config .periphery.yml --skip-build --index-store-path "$$INDEX_STORE"
-
-## test: Запускает unit-тесты в терминале
-test:
-	xcodebuild -project SwiftUI-SotkaApp.xcodeproj \
-		-scheme SwiftUI-SotkaAppTests \
-		-resolvePackageDependencies
-	xcodebuild -project SwiftUI-SotkaApp.xcodeproj \
-		-scheme SwiftUI-SotkaAppTests \
-		-sdk iphonesimulator \
-		-destination '$(IOS_SIM_DEST)' \
-		-derivedDataPath '$(TEST_DERIVED_DATA_PATH)' \
-		build-for-testing -testPlan SwiftUI-SotkaAppTests
-	@WATCH_INFO_PLIST="$(TEST_DERIVED_DATA_PATH)/Build/Products/Debug-iphonesimulator/SwiftUI-SotkaApp.app/Watch/SotkaWatch Watch App.app/Info.plist"; \
-	if [ -f "$$WATCH_INFO_PLIST" ]; then \
-		/usr/libexec/PlistBuddy -c "Delete :UIDeviceFamily" "$$WATCH_INFO_PLIST" >/dev/null 2>&1 || true; \
-		/usr/libexec/PlistBuddy -c "Add :UIDeviceFamily array" "$$WATCH_INFO_PLIST"; \
-		/usr/libexec/PlistBuddy -c "Add :UIDeviceFamily:0 integer 4" "$$WATCH_INFO_PLIST"; \
-		/usr/libexec/PlistBuddy -c "Set :WKApplication true" "$$WATCH_INFO_PLIST" >/dev/null 2>&1 || \
-		/usr/libexec/PlistBuddy -c "Add :WKApplication bool true" "$$WATCH_INFO_PLIST"; \
-	fi
-	xcodebuild -project SwiftUI-SotkaApp.xcodeproj \
-		-scheme SwiftUI-SotkaAppTests \
-		-sdk iphonesimulator \
-		-destination '$(IOS_SIM_DEST)' \
-		-derivedDataPath '$(TEST_DERIVED_DATA_PATH)' \
-		test-without-building -testPlan SwiftUI-SotkaAppTests
-
-## test_watch: Запускает unit-тесты для Apple Watch в терминале
-test_watch:
-	xcodebuild -project SwiftUI-SotkaApp.xcodeproj -scheme "SotkaWatch Watch AppTests" -sdk watchsimulator -destination '$(WATCH_SIM_DEST)' test -testPlan "SotkaWatch-UnitTests"
 
 ## test_ui: Запускает UI-тесты iOS-приложения в терминале
 test_ui:

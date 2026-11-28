@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "instructions": [".agents/rules/*.mdc"],
+  "instructions": [".agents/rules/*.md"],
   "mcp": {
     "xcode": {
       "type": "local",

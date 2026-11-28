@@ -1,8 +1,3 @@
----
-description: Запрет force unwrap в Swift для SotkaApp
-alwaysApply: true
----
-
 # Безопасное извлечение опционалов
 
 - **Никогда не используй** `!` для извлечения опционалов — force unwrap приводит к крашам.

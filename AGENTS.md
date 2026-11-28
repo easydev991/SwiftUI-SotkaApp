@@ -16,26 +16,29 @@ Follow these repo-specific conventions and commands.
 
 ## Hard Constraints (do not violate)
 
-- Read-only mode is permanent: `AppConfiguration.isReadOnlyMode = true` — never re-enable network or auth.
+- Read-only mode is permanent: `AppConfiguration.isReadOnlyMode = true`. The server (`100.workout.su`) closed all social APIs; never re-enable network or auth flows. Offline login (`AuthHelper`) is the single sanctioned exception and is NOT a precedent for new auth/network flows.
 - Offline-first is mandatory: all data is persisted locally in SwiftData (no network layer).
 - Single-user model: one active user at a time; logout clears all user data.
 - No sync state in models: never add sync flags or server-sync semantics; `shouldDelete` stays a soft-delete flag only.
 
 ## Source of Truth for Rules
 
-- Primary contributor rules: `.github/CONTRIBUTING.md`.
-- Project rules: `.agents/rules/` (MDC files with `alwaysApply: true` contain mandatory conventions). These files auto-load into agent context via the root `opencode.json` → `instructions`.
+- Project rules: `.agents/rules/` (MDC files with `alwaysApply: true` contain mandatory conventions; auto-load into agent context via the root `opencode.json` → `instructions`).
+- Skills: `.agents/skills/` — load the relevant one before working in its area:
+  - `testing` — writing/running unit & watch tests, mocks, xcode MCP test workflow, manual mobile-mcp checks;
+  - `localization` / `logs-language` / `documentation` / `format_and_build` / `do_this_work_only` — per their descriptions;
+  - `openspec*` — spec-driven changes workflow.
+- Contributor guide: `.github/CONTRIBUTING.md`.
+- Feature docs in `docs/` (feature-map, workout screens, progress, calendar-extension, ui-tests-and-screenshots, deployment) — read the relevant one before major edits.
 
 ## Build/Lint/Format Commands
 
-- Primary path (preferred): use `xcode` MCP tools for build/test/run.
-- Fallback path: use Makefile commands only when MCP/plugin tools are unavailable.
+- Builds and tests — via **xcode MCP** (`BuildProject`, `RunAllTests`, `RunSomeTests` with `targetName` + `testIdentifier`). An MCP call error is NOT a reason for fallback — fix the command and retry. Do not run tests with shell `xcodebuild`.
+- In every xcode MCP call pass `workspaceIdentifier` explicitly — the `workspace-…` ID from `XcodeListWorkspaces`. Without it the call fails when several projects are open, and a guessed ID may switch schemes in another project.
 - `make setup` - Install all tools (Homebrew, rbenv, Ruby, bundler, fastlane, swiftformat, swiftlint).
 - `make format` - Format Swift code with swiftformat + markdown files with markdownlint.
 - swiftlint gates staged `*.swift` in the pre-commit hook (`--strict`): violations fail the commit — fix them (`swiftlint --fix <files>` or manually) and commit again; do not bypass the hook. Formatting rules are disabled in `.swiftlint.yml` on purpose (swiftformat owns formatting).
-- `make build` - Build iOS project for simulator from `IOS_SIM_DEST` (default: iPhone 17, latest installed iOS runtime) (fallback).
-- `make test` - Run all iOS unit tests (fallback).
-- `make test_watch` - Run all watchOS unit tests on simulator from `WATCH_SIM_DEST` (default: Apple Watch Ultra 4 (49mm), latest installed watchOS runtime) (fallback).
+- Watch tests run through xcode MCP too: switch scheme to `SotkaWatch Watch AppTests` (`XcodeSwitchScheme`, test plan `SotkaWatch-UnitTests`) and run via `RunSomeTests`/`RunAllTests`; only for watch-target changes.
 - `make testflight` - Build, sign and upload the current build to TestFlight via fastlane.
 - `make` output is condensed by rtk — use `rtk proxy <cmd>` to see full output instead of rerunning.
 
@@ -45,23 +48,9 @@ Follow these repo-specific conventions and commands.
 - After adding a capability (HealthKit, push, app groups, watch) to any target, re-run `match --force` for that bundle ID — profiles in the match repo are generated from the entitlements at match time and stay stale otherwise. Symptom: `Provisioning profile "match AppStore …" doesn't include the <capability> capability`.
 - App Store validation requires BOTH `NSHealthUpdateUsageDescription` and `NSHealthShareUsageDescription` in the watch app's Info.plist (even when the app only writes workouts). Set them via `INFOPLIST_KEY_*` build settings and localize in `InfoPlist.xcstrings`.
 
-## Read-Only Mode
+## Tests
 
-- The app is permanently in read-only mode: `AppConfiguration.isReadOnlyMode = true`.
-- The server (`100.workout.su`) closed all social APIs. Auth, sync, and network requests are unavailable.
-- All users behave as offline-only.
-- Do not re-enable network features or auth flows without explicit request.
-- Offline login (`AuthHelper`) is the single sanctioned exception and is NOT a precedent for new auth/network flows.
-
-## Test Strategy and Framework Conventions
-
-- Unit tests use Swift Testing (`import Testing`, `@Test`, `#expect`, `#require`).
-- UI tests use XCTest and launch app with argument `UITest`.
-- DEBUG-only UI-test bootstrapping in `SwiftUI_SotkaAppApp`: `ScreenshotDemoData` seed + offline login.
-- Prefer deterministic tests with in-memory `ModelContainer` for SwiftData.
-- Use mocks from `SwiftUI-SotkaAppTests/Mocks/` for service isolation.
-- TDD: Red-Green-Refactor cycle. Write tests before implementation.
-- Test run/report rules and gotchas: see `.agents/rules/test-execution.mdc`.
+All test conventions, frameworks, run workflow and gotchas live in the `testing` skill (`.agents/skills/testing/`) and in `.agents/rules/test-execution.md` + `test-driven-development.md` — load them, do not restate them here.
 
 ## Swift Style Rules (swiftformat)
 
@@ -124,21 +113,12 @@ Key `.swiftformat` settings applied by `make format`:
 
 ## Agent Workflow Checklist
 
-1. Read relevant docs in `docs/` before major edits.
+1. Read the relevant skill, rule and `docs/` doc before working in an area.
 2. Make smallest safe change set; avoid unrelated refactors.
-3. Run `xcode` MCP build+tests first; if unavailable, use Makefile commands.
+3. Build+test via xcode MCP (details above and in `testing` skill); an MCP call error — fix the command and retry, no fallback.
 4. Run `make format` after code changes.
-5. For broad changes, run full test plans.
-6. If touching UI test flows, validate launch argument `UITest` assumptions.
 
 ## Practical File Pointers
 
-- SwiftFormat config: `.swiftformat`
-- SwiftLint config: `.swiftlint.yml`
-- Build/test automation: `Makefile`
-- Contributor guide: `.github/CONTRIBUTING.md`
-- Project rules: `.agents/rules/*.mdc`
+- SwiftFormat config: `.swiftformat`; SwiftLint config: `.swiftlint.yml`
 - App entry: `SwiftUI-SotkaApp/SwiftUI_SotkaAppApp.swift`
-- iOS test plan: `SwiftUI-SotkaAppTests/SwiftUI-SotkaAppTests.xctestplan`
-- UI test plan: `SwiftUI-SotkaAppUITests/SwiftUI-SotkaAppUITests.xctestplan`
-- Watch test plan: `SotkaWatch Watch AppTests/SotkaWatch-UnitTests.xctestplan`
