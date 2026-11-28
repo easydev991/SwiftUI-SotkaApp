@@ -33,3 +33,5 @@ SwiftUI-SotkaApp/GoogleService-Info.plist
 .env.youtube.local
 *.env.local
 *.youtube_key
+
+__pycache__/

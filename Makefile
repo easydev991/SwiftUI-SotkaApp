@@ -1,4 +1,4 @@
-.PHONY: help setup setup_hook setup_snapshot setup_fastlane setup_ssh setup_markdownlint setup_periphery update update_fastlane update_swiftformat update_readme_versions test_readme_versions test_ui_preflight_script test_get_video_titles_script get_video_titles format screenshots ui_preflight_test_ui ui_preflight_screenshots upload_screenshots testflight fastlane increment_build build test test_ui test_watch scan_unused_code
+.PHONY: help setup setup_hook setup_snapshot setup_fastlane setup_ssh setup_markdownlint setup_periphery update update_fastlane update_swiftformat update_readme_versions test_readme_versions test_scripts test_ui_preflight_script test_get_video_titles_script get_video_titles format screenshots ui_preflight_test_ui ui_preflight_screenshots upload_screenshots testflight fastlane increment_build build test test_ui test_watch scan_unused_code
 
 # Цвета и шрифт
 YELLOW=\033[1;33m
@@ -147,6 +147,13 @@ setup_hook:
 		printf "$(RED)Не удалось синхронизировать pre-commit-readme-versions$(RESET)\n"; \
 		exit 1; \
 	fi
+	@printf "$(YELLOW)Синхронизация скрипта pre-push...$(RESET)\n"; \
+	if cp .githooks/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push; then \
+		printf "$(GREEN)Скрипт pre-push синхронизирован$(RESET)\n"; \
+	else \
+		printf "$(RED)Не удалось синхронизировать pre-push$(RESET)\n"; \
+		exit 1; \
+	fi
 	@printf "$(YELLOW)Синхронизация pre-commit git-хука...$(RESET)\n"; \
 	if cp .githooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit; then \
 		printf "$(GREEN)pre-commit git-хук синхронизирован$(RESET)\n"; \
@@ -273,6 +280,16 @@ get_video_titles:
 		exit 1; \
 	fi
 	@python3 scripts/get_video_titles.py
+
+	@$(MAKE) test_ui_preflight_script
+
+	@$(MAKE) test_get_video_titles_script
+
+## test_scripts: Запустить все тесты python-скриптов (быстро, <1 c)
+test_scripts:
+	@$(MAKE) test_readme_versions
+	@$(MAKE) test_ui_preflight_script
+	@$(MAKE) test_get_video_titles_script
 
 ## update_fastlane: Обновить только fastlane и его зависимости
 update_fastlane:
