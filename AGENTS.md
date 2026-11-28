@@ -30,8 +30,9 @@ Follow these repo-specific conventions and commands.
 
 - Primary path (preferred): use `xcode` MCP tools for build/test/run.
 - Fallback path: use Makefile commands only when MCP/plugin tools are unavailable.
-- `make setup` - Install all tools (Homebrew, rbenv, Ruby, bundler, fastlane, swiftformat).
+- `make setup` - Install all tools (Homebrew, rbenv, Ruby, bundler, fastlane, swiftformat, swiftlint).
 - `make format` - Format Swift code with swiftformat + markdown files with markdownlint.
+- swiftlint gates staged `*.swift` in the pre-commit hook (`--strict`): violations fail the commit — fix them (`swiftlint --fix <files>` or manually) and commit again; do not bypass the hook. Formatting rules are disabled in `.swiftlint.yml` on purpose (swiftformat owns formatting).
 - `make build` - Build iOS project for simulator from `IOS_SIM_DEST` (default: iPhone 17, latest installed iOS runtime) (fallback).
 - `make test` - Run all iOS unit tests (fallback).
 - `make test_watch` - Run all watchOS unit tests on simulator from `WATCH_SIM_DEST` (default: Apple Watch Ultra 4 (49mm), latest installed watchOS runtime) (fallback).
@@ -133,6 +134,7 @@ Key `.swiftformat` settings applied by `make format`:
 ## Practical File Pointers
 
 - SwiftFormat config: `.swiftformat`
+- SwiftLint config: `.swiftlint.yml`
 - Build/test automation: `Makefile`
 - Contributor guide: `.github/CONTRIBUTING.md`
 - Project rules: `.agents/rules/*.mdc`

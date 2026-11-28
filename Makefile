@@ -128,6 +128,15 @@ setup:
 	else \
 		printf "$(GREEN)swiftformat уже установлен$(RESET)\n"; \
 	fi; \
+	\
+	printf "$(YELLOW)Проверка наличия swiftlint...$(RESET)\n"; \
+	if ! command -v swiftlint >/dev/null 2>&1; then \
+		printf "$(YELLOW)swiftlint не установлен. Устанавливаю...$(RESET)\n"; \
+		brew install swiftlint; \
+		printf "$(GREEN)swiftlint успешно установлен$(RESET)\n"; \
+	else \
+		printf "$(GREEN)swiftlint уже установлен$(RESET)\n"; \
+	fi; \
 	'
 	
 	@$(MAKE) setup_hook
@@ -251,8 +260,8 @@ setup_periphery:
 	@mint install peripheryapp/periphery
 	@printf "$(GREEN)Periphery установлен$(RESET)\\n"
 
-## update: Обновить fastlane, swiftformat и версии Xcode/Swift/iOS в README
-update: update_fastlane update_swiftformat update_readme_versions
+## update: Обновить fastlane и его зависимости
+update: update_fastlane
 
 ## update_readme_versions: Обновить бейджи версий Xcode/Swift/iOS в README.md
 update_readme_versions:
