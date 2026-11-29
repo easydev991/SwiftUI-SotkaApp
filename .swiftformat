@@ -84,11 +84,13 @@ markTypes, \
 organizeDeclarations, \
 numberFormatting, \
 sortDeclarations, \
-wrapMultilineStatementBraces
+wrapMultilineStatementBraces, \
+swiftTestingTestCaseNames
 
-# Exclude
+# Exclude: **/ матчит вложенные пути (build-кэши, DerivedData, SnapshotHelper в UITests)
 --exclude \
-build/, \
+**/build, \
+**/DerivedData, \
 *.xcworkspace, \
 *.xcodeproj, \
-SnapshotHelper.swift
+**/SnapshotHelper.swift
