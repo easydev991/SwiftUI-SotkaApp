@@ -1,7 +1,10 @@
 # Канонический конфиг SwiftLint для pet-репозиториев SwiftUI-*.
-# Источник истины — только этот файл: в репозитории конфиг копируется
-# командой sync-swiftlint-for-petprojects и коммитится там штатно.
-# Правка конфига = правка здесь + запуск sync-команды + коммит в репо.
+# Источник истины — my-tools: этот файл плюс override-ы локальных дополнений
+# configs/swiftlint-overrides/<Repo>.yml.
+# .swiftlint.yml в репозитории — сгенерированная копия (sync-swiftlint-for-petprojects):
+# руками не править, правка затёрта следующим sync; копия коммитится там штатно.
+# Правка конфига = правка канона или override в my-tools + запуск sync-команды
+# + коммит сгенерированной копии в репо.
 #
 # Принцип связки: за форматирование отвечает swiftformat (.swiftformat в каждом
 # репо), за swiftlint — идиоматика и потенциальные баги. Поэтому всё, что
@@ -27,7 +30,6 @@ disabled_rules:
   - opening_brace
   - statement_position
   - switch_case_on_newline
-  - todo
   - trailing_comma
   - trailing_newline
   - trailing_whitespace
@@ -43,6 +45,104 @@ type_name:
   max_length: 42
 large_tuple:
   warning: 3
+# Локальное дополнение репо (сохраняется при sync) — правила SotkaApp.
+# В regex отступы — [ \t]*, не \s*: \s в custom_rules переходит через перевод строки.
+opt_in_rules:
+  - force_unwrapping
+  - fatal_error_message
+custom_rules:
+  no_print:
+    name: "print/NSLog вместо Logger"
+    regex: '^[ \t]*(print|debugPrint|NSLog)\('
+    message: "AGENTS.md: логи — только Logger (OSLog); отладочный print удали"
+    severity: error
+    excluded: '(Tests|UITests)/'
+  network_usage:
+    name: "Сеть в read-only режиме"
+    regex: 'URLSession|URLRequest|Alamofire|Moya\b'
+    message: "Hard Constraints: read-only режим, сеть запрещена; исключение — только с обоснованием"
+    severity: error
+    excluded: '(Tests|UITests)/'
+  banned_import:
+    name: "UIKit/CoreData"
+    regex: '^import (UIKit|CoreData)\b'
+    message: "AGENTS.md: UIKit/CoreData — только если SwiftUI не может; обоснуй через swiftlint:disable:next"
+    severity: error
+  observable_without_main_actor:
+    name: "@Observable без @MainActor"
+    regex: '^(?![ \t]*@)[ \t]*[^\n]*\n(?:(?![ \t]*@MainActor)[ \t]*@[^\n]*\n)*@Observable[ \t]*\n(?:(?![ \t]*@MainActor)[ \t]*@[^\n]*\n)*(?:[a-z]+[ \t]+)*(?:final[ \t]+)?(?:class|actor)\b'
+    message: "AGENTS.md: UI/stateful domain objects — @MainActor"
+    severity: error
+  unit_test_no_xctest:
+    name: "XCTest в unit-тестах"
+    regex: '^[ \t]*import XCTest\b|\bXCTAssert\w*\(|\bXCTestCase\b'
+    message: "testing: unit-тесты — только Swift Testing; XCTest — только в UITests"
+    severity: error
+    included: '^(?!.*UITests/).*Tests/.+\.swift$'
+  test_defaults_standard:
+    name: "UserDefaults.standard в тесте"
+    regex: 'UserDefaults\.standard'
+    message: "testing: только try MockUserDefaults.create()"
+    severity: error
+    included: '^(?!.*UITests/).*Tests/.+\.swift$'
+  test_expect_bool_literal:
+    name: "#expect(x == true)"
+    regex: '#expect\([^)]*(==|!=)[ \t]*(true|false)[ \t]*\)'
+    message: "testing: #expect(x) или #expect(!x)"
+    severity: error
+    included: '^(?!.*UITests/).*Tests/.+\.swift$'
+  mock_outside_mocks:
+    name: "Мок вне папки Mocks/"
+    regex: '^[ \t]*(final[ \t]+)?(class|actor|struct)[ \t]+Mock\w+'
+    message: "testing: моки живут в папке Mocks/ тестового таргета"
+    severity: error
+    included: '^(?!.*Mocks/).*Tests/.+\.swift$'
+  swiftdata_not_in_memory_in_tests:
+    name: "ModelConfiguration без isStoredInMemoryOnly"
+    regex: 'ModelConfiguration\((?![^\n]*isStoredInMemoryOnly)[^\n]*\)[^\n]*$'
+    message: "testing: SwiftData в тестах — только in-memory (isStoredInMemoryOnly: true)"
+    severity: error
+    included: '^(?!.*UITests/)(?!.*SwiftDataMigrationTests).*Tests/.+\.swift$'
+  test_type_without_named_suite:
+    name: "Тест-тип без именованного @Suite"
+    regex: '^(?![ \t]*@)[ \t]*[^\n]*\n(?:(?![ \t]*@Suite\()[ \t]*@[^\n]*\n)*[ \t]*(?:final[ \t]+)?(?:struct|class)[ \t]+\w*Tests\b[^\n{]*\{'
+    message: 'testing: у тест-типа свой @Suite("Русское название")'
+    severity: error
+    included: '^(?!.*UITests/).*Tests/.+\.swift$'
+  test_title_missing:
+    name: "@Test/@Suite без описания"
+    regex: '^[ \t]*@(Test|Suite)[ \t]*(\([ \t]*\))?[ \t]*$|^[ \t]*@(Test|Suite)\([ \t]*arguments:|@(Test|Suite)\([^"\n]*\)'
+    message: "testing: у @Test/@Suite обязательно русское описание"
+    severity: error
+    included: '^(?!.*UITests/).*Tests/.+\.swift$'
+  test_title_missing_multiline:
+    name: "@Test без описания (многострочная форма)"
+    regex: '@Test\([ \t]*\n[ \t]*arguments:'
+    message: "testing: у @Test обязательно русское описание"
+    severity: error
+    included: '^(?!.*UITests/).*Tests/.+\.swift$'
+  test_title_not_russian:
+    name: "Описание не на русском"
+    regex: '@(Test|Suite)\([ \t]*"[^"\p{Cyrillic}]*"'
+    message: "testing: описание теста и suite — на русском"
+    severity: error
+    included: '^(?!.*UITests/).*Tests/.+\.swift$'
+  view_var_fragment_without_suffix:
+    name: "var-фрагмент без суффикса View"
+    regex: '\bvar[ \t]+(?!body\b)(?!\w*View\b)\w+[ \t]*:[ \t]*some[ \t]+View\b'
+    message: "AGENTS.md: фрагмент через var — суффикс View (var finishButtonView: some View)"
+    severity: error
+  view_func_fragment_without_make:
+    name: "func-фрагмент не по схеме make…View"
+    regex: '^(?:@?\w+[ \t]+)*(?:(?:struct|class|enum|actor)\b|extension[ \t]+(?!View\b))[^\n{]*\{\n(?:(?!^\})[^\n]*\n)*?[ \t]*(?:@?\w+[ \t]+)*func[ \t]+(?!make\w*View\b|makeBody\b|body\b)\w+[ \t]*\([^()\n]*\S[^()\n]*\)[ \t]*(?:async[ \t]+)?(?:throws[ \t]+)?->[ \t]*some[ \t]+View\b'
+    message: "AGENTS.md: в этом типе или extension есть func-фрагмент не по схеме make…View (func makeFinishButtonView(for:) -> some View)"
+    severity: error
+  view_func_fragment_without_params:
+    name: "func-фрагмент без параметров"
+    regex: '^(?:@?\w+[ \t]+)*(?:(?:struct|class|enum|actor)\b|extension[ \t]+(?!View\b))[^\n{]*\{\n(?:(?!^\})[^\n]*\n)*?[ \t]*(?:@?\w+[ \t]+)*func[ \t]+\w+[ \t]*\([ \t]*\)[ \t]*(?:async[ \t]+)?(?:throws[ \t]+)?->[ \t]*some[ \t]+View\b'
+    message: "AGENTS.md: фрагмент без параметров — var xxxView: some View"
+    severity: error
 excluded:
   - "**/.build"
+  - "**/build"
   - "**/SnapshotHelper.swift"
