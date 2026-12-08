@@ -1,17 +1,20 @@
 @testable import CachedAsyncImage
 import Testing
+
+// swiftlint:disable:next banned_import - тесты кэша изображений работают с UIImage
 import UIKit
 
+@Suite("Тесты загрузчика изображений")
 struct ImageLoaderTests {
     private let cache = MockCache()
 
-    @Test
+    @Test("Кэш возвращает nil для невалидного URL")
     func cachedImageShouldReturnNilForInvalidURL() {
         let loader = ImageLoader(cache: cache)
         #expect(loader.getCachedImage(for: nil) == nil)
     }
 
-    @Test
+    @Test("Кэш возвращает сохранённое изображение")
     func cachedImageShouldReturnCachedValue() throws {
         let url = try #require(URL(string: "https://example.com/image"))
         let image = UIImage()
@@ -20,7 +23,7 @@ struct ImageLoaderTests {
         #expect(loader.getCachedImage(for: url) == image)
     }
 
-    @Test
+    @Test("Не загружает повторно, если изображение в кэше")
     func shouldNotLoadWhenCached() async throws {
         let url = try #require(URL(string: "https://example.com/image"))
         let image = UIImage()

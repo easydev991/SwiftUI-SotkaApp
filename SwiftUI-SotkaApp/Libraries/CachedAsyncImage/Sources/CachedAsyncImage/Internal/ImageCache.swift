@@ -1,4 +1,6 @@
 import Foundation
+
+// swiftlint:disable:next banned_import - NSCache-кэш изображений UIImage
 import UIKit.UIImage
 
 protocol ImageCacheProtocol: AnyObject, Sendable {

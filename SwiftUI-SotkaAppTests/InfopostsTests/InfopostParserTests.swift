@@ -3,13 +3,15 @@ import Foundation
 import Testing
 
 extension AllInfopostsTests {
+    @MainActor
+    @Suite("Тесты InfopostParser")
     struct InfopostParserTests {
         private let testInfopost = Infopost(id: "test", title: "Test", content: "Test", section: .base, dayNumber: nil, language: "ru")
         private let youtubeService = YouTubeVideoService(analytics: AnalyticsService(providers: [NoopAnalyticsProvider()]))
 
         // MARK: - Тесты для prepareHTMLForDisplay
 
-        @Test
+        @Test("Готовит HTML для отображения — полный сценарий")
         func prepareHTMLForDisplayCompleteFlow() {
             // Arrange
             let html = """
@@ -50,7 +52,7 @@ extension AllInfopostsTests {
             #expect(result.contains("Main content"))
         }
 
-        @Test
+        @Test("Готовит HTML с обратными ссылками")
         func prepareHTMLForDisplayWithBackLinks() {
             // Arrange
             let html = """
@@ -75,7 +77,7 @@ extension AllInfopostsTests {
             #expect(result.contains("Main content"))
         }
 
-        @Test
+        @Test("Готовит HTML с полным блоком div")
         func prepareHTMLForDisplayWithFullDiv() {
             // Arrange
             let html = """
@@ -101,7 +103,7 @@ extension AllInfopostsTests {
             #expect(result.contains("Main content"))
         }
 
-        @Test
+        @Test("Готовит HTML с пустым блоком div")
         func prepareHTMLForDisplayEmptyFullDiv() {
             // Arrange
             let html = """
@@ -126,7 +128,7 @@ extension AllInfopostsTests {
 
         // MARK: - Интеграционные тесты
 
-        @Test
+        @Test("Готовит HTML на реальном примере статьи")
         func prepareHTMLForDisplayRealWorldExample() {
             // Arrange - имитируем реальный HTML инфопоста
             let html = """
@@ -181,7 +183,7 @@ extension AllInfopostsTests {
             #expect(result.contains("Сегодня мы начинаем наше путешествие"))
         }
 
-        @Test
+        @Test("Готовит HTML для всех размеров шрифта")
         func prepareHTMLForDisplayAllFontSizes() {
             // Arrange
             let html = """

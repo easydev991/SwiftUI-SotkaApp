@@ -22,7 +22,6 @@ struct AuthRequiredView: View {
     @Previewable @State var state = AuthState.idle
     AuthRequiredView(
         checkAuthAction: {
-            print("Проверяем авторизацию")
             state = .loading
             Task {
                 try? await Task.sleep(for: .seconds(2))

@@ -6,7 +6,7 @@ import WatchConnectivity
 @MainActor
 final class WatchConnectivityService: NSObject {
     private let logger = Logger(
-        subsystem: Bundle.main.bundleIdentifier ?? "SotkaWatch",
+        subsystem: Bundle.main.bundleIdentifier ?? "SotkaApp",
         category: String(describing: WatchConnectivityService.self)
     )
 
@@ -155,7 +155,7 @@ final class WatchConnectivityService: NSObject {
             message["comment"] = comment
         }
 
-        let commentInfo = comment != nil ? ", комментарий: \(comment!)" : ""
+        let commentInfo = comment.map { ", комментарий: \($0)" } ?? ""
         logger
             .info(
                 "Отправка результата тренировки на iPhone: день \(day), количество \(result.count), упражнений \(trainings.count)\(commentInfo)"

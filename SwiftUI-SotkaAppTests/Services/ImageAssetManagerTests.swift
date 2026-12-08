@@ -1,13 +1,16 @@
 import Foundation
 @testable import SwiftUI_SotkaApp
 import Testing
+
+// swiftlint:disable:next banned_import - тесты обрабатывают UIImage
 import UIKit
 
 /// Unit-тесты для ImageAssetManager
+@Suite("Тесты ImageAssetManager")
 struct ImageAssetManagerTests {
     // MARK: - Тесты копирования изображений
 
-    @Test
+    @Test("Копирует изображение во временный файл")
     func copyImageToTemp() throws {
         // Тест копирования изображения во временную директорию
         let tempDir = FileManager.default.temporaryDirectory
@@ -26,7 +29,7 @@ struct ImageAssetManagerTests {
         try FileManager.default.removeItem(at: destinationURL)
     }
 
-    @Test
+    @Test("Возвращает ошибку для несуществующего изображения")
     func copyImageToTempWithNonExistentImage() {
         // Тест копирования несуществующего изображения
         let tempDir = FileManager.default.temporaryDirectory
@@ -38,7 +41,7 @@ struct ImageAssetManagerTests {
         #expect(!FileManager.default.fileExists(atPath: destinationURL.path))
     }
 
-    @Test
+    @Test("Перезаписывает существующий временный файл")
     func copyImageToTempOverwritesExistingFile() throws {
         // Тест перезаписи существующего файла
         let tempDir = FileManager.default.temporaryDirectory

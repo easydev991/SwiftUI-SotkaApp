@@ -74,7 +74,12 @@ struct DayActivityTrainingView: View {
 #if DEBUG
 #Preview(traits: .sizeThatFitsLayout) {
     DayActivityTrainingView(
-        activity: User.preview.activitiesByDay[7]!
+        activity: User.preview.activitiesByDay[7] ?? DayActivity(
+            day: 7,
+            activityTypeRaw: DayActivityType.rest.rawValue,
+            createDate: .now,
+            modifyDate: .now
+        )
     )
     .modelContainer(PreviewModelContainer.make(with: .preview))
 }

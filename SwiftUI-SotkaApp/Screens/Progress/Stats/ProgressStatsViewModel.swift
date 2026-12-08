@@ -3,10 +3,11 @@ import Observation
 import OSLog
 import SwiftData
 
+@MainActor
 @Observable
 final class ProgressStatsViewModel {
     @ObservationIgnored private let logger = Logger(
-        subsystem: Bundle.main.bundleIdentifier!,
+        subsystem: Bundle.main.bundleIdentifier ?? "SotkaApp",
         category: String(describing: ProgressStatsViewModel.self)
     )
 

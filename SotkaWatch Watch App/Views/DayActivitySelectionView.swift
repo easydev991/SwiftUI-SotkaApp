@@ -12,14 +12,14 @@ struct DayActivitySelectionView: View {
 
     var body: some View {
         List(activities) { activity in
-            makeButton(for: activity)
+            makeButtonView(for: activity)
                 .listRowBackground(Color.clear)
         }
     }
 }
 
 private extension DayActivitySelectionView {
-    func makeButton(for activity: DayActivityType) -> some View {
+    func makeButtonView(for activity: DayActivityType) -> some View {
         Button {
             onSelect(activity)
             if selectedActivity != nil {
@@ -39,18 +39,14 @@ private extension DayActivitySelectionView {
 
 #Preview("Доступны все варианты") {
     DayActivitySelectionView(
-        onSelect: {
-            print("Выбрали активность \($0)")
-        },
+        onSelect: { _ in },
         selectedActivity: nil
     )
 }
 
 #Preview("Меняем тренировку") {
     DayActivitySelectionView(
-        onSelect: {
-            print("Выбрали активность \($0)")
-        },
+        onSelect: { _ in },
         selectedActivity: .workout
     )
 }

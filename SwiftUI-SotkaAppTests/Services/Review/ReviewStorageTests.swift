@@ -5,32 +5,32 @@ import Testing
 @Suite("Тесты ReviewStorage — persistence attempts через UserDefaults")
 @MainActor
 struct ReviewStorageTests {
-    private func makeDefaults() -> UserDefaults {
-        UserDefaults(suiteName: "ReviewStorageTests.\(UUID().uuidString)")!
+    private func makeDefaults() throws -> UserDefaults {
+        try #require(UserDefaults(suiteName: "ReviewStorageTests.\(UUID().uuidString)"))
     }
 
     @Test("Возвращает пустой массив attemptedMilestones при отсутствии данных")
-    func emptyMilestonesWhenNoData() {
-        let storage = ReviewStorage(userDefaults: makeDefaults())
+    func emptyMilestonesWhenNoData() throws {
+        let storage = try ReviewStorage(userDefaults: makeDefaults())
         #expect(storage.attemptedMilestones() == [])
     }
 
     @Test("Возвращает nil для lastReviewRequestAttemptDate при отсутствии данных")
-    func nilDateWhenNoData() {
-        let storage = ReviewStorage(userDefaults: makeDefaults())
+    func nilDateWhenNoData() throws {
+        let storage = try ReviewStorage(userDefaults: makeDefaults())
         #expect(storage.lastReviewRequestAttemptDate() == nil)
     }
 
     @Test("markAttempted добавляет milestone")
-    func markAttemptedAddsMilestone() {
-        let storage = ReviewStorage(userDefaults: makeDefaults())
+    func markAttemptedAddsMilestone() throws {
+        let storage = try ReviewStorage(userDefaults: makeDefaults())
         storage.markAttempted(.first)
         #expect(storage.attemptedMilestones() == [.first])
     }
 
     @Test("markAttempted обновляет lastReviewRequestAttemptDate")
     func markAttemptedUpdatesDate() throws {
-        let storage = ReviewStorage(userDefaults: makeDefaults())
+        let storage = try ReviewStorage(userDefaults: makeDefaults())
         let before = Date()
         storage.markAttempted(.first)
         let after = Date()
@@ -39,16 +39,16 @@ struct ReviewStorageTests {
     }
 
     @Test("Несколько milestone сохраняются корректно")
-    func multipleMilestonesPersist() {
-        let storage = ReviewStorage(userDefaults: makeDefaults())
+    func multipleMilestonesPersist() throws {
+        let storage = try ReviewStorage(userDefaults: makeDefaults())
         storage.markAttempted(.first)
         storage.markAttempted(.tenth)
         #expect(storage.attemptedMilestones() == [.first, .tenth])
     }
 
     @Test("Данные переживают создание нового экземпляра (имитация перезапуска)")
-    func dataSurvivesNewInstance() {
-        let defaults = makeDefaults()
+    func dataSurvivesNewInstance() throws {
+        let defaults = try makeDefaults()
         let storage1 = ReviewStorage(userDefaults: defaults)
         storage1.markAttempted(.first)
         storage1.markAttempted(.tenth)
@@ -59,16 +59,16 @@ struct ReviewStorageTests {
     }
 
     @Test("Повторный markAttempted того же milestone не дублирует запись")
-    func markAttemptedDoesNotDuplicate() {
-        let storage = ReviewStorage(userDefaults: makeDefaults())
+    func markAttemptedDoesNotDuplicate() throws {
+        let storage = try ReviewStorage(userDefaults: makeDefaults())
         storage.markAttempted(.first)
         storage.markAttempted(.first)
         #expect(storage.attemptedMilestones() == [.first])
     }
 
     @Test("reset очищает attemptedMilestones и lastReviewRequestAttemptDate")
-    func resetClearsAllData() {
-        let storage = ReviewStorage(userDefaults: makeDefaults())
+    func resetClearsAllData() throws {
+        let storage = try ReviewStorage(userDefaults: makeDefaults())
         storage.markAttempted(.first)
         storage.markAttempted(.tenth)
         #expect(storage.attemptedMilestones() == [.first, .tenth])

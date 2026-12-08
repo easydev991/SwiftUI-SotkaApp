@@ -12,7 +12,7 @@ struct WorkoutPreviewView: View {
     @State private var showWorkoutView = false
 
     @ObservationIgnored private let logger = Logger(
-        subsystem: Bundle.main.bundleIdentifier ?? "SotkaWatch",
+        subsystem: Bundle.main.bundleIdentifier ?? "SotkaApp",
         category: String(describing: WorkoutPreviewView.self)
     )
 
@@ -36,7 +36,7 @@ struct WorkoutPreviewView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 8) {
-                    executionTypePicker
+                    executionTypePickerView
                     workoutContentView
                     bottomButtonsView
                 }
@@ -45,7 +45,7 @@ struct WorkoutPreviewView: View {
             .toolbar {
                 if viewModel.shouldShowEditButton {
                     ToolbarItem(placement: .topBarTrailing) {
-                        editButton
+                        editButtonView
                     }
                 }
             }
@@ -98,7 +98,7 @@ struct WorkoutPreviewView: View {
 // MARK: - Private Views
 
 private extension WorkoutPreviewView {
-    var editButton: some View {
+    var editButtonView: some View {
         NavigationLink(destination: WorkoutEditView(viewModel: viewModel)) {
             Image(systemName: "pencil")
         }
@@ -106,7 +106,7 @@ private extension WorkoutPreviewView {
     }
 
     @ViewBuilder
-    var executionTypePicker: some View {
+    var executionTypePickerView: some View {
         if viewModel.shouldShowExecutionTypePicker(day: currentDay, isPassed: viewModel.wasOriginallyPassed) {
             Picker(.exerciseExecutionType, selection: Binding(
                 get: { viewModel.selectedExecutionTypeForPicker },
@@ -133,7 +133,7 @@ private extension WorkoutPreviewView {
                 Divider()
                 makePlannedCountView(for: selectedExecutionType)
                 if !viewModel.wasOriginallyPassed {
-                    makeRestTimePicker(
+                    makeRestTimePickerView(
                         .init(
                             get: { viewModel.restTime },
                             set: { viewModel.updateRestTime($0) }
@@ -142,7 +142,7 @@ private extension WorkoutPreviewView {
                     Divider()
                 }
                 if viewModel.canEditComment {
-                    commentEditor
+                    commentEditorView
                     Divider()
                 }
             }
@@ -185,7 +185,7 @@ private extension WorkoutPreviewView {
         .disabled(viewModel.isPlannedCountDisabled)
     }
 
-    func makeRestTimePicker(_ value: Binding<Int>) -> some View {
+    func makeRestTimePickerView(_ value: Binding<Int>) -> some View {
         Picker(selection: value) {
             ForEach(Constants.restPickerOptions, id: \.self) { seconds in
                 Text(RestTimeComponents(totalSeconds: seconds).localizedString).tag(seconds)
@@ -196,7 +196,7 @@ private extension WorkoutPreviewView {
         .pickerStyle(.navigationLink)
     }
 
-    var commentEditor: some View {
+    var commentEditorView: some View {
         #if os(watchOS)
         TextFieldLink(prompt: Text(.dayActivityCommentPlaceholder)) {
             HStack {

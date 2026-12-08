@@ -1,6 +1,8 @@
 import Observation
 import OSLog
 import SwiftUI
+
+// swiftlint:disable:next banned_import - UIApplication API смены иконки приложения
 import UIKit
 
 extension ThemeIconScreen {

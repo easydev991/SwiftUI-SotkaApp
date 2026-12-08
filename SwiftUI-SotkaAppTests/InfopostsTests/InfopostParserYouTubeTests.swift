@@ -3,6 +3,8 @@ import Testing
 
 extension AllInfopostsTests {
     /// Тесты для InfopostParser с YouTube видео
+    @MainActor
+    @Suite("Тесты InfopostParser и YouTube видео")
     struct InfopostParserYouTubeTests {
         private let youtubeService = YouTubeVideoService(analytics: AnalyticsService(providers: [NoopAnalyticsProvider()]))
 

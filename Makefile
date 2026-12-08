@@ -1,4 +1,4 @@
-.PHONY: help setup setup_hook setup_snapshot setup_fastlane setup_ssh setup_markdownlint setup_periphery update update_fastlane update_swiftformat update_readme_versions test_readme_versions test_scripts test_ui_preflight_script test_get_video_titles_script get_video_titles format screenshots ui_preflight_test_ui ui_preflight_screenshots upload_screenshots testflight fastlane increment_build test_ui scan_unused_code
+.PHONY: help setup setup_hook setup_snapshot setup_fastlane setup_ssh setup_markdownlint setup_periphery update update_fastlane update_swiftformat update_readme_versions test_readme_versions test_scripts test_ui_preflight_script test_get_video_titles_script get_video_titles check format screenshots ui_preflight_test_ui ui_preflight_screenshots upload_screenshots testflight fastlane increment_build test_ui scan_unused_code
 
 # Цвета и шрифт
 YELLOW=\033[1;33m
@@ -301,6 +301,22 @@ update_swiftformat:
 		printf "$(GREEN)swiftformat уже самой свежей версии ($$INSTALLED_VER)$(RESET)\n"; \
 	fi
 
+## check: Запустить только проверки (ничего не правит): swiftformat --lint, swiftlint --strict, markdownlint, тесты скриптов
+check:
+	@if ! command -v swiftformat >/dev/null 2>&1 || ! command -v swiftlint >/dev/null 2>&1 || ! command -v markdownlint >/dev/null 2>&1; then \
+		printf "$(RED)Отсутствуют инструменты (swiftformat/swiftlint/markdownlint). Запусти make setup$(RESET)\n"; \
+		exit 1; \
+	fi
+	@printf "$(YELLOW)swiftformat --lint...$(RESET)\n"
+	@swiftformat --lint .
+	@printf "$(YELLOW)swiftlint lint --strict...$(RESET)\n"
+	@swiftlint lint --strict --quiet
+	@printf "$(YELLOW)markdownlint...$(RESET)\n"
+	@markdownlint --dot "**/*.md"
+	@printf "$(YELLOW)make test_scripts...$(RESET)\n"
+	@$(MAKE) test_scripts
+	@printf "$(GREEN)Все проверки пройдены$(RESET)\n"
+
 ## format: Запустить автоматическое форматирование Swift-кода с помощью swiftformat
 format:
 	@if ! command -v brew >/dev/null 2>&1 || ! command -v swiftformat >/dev/null 2>&1; then \
@@ -322,7 +338,7 @@ format:
 	@printf "$(GREEN)Форматирование Swift-кода завершено!$(RESET)\n"
 	@if command -v markdownlint >/dev/null 2>&1; then \
 		printf "$(YELLOW)Форматирование Markdown-файлов...$(RESET)\\n"; \
-		markdownlint --fix "**/*.md" ".agents/rules/*.md" && printf "$(GREEN_NORMAL)Markdown-файлы успешно отформатированы$(RESET)\\n"; \
+		markdownlint --fix --dot "**/*.md" && printf "$(GREEN_NORMAL)Markdown-файлы успешно отформатированы$(RESET)\\n"; \
 	else \
 		echo "$(YELLOW)markdownlint-cli не установлен. Для установки: npm install -g markdownlint-cli$(RESET)"; \
 	fi

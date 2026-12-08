@@ -37,6 +37,8 @@ Follow these repo-specific conventions and commands.
 - In every xcode MCP call pass `workspaceIdentifier` explicitly — the `workspace-…` ID from `XcodeListWorkspaces`. Without it the call fails when several projects are open, and a guessed ID may switch schemes in another project.
 - `make setup` - Install all tools (Homebrew, rbenv, Ruby, bundler, fastlane, swiftformat, swiftlint).
 - `make format` - Format Swift code with swiftformat + markdown files with markdownlint.
+- `make check` - Read-only checks (fixes nothing): `swiftformat --lint .`, `swiftlint lint --strict --quiet`, `markdownlint --dot "**/*.md"`, `make test_scripts`. A missing tool prints «запусти make setup» and exits with error.
+- Git hooks are hard gates: `pre-commit` runs swiftlint (`--strict`) and `swiftformat --lint` on staged `*.swift` plus markdownlint on staged `*.md`; `pre-push` runs `swiftformat --lint .`, `markdownlint --dot "**/*.md"` and `make test_scripts`. A missing tool fails the hook — no skip.
 - swiftlint gates staged `*.swift` in the pre-commit hook (`--strict`): violations fail the commit — fix them (`swiftlint --fix <files>` or manually) and commit again; do not bypass the hook. Formatting rules are disabled in `.swiftlint.yml` on purpose (swiftformat owns formatting).
 - Watch tests run through xcode MCP too: switch scheme to `SotkaWatch Watch AppTests` (`XcodeSwitchScheme`, test plan `SotkaWatch-UnitTests`) and run via `RunSomeTests`/`RunAllTests`; only for watch-target changes.
 - `make testflight` - Build, sign and upload the current build to TestFlight via fastlane.

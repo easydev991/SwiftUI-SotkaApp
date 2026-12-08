@@ -12,15 +12,15 @@ struct WorkoutPreviewButtonsView: View {
 
     var body: some View {
         if isWorkoutCompleted {
-            workoutCompletedButtons
+            workoutCompletedButtonsView
         } else if isPassed {
-            passedDayButtons
+            passedDayButtonsView
         } else {
-            notPassedDayButtons
+            notPassedDayButtonsView
         }
     }
 
-    private var notPassedDayButtons: some View {
+    private var notPassedDayButtonsView: some View {
         VStack(spacing: 12) {
             Button(.workoutPreviewStartTraining, action: onStartTraining)
                 .disabled(!canStartTraining)
@@ -42,7 +42,7 @@ struct WorkoutPreviewButtonsView: View {
         }
     }
 
-    private var passedDayButtons: some View {
+    private var passedDayButtonsView: some View {
         HStack(spacing: 12) {
             Button(.workoutPreviewSave, action: onSave)
                 #if os(watchOS)
@@ -53,11 +53,11 @@ struct WorkoutPreviewButtonsView: View {
                 #endif
                 .disabled(!hasChanges)
                 .accessibilityIdentifier("WorkoutPreview.saveButton")
-            // TODO: Кнопка "Продолжить" - показывается только если тренировка была начата, но не завершена
+            // Предупреждение: запланирована кнопка "Продолжить" - показывается только если тренировка была начата, но не завершена
         }
     }
 
-    private var workoutCompletedButtons: some View {
+    private var workoutCompletedButtonsView: some View {
         Button(.workoutPreviewSave, action: onSave)
             #if os(watchOS)
                 .tint(Color.swAccent)

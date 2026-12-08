@@ -8,7 +8,7 @@ import UserNotifications
 @Observable
 final class WorkoutViewModel {
     @ObservationIgnored private let logger = Logger(
-        subsystem: Bundle.main.bundleIdentifier ?? "SotkaWatch",
+        subsystem: Bundle.main.bundleIdentifier ?? "SotkaApp",
         category: String(describing: WorkoutViewModel.self)
     )
     private let restTimerNotificationIdentifier = "restTimerNotification"

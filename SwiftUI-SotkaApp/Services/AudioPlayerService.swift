@@ -4,7 +4,7 @@ import OSLog
 @MainActor
 final class AudioPlayerManager {
     private let logger = Logger(
-        subsystem: Bundle.main.bundleIdentifier!,
+        subsystem: Bundle.main.bundleIdentifier ?? "SotkaApp",
         category: String(describing: AudioPlayerManager.self)
     )
     private var audioPlayer: AVAudioPlayer?

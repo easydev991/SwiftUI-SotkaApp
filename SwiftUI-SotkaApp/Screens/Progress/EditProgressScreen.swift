@@ -5,7 +5,7 @@ import SwiftUI
 
 struct EditProgressScreen: View {
     private let logger = Logger(
-        subsystem: Bundle.main.bundleIdentifier!,
+        subsystem: Bundle.main.bundleIdentifier ?? "SotkaApp",
         category: String(describing: EditProgressScreen.self)
     )
     private let analytics: AnalyticsService
@@ -34,7 +34,7 @@ struct EditProgressScreen: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            displayModePicker
+            displayModePickerView
             contentView
         }
         .animation(.default, value: progressService.displayMode)
@@ -46,7 +46,7 @@ struct EditProgressScreen: View {
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                saveButton
+                saveButtonView
             }
             ToolbarItemGroup(placement: .keyboard) {
                 Button { focus = nil } label: {
@@ -54,8 +54,8 @@ struct EditProgressScreen: View {
                 }
                 Spacer()
                 if focus != nil {
-                    previousButton
-                    nextButton
+                    previousButtonView
+                    nextButtonView
                 }
             }
         }
@@ -74,7 +74,6 @@ struct EditProgressScreen: View {
                     dismiss()
                 } catch {
                     analytics.log(.appError(kind: .progressDeleteFailed, error: error))
-                    print("Ошибка удаления прогресса: \(error.localizedDescription)")
                 }
             }
         } message: {
@@ -115,7 +114,7 @@ private extension EditProgressScreen {
     }
 
     @ViewBuilder
-    var displayModePicker: some View {
+    var displayModePickerView: some View {
         @Bindable var service = progressService
         Picker(.progressDisplayMode, selection: $service.displayMode) {
             ForEach(ProgressDisplayMode.allCases) {
@@ -130,21 +129,21 @@ private extension EditProgressScreen {
     var contentView: some View {
         switch progressService.displayMode {
         case .metrics:
-            metricsSection
+            metricsSectionView
         case .photos:
-            photoSection
+            photoSectionView
                 .fullScreenCover(item: $pickerSourceType) { sourceType in
                     makeImagePickerView(for: sourceType)
                 }
         }
     }
 
-    var metricsSection: some View {
+    var metricsSectionView: some View {
         ScrollViewReader { proxy in
             List {
-                exerciseSection
-                weightSection
-                deleteSection
+                exerciseSectionView
+                weightSectionView
+                deleteSectionView
             }
             .listStyle(.plain)
             .background(Color.swBackground)
@@ -163,7 +162,7 @@ private extension EditProgressScreen {
     }
 
     @ViewBuilder
-    var deleteSection: some View {
+    var deleteSectionView: some View {
         if progressService.progress.canBeDeleted {
             Button(.progressDeleteButton, role: .destructive) {
                 showDeleteDialog = true
@@ -174,7 +173,7 @@ private extension EditProgressScreen {
         }
     }
 
-    var exerciseSection: some View {
+    var exerciseSectionView: some View {
         Section {
             ProgressInputRow(
                 dataType: .pullUps,
@@ -208,7 +207,7 @@ private extension EditProgressScreen {
         }
     }
 
-    var weightSection: some View {
+    var weightSectionView: some View {
         Section {
             ProgressInputRow(
                 dataType: .weight,
@@ -221,12 +220,12 @@ private extension EditProgressScreen {
         }
     }
 
-    var saveButton: some View {
+    var saveButtonView: some View {
         Button(.progressEditSave, action: performSave)
             .disabled(!progressService.canSave)
     }
 
-    var previousButton: some View {
+    var previousButtonView: some View {
         Button {
             if let previousField = focus?.previous {
                 focus = previousField
@@ -237,7 +236,7 @@ private extension EditProgressScreen {
         .disabled(focus?.previous == nil)
     }
 
-    var nextButton: some View {
+    var nextButtonView: some View {
         Button {
             if let nextField = focus?.next {
                 focus = nextField
@@ -248,7 +247,7 @@ private extension EditProgressScreen {
         .disabled(focus?.next == nil)
     }
 
-    var photoSection: some View {
+    var photoSectionView: some View {
         List(progressService.photoModels) { tempModel in
             ProgressPhotoRow(
                 model: tempModel,

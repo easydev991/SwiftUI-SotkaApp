@@ -2,6 +2,8 @@
 import Testing
 
 extension AllInfopostsTests {
+    @MainActor
+    @Suite("Тесты замены YouTube iframe в InfopostParser")
     struct InfopostYouTubeIframeReplacementTests {
         private let youtubeService = YouTubeVideoService(analytics: AnalyticsService(providers: [NoopAnalyticsProvider()]))
 

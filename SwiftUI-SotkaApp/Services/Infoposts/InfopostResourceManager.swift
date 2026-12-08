@@ -4,7 +4,10 @@ import OSLog
 /// Сервис для управления ресурсами инфопостов (CSS, JS, изображения)
 struct InfopostResourceManager {
     private static let tempDirectoryLock = NSLock()
-    private let logger = Logger(subsystem: Bundle.sotkaAppBundleId, category: String(describing: InfopostResourceManager.self))
+    private let logger = Logger(
+        subsystem: Bundle.main.bundleIdentifier ?? "SotkaApp",
+        category: String(describing: InfopostResourceManager.self)
+    )
 
     /// Создает временную директорию для инфопоста
     /// - Returns: URL временной директории или nil в случае ошибки

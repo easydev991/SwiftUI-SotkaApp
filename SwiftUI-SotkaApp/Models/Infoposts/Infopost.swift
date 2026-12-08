@@ -31,21 +31,6 @@ struct Infopost: Identifiable, Equatable {
         "\(id)_\(language)"
     }
 
-    /// Получает YouTube видео для этого инфопоста
-    /// - Parameter youtubeService: Сервис для работы с YouTube видео
-    /// - Returns: YouTube видео или nil, если не найдено
-    func youtubeVideo(using youtubeService: YouTubeVideoService) -> YouTubeVideo? {
-        guard let dayNumber, dayNumber > 0 else { return nil }
-        return try? youtubeService.getVideo(for: dayNumber)
-    }
-
-    /// Проверяет, есть ли YouTube видео для этого инфопоста
-    /// - Parameter youtubeService: Сервис для работы с YouTube видео
-    /// - Returns: true, если видео существует
-    func hasYouTubeVideo(using youtubeService: YouTubeVideoService) -> Bool {
-        youtubeVideo(using: youtubeService) != nil
-    }
-
     /// Короткий заголовок для отображения на главном экране
     ///
     /// Удаляет префикс "День X. " из полного заголовка, как в старом приложении

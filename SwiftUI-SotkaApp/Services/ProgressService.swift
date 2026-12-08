@@ -3,13 +3,15 @@ import Observation
 import OSLog
 import SwiftData
 import SWUtils
+
+// swiftlint:disable:next banned_import - обработка UIImage фото прогресса
 import UIKit
 
 @MainActor
 @Observable
 final class ProgressService {
     @ObservationIgnored private let logger = Logger(
-        subsystem: Bundle.main.bundleIdentifier!,
+        subsystem: Bundle.main.bundleIdentifier ?? "SotkaApp",
         category: String(describing: ProgressService.self)
     )
     private let progressModel: UserProgress

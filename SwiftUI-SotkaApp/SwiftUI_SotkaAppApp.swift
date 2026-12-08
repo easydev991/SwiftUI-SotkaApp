@@ -69,7 +69,8 @@ struct SwiftUISotkaApp: App {
         let analytics: AnalyticsService
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("UITest") {
-            UserDefaults.standard.removePersistentDomain(forName: Bundle.main.bundleIdentifier!)
+            UserDefaults.standard
+                .removePersistentDomain(forName: Bundle.main.bundleIdentifier ?? "SotkaApp")
             ScreenshotDemoData.setup(context: modelContainer.mainContext)
             analytics = AnalyticsService(providers: [NoopAnalyticsProvider()])
             let mockServices = Self.createMockServices(modelContainer: modelContainer)
@@ -115,7 +116,7 @@ struct SwiftUISotkaApp: App {
         do {
             try Tips.configure()
         } catch {
-            print("Ошибка TipKit: \(error.localizedDescription)")
+            logger.error("Ошибка конфигурации TipKit: \(error.localizedDescription)")
         }
         #endif
         self.analyticsService = analytics

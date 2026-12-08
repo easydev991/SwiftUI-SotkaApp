@@ -1,3 +1,4 @@
+// swiftlint:disable:next banned_import - загрузка изображений в UIImage
 import UIKit.UIImage
 
 protocol ImageLoaderProtocol: Sendable {
@@ -7,10 +8,12 @@ protocol ImageLoaderProtocol: Sendable {
 
 struct ImageLoader: ImageLoaderProtocol {
     private let cache: ImageCacheProtocol
+    // swiftlint:disable:next network_usage - загрузка изображений в CachedAsyncImage
     private let urlSession: URLSession
 
     init(
         cache: ImageCacheProtocol = ImageCache.shared,
+        // swiftlint:disable:next network_usage - загрузка изображений в CachedAsyncImage
         urlSession: URLSession = .shared
     ) {
         self.cache = cache

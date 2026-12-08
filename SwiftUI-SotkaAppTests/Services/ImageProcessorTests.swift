@@ -1,8 +1,11 @@
 import Foundation
 @testable import SwiftUI_SotkaApp
 import Testing
+
+// swiftlint:disable:next banned_import - тесты обрабатывают UIImage
 import UIKit
 
+@Suite("Тесты обработки изображений")
 struct ImageProcessorTests {
     // MARK: - Test Data
 

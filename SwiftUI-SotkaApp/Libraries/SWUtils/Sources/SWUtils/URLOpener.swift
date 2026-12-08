@@ -1,3 +1,4 @@
+// swiftlint:disable:next banned_import - UIApplication.open — открытие внешних ссылок, недоступно в SwiftUI
 import UIKit.UIApplication
 
 public enum URLOpener {

@@ -8,7 +8,7 @@ import SWUtils
 @MainActor
 struct EditCustomExerciseScreen: View {
     private let logger = Logger(
-        subsystem: Bundle.main.bundleIdentifier!,
+        subsystem: Bundle.main.bundleIdentifier ?? "SotkaApp",
         category: String(describing: EditCustomExerciseScreen.self)
     )
     @Environment(\.modelContext) private var modelContext
@@ -32,8 +32,8 @@ struct EditCustomExerciseScreen: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            exerciseNameSection
-            iconSection
+            exerciseNameSectionView
+            iconSectionView
             Spacer()
         }
         .padding()
@@ -66,7 +66,7 @@ struct EditCustomExerciseScreen: View {
         .loadingOverlay(if: isSaving)
     }
 
-    private var exerciseNameSection: some View {
+    private var exerciseNameSectionView: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(.exerciseName)
                 .font(.headline)
@@ -82,7 +82,7 @@ struct EditCustomExerciseScreen: View {
         .accessibilityValue(exerciseName)
     }
 
-    private var iconSection: some View {
+    private var iconSectionView: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text(.chooseIcon)
                 .font(.headline)
@@ -101,7 +101,7 @@ struct EditCustomExerciseScreen: View {
                 ForEach(
                     ExerciseType.CustomType.allCases,
                     id: \.rawValue,
-                    content: makeIconButton
+                    content: makeIconButtonView
                 )
             }
         }
@@ -180,7 +180,7 @@ extension EditCustomExerciseScreen {
 }
 
 private extension EditCustomExerciseScreen {
-    func makeIconButton(for customType: ExerciseType.CustomType) -> some View {
+    func makeIconButtonView(for customType: ExerciseType.CustomType) -> some View {
         let isSelected = selectedImageId == customType.rawValue
         return Button {
             withAnimation {

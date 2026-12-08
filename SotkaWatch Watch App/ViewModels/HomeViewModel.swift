@@ -7,7 +7,7 @@ import OSLog
 @Observable
 final class HomeViewModel {
     @ObservationIgnored private let logger = Logger(
-        subsystem: Bundle.main.bundleIdentifier ?? "SotkaWatch",
+        subsystem: Bundle.main.bundleIdentifier ?? "SotkaApp",
         category: String(describing: HomeViewModel.self)
     )
 

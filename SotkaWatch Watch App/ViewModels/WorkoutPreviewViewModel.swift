@@ -7,7 +7,7 @@ import OSLog
 @Observable
 final class WorkoutPreviewViewModel {
     @ObservationIgnored private let logger = Logger(
-        subsystem: Bundle.main.bundleIdentifier ?? "SotkaWatch",
+        subsystem: Bundle.main.bundleIdentifier ?? "SotkaApp",
         category: String(describing: WorkoutPreviewViewModel.self)
     )
 
@@ -405,7 +405,7 @@ final class WorkoutPreviewViewModel {
             // trainings и comment уже обновлены пользователем, поэтому не нужно их обновлять
 
             let dayNumber = dayNumber
-            let commentInfo = comment != nil ? ", комментарий: \(comment!)" : ""
+            let commentInfo = comment.map { ", комментарий: \($0)" } ?? ""
             logger.info("Тренировка для дня \(dayNumber) сохранена\(commentInfo)")
 
             // Запись в HealthKit — best-effort после успешной отправки на iPhone:

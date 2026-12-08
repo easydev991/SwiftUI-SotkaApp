@@ -3,12 +3,14 @@ import Testing
 
 extension AllInfopostsTests {
     /// Тесты для YouTubeVideoService
+    @MainActor
+    @Suite("Тесты YouTubeVideoService")
     struct YouTubeVideoServiceTests {
         private let youtubeService = YouTubeVideoService(
             analytics: AnalyticsService(providers: [NoopAnalyticsProvider()])
         )
 
-        @Test
+        @Test("Загружает список видео из файла")
         func loadVideos() throws {
             // Given & When
             let videos = try youtubeService.loadVideos()
@@ -23,7 +25,7 @@ extension AllInfopostsTests {
             #expect(firstVideo.url.contains("youtube.com"))
         }
 
-        @Test
+        @Test("Возвращает видео для валидного дня")
         func getVideoForValidDay() throws {
             // Given
             let dayNumber = 1
@@ -39,7 +41,7 @@ extension AllInfopostsTests {
             #expect(videoValue.title != "#моястодневка от Антона Кучумова")
         }
 
-        @Test
+        @Test("Возвращает nil для невалидного дня")
         func getVideoForInvalidDay() throws {
             // Given
             let dayNumber = 101 // Несуществующий день
@@ -51,7 +53,7 @@ extension AllInfopostsTests {
             #expect(video == nil)
         }
 
-        @Test
+        @Test("Подтверждает наличие видео для валидного дня")
         func hasVideoForValidDay() throws {
             // Given
             let dayNumber = 1
@@ -63,7 +65,7 @@ extension AllInfopostsTests {
             #expect(hasVideo)
         }
 
-        @Test
+        @Test("Отрицает наличие видео для невалидного дня")
         func hasVideoForInvalidDay() throws {
             // Given
             let dayNumber = 101 // Несуществующий день
@@ -75,7 +77,7 @@ extension AllInfopostsTests {
             #expect(!hasVideo)
         }
 
-        @Test
+        @Test("Сохраняет порядок видео из файла")
         func videoOrder() throws {
             // Given & When
             let videos = try youtubeService.loadVideos()
@@ -86,7 +88,7 @@ extension AllInfopostsTests {
             }
         }
 
-        @Test
+        @Test("Формирует корректные URL видео")
         func videoURLs() throws {
             // Given & When
             let videos = try youtubeService.loadVideos()
@@ -98,7 +100,7 @@ extension AllInfopostsTests {
             }
         }
 
-        @Test
+        @Test("Загруженные видео содержат заголовки из локального JSON")
         func loadVideosContainsTitlesFromLocalJSON() throws {
             // Given & When
             let videos = try youtubeService.loadVideos()
@@ -107,7 +109,7 @@ extension AllInfopostsTests {
             #expect(videos.contains(where: { !$0.title.isEmpty }))
         }
 
-        @Test
+        @Test("Заголовок дня использует найденное название видео")
         func dayDisplayTitleUsesResolvedVideoTitleWhenAvailable() {
             // Given
             let video = YouTubeVideo(dayNumber: 1, url: "https://www.youtube.com/embed/test", title: "Resolved title")
@@ -119,7 +121,7 @@ extension AllInfopostsTests {
             #expect(displayTitle == "Resolved title")
         }
 
-        @Test
+        @Test("Заголовок дня откатывается к запасному при пустом названии")
         func dayDisplayTitleFallsBackWhenVideoTitleIsEmpty() {
             // Given
             let video = YouTubeVideo(dayNumber: 1, url: "https://www.youtube.com/embed/test", title: "")
@@ -131,7 +133,7 @@ extension AllInfopostsTests {
             #expect(displayTitle == YouTubeVideoService.dayTitleFallback)
         }
 
-        @Test
+        @Test("Кэширует загруженные видео")
         func caching() throws {
             // Given
             let firstLoad = try youtubeService.loadVideos()

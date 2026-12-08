@@ -1,4 +1,6 @@
 import SwiftUI
+
+// swiftlint:disable:next banned_import - UIApplication.alternateIconName — смена иконки
 import UIKit
 
 extension ThemeIconScreen {

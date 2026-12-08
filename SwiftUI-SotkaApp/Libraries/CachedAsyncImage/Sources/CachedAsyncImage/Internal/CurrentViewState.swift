@@ -1,3 +1,4 @@
+// swiftlint:disable:next banned_import - состояние загрузки хранит UIImage
 import UIKit
 
 /// Состояние вьюхи с картинкой

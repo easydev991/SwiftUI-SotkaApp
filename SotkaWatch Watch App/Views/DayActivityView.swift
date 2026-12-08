@@ -36,9 +36,7 @@ struct DayActivityView: View {
 
 #Preview("День 10, активность не выбрана") {
     DayActivityView(
-        onSelect: {
-            print("Выбрали активность \($0)")
-        },
+        onSelect: { _ in },
         onDelete: { _ in },
         selectedActivity: nil,
         workoutData: nil,
@@ -52,7 +50,6 @@ struct DayActivityView: View {
     @Previewable @State var activity: DayActivityType? = .workout
     DayActivityView(
         onSelect: {
-            print("Выбрали активность \($0)")
             activity = $0
         },
         onDelete: { _ in },

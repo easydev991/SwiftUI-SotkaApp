@@ -1,9 +1,14 @@
 import OSLog
+
+// swiftlint:disable:next banned_import - UIImage(named:) — загрузка ассетов
 import UIKit
 
 /// Менеджер для работы с изображениями инфопостов из Assets.xcassets
 enum ImageAssetManager {
-    private static let logger = Logger(subsystem: Bundle.sotkaAppBundleId, category: String(describing: ImageAssetManager.self))
+    private static let logger = Logger(
+        subsystem: Bundle.main.bundleIdentifier ?? "SotkaApp",
+        category: String(describing: ImageAssetManager.self)
+    )
 
     /// Копирует изображение из Assets во временную директорию
     /// - Parameters:

@@ -83,7 +83,7 @@ public extension CachedImage {
     ScrollView {
         ForEach(CachedImage.Mode.allCases, id: \.self) { mode in
             CachedImage(
-                url: .init(string: "https://workout.su/img/avatar_default.jpg")!,
+                url: .init(string: "https://workout.su/img/avatar_default.jpg"),
                 mode: mode
             )
         }

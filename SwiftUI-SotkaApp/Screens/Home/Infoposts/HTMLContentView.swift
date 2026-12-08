@@ -1,5 +1,7 @@
 import OSLog
 import SwiftUI
+
+// swiftlint:disable:next banned_import - UIViewRepresentable с WKWebView
 import UIKit
 import WebKit
 

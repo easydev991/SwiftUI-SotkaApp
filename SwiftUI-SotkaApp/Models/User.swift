@@ -2,7 +2,7 @@ import Foundation
 import OSLog
 import SwiftData
 
-private let logger = Logger(subsystem: Bundle.sotkaAppBundleId, category: String(describing: User.self))
+private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "SotkaApp", category: String(describing: User.self))
 
 @Model
 final class User {

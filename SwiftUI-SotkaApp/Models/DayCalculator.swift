@@ -2,7 +2,7 @@ import Foundation
 import OSLog
 
 private let logger = Logger(
-    subsystem: Bundle.main.bundleIdentifier!,
+    subsystem: Bundle.main.bundleIdentifier ?? "SotkaApp",
     category: String(describing: DayCalculator.self)
 )
 

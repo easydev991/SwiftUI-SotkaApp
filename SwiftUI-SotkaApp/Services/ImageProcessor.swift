@@ -1,4 +1,6 @@
 import OSLog
+
+// swiftlint:disable:next banned_import - обработка UIImage
 import UIKit
 
 enum ImageProcessor {
@@ -58,5 +60,8 @@ enum ImageProcessor {
 }
 
 private extension Logger {
-    static let imageProcessor = Logger(subsystem: Bundle.sotkaAppBundleId, category: String(describing: ImageProcessor.self))
+    static let imageProcessor = Logger(
+        subsystem: Bundle.main.bundleIdentifier ?? "SotkaApp",
+        category: String(describing: ImageProcessor.self)
+    )
 }

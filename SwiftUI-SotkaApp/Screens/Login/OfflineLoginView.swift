@@ -14,7 +14,7 @@ struct OfflineLoginView: View {
             subtitleView
             VStack(spacing: 12) {
                 ForEach(Gender.allCases, id: \.self) { gender in
-                    makeButton(for: gender)
+                    makeButtonView(for: gender)
                 }
                 genderHintView
             }
@@ -47,7 +47,7 @@ private extension OfflineLoginView {
         }
     }
 
-    func makeButton(for gender: Gender) -> some View {
+    func makeButtonView(for gender: Gender) -> some View {
         Button {
             selectedGender = gender
         } label: {
@@ -112,7 +112,7 @@ private extension OfflineLoginView {
 #Preview {
     NavigationStack {
         OfflineLoginView(
-            closeAction: { print("нажали крестик") }
+            closeAction: {}
         )
         .padding()
         .environment(AuthHelperImp())

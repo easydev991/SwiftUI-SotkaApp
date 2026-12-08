@@ -1,20 +1,35 @@
 #!/bin/sh
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
+# Только уже чистые проверки: swiftlint --strict подключается отдельно после этапа 5
+# (на текущем долге строгий линт даёт exit 2 и заблокировал бы любой push).
+
 # Проверка форматирования Swift-кода перед push
-if command -v swiftformat >/dev/null 2>&1; then
-  echo "Проверка форматирования Swift-кода..."
-  if ! swiftformat --lint .; then
-    echo "Ошибка: Код не отформатирован. Запустите 'make format' для исправления."
-    exit 1
-  fi
-  echo "Форматирование Swift-кода в порядке."
-else
-  echo "Предупреждение: swiftformat не найден. Установите его с помощью 'brew install swiftformat'."
+if ! command -v swiftformat >/dev/null 2>&1; then
+  echo "Ошибка: swiftformat не найден. Запусти make setup (brew install swiftformat)." >&2
+  exit 1
 fi
+echo "Проверка форматирования Swift-кода..."
+if ! swiftformat --lint .; then
+  echo "Ошибка: Код не отформатирован. Запустите 'make format' для исправления." >&2
+  exit 1
+fi
+echo "Форматирование Swift-кода в порядке."
+
+# Проверка Markdown-файлов перед push
+if ! command -v markdownlint >/dev/null 2>&1; then
+  echo "Ошибка: markdownlint не найден. Запусти make setup (npm install -g markdownlint-cli)." >&2
+  exit 1
+fi
+echo "Проверка Markdown-файлов..."
+if ! markdownlint --dot "**/*.md"; then
+  echo "Ошибка: markdownlint нашёл нарушения. Запустите 'make format' для исправления." >&2
+  exit 1
+fi
+echo "Markdown-файлы в порядке."
 
 # Тесты python-скриптов хуков (быстрые, <1 c)
 if ! make test_scripts; then
-  echo "Ошибка: тесты скриптов не прошли. Запусти make test_scripts для деталей."
+  echo "Ошибка: тесты скриптов не прошли. Запусти make test_scripts для деталей." >&2
   exit 1
 fi

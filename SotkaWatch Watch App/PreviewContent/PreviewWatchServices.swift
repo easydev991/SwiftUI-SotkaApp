@@ -34,9 +34,7 @@ final class PreviewWatchConnectivityService: WatchConnectivityServiceProtocol {
         self.restTime = restTime
     }
 
-    func sendActivityType(day _: Int, activityType _: DayActivityType) async throws {
-        print("Заглушка sendActivityType")
-    }
+    func sendActivityType(day _: Int, activityType _: DayActivityType) async throws {}
 
     func requestCurrentActivity(day _: Int) async throws -> DayActivityType? {
         .workout
@@ -61,12 +59,8 @@ final class PreviewWatchConnectivityService: WatchConnectivityServiceProtocol {
         executionType _: ExerciseExecutionType,
         trainings _: [WorkoutPreviewTraining],
         comment _: String?
-    ) async throws {
-        print("Заглушка sendWorkoutResult")
-    }
+    ) async throws {}
 
-    func deleteActivity(day _: Int) async throws {
-        print("Заглушка deleteActivity")
-    }
+    func deleteActivity(day _: Int) async throws {}
 }
 #endif

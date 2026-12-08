@@ -1,3 +1,4 @@
+// swiftlint:disable:next banned_import - UIImagePickerController недоступен в SwiftUI
 import UIKit
 
 extension UIImagePickerController.SourceType: @retroactive Identifiable {
@@ -6,7 +7,8 @@ extension UIImagePickerController.SourceType: @retroactive Identifiable {
         case .camera: "camera"
         case .photoLibrary: "photoLibrary"
         case .savedPhotosAlbum: "savedPhotosAlbum"
-        @unknown default: fatalError()
+        @unknown default:
+            "unknown-\(rawValue)"
         }
     }
 }

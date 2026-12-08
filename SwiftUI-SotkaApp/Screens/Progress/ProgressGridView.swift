@@ -39,7 +39,7 @@ private extension ProgressGridView {
                     .frame(width: 10, height: 10)
                 // Заголовки для каждой секции
                 ForEach(UserProgress.Section.allCases, id: \.self) { section in
-                    dayHeaderView(for: section)
+                    makeDayHeaderView(for: section)
                 }
             }
 
@@ -56,15 +56,15 @@ private extension ProgressGridView {
             ForEach(UserProgress.DataType.allCases, id: \.self) { dataType in
                 GridRow {
                     // Иконка типа упражнения
-                    exerciseIconView(for: dataType)
+                    makeExerciseIconView(for: dataType)
 
                     // Данные прогресса для каждого дня
                     ForEach(UserProgress.Section.allCases, id: \.self) { section in
-                        let (progress, isDisabled) = makeModel(for: section)
+                        let (progress, isDisabled) = progressEntry(for: section)
                         Button {
                             onProgressTap(progress)
                         } label: {
-                            progressDataView(progress: progress, type: dataType)
+                            makeProgressDataView(progress: progress, type: dataType)
                         }
                         .buttonStyle(.plain)
                         .disabled(isDisabled)
@@ -84,11 +84,11 @@ private extension ProgressGridView {
 
                     // Фотографии для каждого дня
                     ForEach(UserProgress.Section.allCases, id: \.self) { section in
-                        let (progress, isDisabled) = makeModel(for: section)
+                        let (progress, isDisabled) = progressEntry(for: section)
                         Button {
                             onPhotoTap(progress)
                         } label: {
-                            progressPhotoView(progress: progress, type: photoType)
+                            makeProgressPhotoView(progress: progress, type: photoType)
                         }
                         .buttonStyle(.plain)
                         .disabled(isDisabled)
@@ -98,13 +98,13 @@ private extension ProgressGridView {
         }
     }
 
-    func dayHeaderView(for section: UserProgress.Section) -> some View {
+    func makeDayHeaderView(for section: UserProgress.Section) -> some View {
         Text(section.localizedTitle)
             .fontWeight(.semibold)
             .fixedSize()
     }
 
-    func exerciseIconView(for dataType: UserProgress.DataType) -> some View {
+    func makeExerciseIconView(for dataType: UserProgress.DataType) -> some View {
         VStack(spacing: 4) {
             dataType.icon
                 .resizable()
@@ -118,7 +118,7 @@ private extension ProgressGridView {
         }
     }
 
-    func progressDataView(
+    func makeProgressDataView(
         progress: UserProgress,
         type: UserProgress.DataType
     ) -> some View {
@@ -127,7 +127,7 @@ private extension ProgressGridView {
             .minimumScaleFactor(0.75)
     }
 
-    func progressPhotoView(
+    func makeProgressPhotoView(
         progress: UserProgress,
         type: ProgressPhotoType
     ) -> some View {
@@ -151,7 +151,7 @@ private extension ProgressGridView {
     }
 
     /// Возвращает модель прогресса для указанной секции или заглушку
-    func makeModel(for section: UserProgress.Section) -> (progress: UserProgress, isDisabled: Bool) {
+    func progressEntry(for section: UserProgress.Section) -> (progress: UserProgress, isDisabled: Bool) {
         let progress = progressItems.first { $0.id == section.rawValue } ?? .init(id: section.rawValue)
         let isDisabled = currentDay < section.rawValue
         return (progress, isDisabled)
@@ -162,11 +162,9 @@ private extension ProgressGridView {
 #Preview("Без прогресса") {
     ProgressGridView(
         user: .preview,
-        onProgressTap: { progress in
-            print("нажали на день \(progress.id)")
+        onProgressTap: { _ in
         },
-        onPhotoTap: { progress in
-            print("нажали на фото для дня \(progress.id)")
+        onPhotoTap: { _ in
         }
     )
     .currentDay(1)
@@ -175,11 +173,9 @@ private extension ProgressGridView {
 #Preview("День 1") {
     ProgressGridView(
         user: .previewWithDay1Progress,
-        onProgressTap: { progress in
-            print("нажали на день \(progress.id)")
+        onProgressTap: { _ in
         },
-        onPhotoTap: { progress in
-            print("нажали на фото для дня \(progress.id)")
+        onPhotoTap: { _ in
         }
     )
     .currentDay(1)
@@ -188,11 +184,9 @@ private extension ProgressGridView {
 #Preview("День 49 (продвинутый блок)") {
     ProgressGridView(
         user: .previewWithDay49Progress,
-        onProgressTap: { progress in
-            print("нажали на день \(progress.id)")
+        onProgressTap: { _ in
         },
-        onPhotoTap: { progress in
-            print("нажали на фото для дня \(progress.id)")
+        onPhotoTap: { _ in
         }
     )
     .currentDay(49)
@@ -201,11 +195,9 @@ private extension ProgressGridView {
 #Preview("День 100") {
     ProgressGridView(
         user: .previewWithDay100Progress,
-        onProgressTap: { progress in
-            print("нажали на день \(progress.id)")
+        onProgressTap: { _ in
         },
-        onPhotoTap: { progress in
-            print("нажали на фото для дня \(progress.id)")
+        onPhotoTap: { _ in
         }
     )
     .currentDay(100)
@@ -214,11 +206,9 @@ private extension ProgressGridView {
 #Preview("Дни 1 + 49 (продвинутый блок)") {
     ProgressGridView(
         user: .previewWithDay1And49Progress,
-        onProgressTap: { progress in
-            print("нажали на день \(progress.id)")
+        onProgressTap: { _ in
         },
-        onPhotoTap: { progress in
-            print("нажали на фото для дня \(progress.id)")
+        onPhotoTap: { _ in
         }
     )
     .currentDay(49)
@@ -227,11 +217,9 @@ private extension ProgressGridView {
 #Preview("Дни 49 + 100") {
     ProgressGridView(
         user: .previewWithDay49And100Progress,
-        onProgressTap: { progress in
-            print("нажали на день \(progress.id)")
+        onProgressTap: { _ in
         },
-        onPhotoTap: { progress in
-            print("нажали на фото для дня \(progress.id)")
+        onPhotoTap: { _ in
         }
     )
     .currentDay(100)
@@ -240,11 +228,9 @@ private extension ProgressGridView {
 #Preview("Дни 1 + 100") {
     ProgressGridView(
         user: .previewWithDay1And100Progress,
-        onProgressTap: { progress in
-            print("нажали на день \(progress.id)")
+        onProgressTap: { _ in
         },
-        onPhotoTap: { progress in
-            print("нажали на фото для дня \(progress.id)")
+        onPhotoTap: { _ in
         }
     )
     .currentDay(100)
@@ -253,11 +239,9 @@ private extension ProgressGridView {
 #Preview("Все дни") {
     ProgressGridView(
         user: .previewWithAllProgress,
-        onProgressTap: { progress in
-            print("нажали на день \(progress.id)")
+        onProgressTap: { _ in
         },
-        onPhotoTap: { progress in
-            print("нажали на фото для дня \(progress.id)")
+        onPhotoTap: { _ in
         }
     )
     .currentDay(100)
@@ -266,11 +250,9 @@ private extension ProgressGridView {
 #Preview("Доступность кнопок - день 1") {
     ProgressGridView(
         user: .preview,
-        onProgressTap: { progress in
-            print("нажали на день \(progress.id)")
+        onProgressTap: { _ in
         },
-        onPhotoTap: { progress in
-            print("нажали на фото для дня \(progress.id)")
+        onPhotoTap: { _ in
         }
     )
     .currentDay(1)
@@ -279,11 +261,9 @@ private extension ProgressGridView {
 #Preview("Доступность кнопок - день 49 (средний прогресс доступен)") {
     ProgressGridView(
         user: .previewWithDay49Progress,
-        onProgressTap: { progress in
-            print("нажали на день \(progress.id)")
+        onProgressTap: { _ in
         },
-        onPhotoTap: { progress in
-            print("нажали на фото для дня \(progress.id)")
+        onPhotoTap: { _ in
         }
     )
     .currentDay(49)

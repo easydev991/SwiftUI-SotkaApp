@@ -3,7 +3,7 @@ import OSLog
 
 /// Парсер HTML файлов инфопостов
 struct InfopostParser {
-    private let logger = Logger(subsystem: Bundle.sotkaAppBundleId, category: String(describing: InfopostParser.self))
+    private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "SotkaApp", category: String(describing: InfopostParser.self))
 
     let filename: String
     let language: String
@@ -69,6 +69,7 @@ struct InfopostParser {
     ///   - infopost: Инфопост для проверки наличия YouTube видео
     ///   - youtubeService: Сервис для работы с YouTube видео
     /// - Returns: Подготовленный HTML контент
+    @MainActor
     func prepareHTMLForDisplay(
         _ html: String,
         fontSize: FontSize,
@@ -125,6 +126,7 @@ private extension InfopostParser {
     private static let youtubeLinkNormalizer = YouTubeLinkNormalizer()
     private static let lineBreakWithPadding = "\n<br>\n"
 
+    @MainActor
     func transformHTMLContent(_ html: String, fontSize: FontSize, youtubeService: YouTubeVideoService) -> String {
         logger.debug("🧹 Этап 1: Очистка HTML от лишних элементов")
         let cleanedHTML = cleanHTMLContent(html)
@@ -145,6 +147,7 @@ private extension InfopostParser {
         return htmlWithReplacedIframes
     }
 
+    @MainActor
     func enrichHTMLContentWithVideoAndScripts(
         _ html: String,
         infopost: Infopost,
@@ -348,6 +351,7 @@ private extension InfopostParser {
     ///   - infopost: Инфопост для проверки наличия видео
     ///   - youtubeService: Сервис для работы с YouTube видео
     /// - Returns: HTML с добавленным YouTube блоком
+    @MainActor
     func addYouTubeVideo(
         to html: String,
         infopost: Infopost,
@@ -415,6 +419,7 @@ private extension InfopostParser {
         }
     }
 
+    @MainActor
     func replaceYouTubeIframes(in html: String, youtubeService: YouTubeVideoService) -> String {
         guard let regex = Self.youtubeIframeRegex else {
             logger.error("❌ Ошибка компиляции regex для поиска iframe")
