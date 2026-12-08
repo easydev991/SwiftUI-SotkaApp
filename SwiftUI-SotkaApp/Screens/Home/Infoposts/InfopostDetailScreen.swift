@@ -41,11 +41,11 @@ struct InfopostDetailScreen: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
-                fontSizeButton
+                fontSizeButtonView
             }
             if infopost.isFavoriteAvailable {
                 ToolbarItem(placement: .topBarTrailing) {
-                    favoriteButton
+                    favoriteButtonView
                 }
             }
         }
@@ -66,7 +66,7 @@ struct InfopostDetailScreen: View {
 }
 
 private extension InfopostDetailScreen {
-    var fontSizeButton: some View {
+    var fontSizeButtonView: some View {
         Menu {
             Picker(.fontSize, selection: $fontSize) {
                 ForEach(FontSize.allCases) {
@@ -79,7 +79,7 @@ private extension InfopostDetailScreen {
         .accessibilityValue(fontSize.localizedTitle)
     }
 
-    var favoriteButton: some View {
+    var favoriteButtonView: some View {
         Button {
             let nextFavoriteState = !isFavorite
             analytics.log(

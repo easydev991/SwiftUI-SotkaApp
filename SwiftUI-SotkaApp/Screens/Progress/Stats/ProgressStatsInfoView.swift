@@ -27,7 +27,7 @@ struct ProgressStatsInfoView: View {
                         }
                     }
                 }
-                legendSection
+                legendSectionView
             }
             .scrollBounceBehavior(.basedOnSize)
             .navigationTitle(.progressStatsTitle)
@@ -63,7 +63,7 @@ extension ProgressStatsInfoView {
 }
 
 private extension ProgressStatsInfoView {
-    var legendSection: some View {
+    var legendSectionView: some View {
         Section(.progressStatsLegend) {
             ForEach(DayProgressStatus.allCases) { status in
                 HStack(spacing: 12) {

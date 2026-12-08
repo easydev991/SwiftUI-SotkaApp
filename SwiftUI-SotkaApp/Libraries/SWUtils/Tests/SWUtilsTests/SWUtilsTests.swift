@@ -2,8 +2,9 @@ import Foundation
 @testable import SWUtils
 import Testing
 
+@Suite("Общие утилиты SWUtils")
 struct SWUtilsTests {
-    @Test
+    @Test("queryAllowedURL кодирует кириллицу в URL")
     func queryAllowedURL() {
         let urlString: String? = "https://workout.su/uploads/userfiles/св3.jpg"
         let resultURL = urlString.queryAllowedURL

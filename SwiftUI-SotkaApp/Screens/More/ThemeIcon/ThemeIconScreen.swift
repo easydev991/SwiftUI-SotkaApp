@@ -13,10 +13,10 @@ struct ThemeIconScreen: View {
     var body: some View {
         List {
             Section {
-                themePicker
+                themePickerView
             }
             Section(.themeIconScreenIconSection) {
-                iconsGrid
+                iconsGridView
                     .buttonStyle(.plain)
             }
         }
@@ -30,17 +30,17 @@ struct ThemeIconScreen: View {
     }
 
     @ViewBuilder
-    private var themePicker: some View {
+    private var themePickerView: some View {
         @Bindable var settings = appSettings
         Picker(.themeIconScreenThemePicker, selection: $settings.appTheme) {
             ForEach(AppTheme.allCases) {
                 Text($0.localizedTitle).tag($0)
             }
         }
-        .accessibilityIdentifier("themePicker")
+        .accessibilityIdentifier("themePickerView")
     }
 
-    private var iconsGrid: some View {
+    private var iconsGridView: some View {
         LazyVGrid(
             columns: [GridItem(.adaptive(minimum: 65), alignment: .leading)],
             spacing: 32

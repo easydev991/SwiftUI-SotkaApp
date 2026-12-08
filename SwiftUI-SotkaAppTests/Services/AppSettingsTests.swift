@@ -3,6 +3,7 @@ import Foundation
 import Testing
 
 @MainActor
+@Suite("Настройки приложения")
 struct AppSettingsTests {
     @Test("Должен возвращать значение по умолчанию 60 секунд при отсутствии сохраненного значения")
     func defaultRestTime() throws {

@@ -2,8 +2,9 @@ import Foundation
 @testable import SWUtils
 import Testing
 
+@Suite("Сервис форматирования дат")
 struct DateFormatterServiceTests {
-    @Test
+    @Test("dateFromString парсит дату формата ISO")
     func dateFromString_isoShortDate() throws {
         var utcCalendar = Calendar(identifier: .iso8601)
         utcCalendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))

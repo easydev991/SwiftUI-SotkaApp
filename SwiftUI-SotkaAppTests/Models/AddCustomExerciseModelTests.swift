@@ -1,6 +1,7 @@
 @testable import SwiftUI_SotkaApp
 import Testing
 
+@Suite("Модель добавления своего упражнения")
 struct AddCustomExerciseModelTests {
     typealias SUT = EditCustomExerciseScreen.Model
 

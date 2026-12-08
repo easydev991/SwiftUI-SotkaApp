@@ -3,10 +3,11 @@ import Foundation
 import Testing
 
 extension AllInfopostsTests {
+    @Suite("Доступность избранного у инфопостов")
     struct InfopostFavoriteAvailabilityTests {
         // MARK: - Тесты для isFavoriteAvailable в инициализаторе
 
-        @Test
+        @Test("По умолчанию добавление в избранное доступно")
         func initWithDefaultIsFavoriteAvailable() {
             // Arrange & Act
             let infopost = Infopost(
@@ -21,7 +22,7 @@ extension AllInfopostsTests {
             #expect(infopost.isFavoriteAvailable)
         }
 
-        @Test
+        @Test("Инициализатор сохраняет переданный запрет избранного")
         func initWithCustomIsFavoriteAvailable() {
             // Arrange & Act
             let infopost = Infopost(
@@ -39,7 +40,7 @@ extension AllInfopostsTests {
 
         // MARK: - Тесты для логики isFavoriteAvailable в методе from
 
-        @Test
+        @Test("Файл about создаёт пост с запретом избранного")
         func fromMethodWithAboutFilename() {
             // Arrange
             let filename = "about"
@@ -62,7 +63,7 @@ extension AllInfopostsTests {
             #expect(infopost.section == .preparation)
         }
 
-        @Test
+        @Test("Обычный дневной файл разрешает избранное")
         func fromMethodWithRegularDayFilename() {
             // Arrange
             let filename = "d1"
@@ -85,7 +86,7 @@ extension AllInfopostsTests {
             #expect(infopost.section == .base)
         }
 
-        @Test
+        @Test("Файл aims создаёт подготовительный пост с избранным")
         func fromMethodWithAimsFilename() {
             // Arrange
             let filename = "aims"
@@ -108,7 +109,7 @@ extension AllInfopostsTests {
             #expect(infopost.section == .preparation)
         }
 
-        @Test
+        @Test("Файл organiz создаёт подготовительный пост с избранным")
         func fromMethodWithOrganizFilename() {
             // Arrange
             let filename = "organiz"
@@ -131,7 +132,7 @@ extension AllInfopostsTests {
             #expect(infopost.section == .preparation)
         }
 
-        @Test
+        @Test("Файл d0-women создаёт женский подготовительный пост")
         func fromMethodWithWomenFilename() {
             // Arrange
             let filename = "d0-women"
@@ -157,7 +158,7 @@ extension AllInfopostsTests {
 
         // MARK: - Тесты для различных типов файлов
 
-        @Test
+        @Test("Файл d50 относится к продвинутой секции")
         func fromMethodWithAdvancedDayFilename() {
             // Arrange
             let filename = "d50"
@@ -180,7 +181,7 @@ extension AllInfopostsTests {
             #expect(infopost.section == .advanced)
         }
 
-        @Test
+        @Test("Файл d95 относится к турбо секции")
         func fromMethodWithTurboDayFilename() {
             // Arrange
             let filename = "d95"
@@ -203,7 +204,7 @@ extension AllInfopostsTests {
             #expect(infopost.section == .turbo)
         }
 
-        @Test
+        @Test("Файл d100 относится к завершающей секции")
         func fromMethodWithConclusionDayFilename() {
             // Arrange
             let filename = "d100"
@@ -228,7 +229,7 @@ extension AllInfopostsTests {
 
         // MARK: - Тесты для граничных случаев
 
-        @Test
+        @Test("Пустое имя файла даёт подготовительную секцию")
         func fromMethodWithEmptyFilename() {
             // Arrange
             let filename = ""
@@ -250,7 +251,7 @@ extension AllInfopostsTests {
             #expect(infopost.section == .preparation)
         }
 
-        @Test
+        @Test("Имя файла с префиксом about запрещает избранное")
         func fromMethodWithAboutLikeFilename() {
             // Arrange
             let filename = "about-something"
@@ -273,7 +274,7 @@ extension AllInfopostsTests {
         }
 
         @MainActor
-        @Test(arguments: ["ru", "en"])
+        @Test("Загруженный пост about запрещает избранное", arguments: ["ru", "en"])
         func loadAboutInfopostMethod(language: String) throws {
             // Arrange
             let service = InfopostsService(

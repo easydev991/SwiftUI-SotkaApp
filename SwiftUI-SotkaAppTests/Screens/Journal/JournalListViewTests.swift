@@ -3,6 +3,7 @@ import Foundation
 import Testing
 
 @MainActor
+@Suite("Пагинация списка дневника")
 struct JournalListPaginationTests {
     @Test("Список строит диапазон дней до totalDays для авторизованного пользователя")
     func buildsSectionsUpToTotalDays() throws {

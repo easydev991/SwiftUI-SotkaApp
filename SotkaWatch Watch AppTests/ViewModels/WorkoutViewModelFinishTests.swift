@@ -3,6 +3,7 @@ import Foundation
 import Testing
 
 @MainActor
+@Suite("Завершение тренировки")
 struct WorkoutViewModelFinishTests {
     @Test("Должен завершать тренировку и возвращать результат")
     func finishWorkout() throws {

@@ -11,9 +11,9 @@ struct InfopostsListScreen: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            displayModePicker
+            displayModePickerView
             List(infopostsService.sectionsForDisplay) { sectionDisplay in
-                Section(header: makeHeader(for: sectionDisplay)) {
+                Section(header: makeHeaderView(for: sectionDisplay)) {
                     if !sectionDisplay.isCollapsed {
                         ForEach(sectionDisplay.infoposts) { infopost in
                             makeView(for: infopost)
@@ -27,7 +27,7 @@ struct InfopostsListScreen: View {
         .trackScreen(.infopostsList)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                aboutProgramButton
+                aboutProgramButtonView
             }
         }
         .onAppear {
@@ -50,7 +50,7 @@ struct InfopostsListScreen: View {
 
 private extension InfopostsListScreen {
     @ViewBuilder
-    var displayModePicker: some View {
+    var displayModePickerView: some View {
         if infopostsService.showDisplayModePicker {
             @Bindable var service = infopostsService
             Picker(.infopostsDisplayMode, selection: $service.displayMode) {
@@ -63,7 +63,7 @@ private extension InfopostsListScreen {
         }
     }
 
-    func makeHeader(for sectionDisplay: InfopostSectionDisplay) -> some View {
+    func makeHeaderView(for sectionDisplay: InfopostSectionDisplay) -> some View {
         Button {
             withAnimation {
                 infopostsService.didTapSection(sectionDisplay.section)
@@ -83,20 +83,20 @@ private extension InfopostsListScreen {
     func makeView(for infopost: Infopost) -> some View {
         NavigationLink(destination: InfopostDetailScreen(infopost: infopost)) {
             HStack(spacing: 12) {
-                makeIndicator(for: infopost)
+                makeIndicatorView(for: infopost)
                 Text(infopost.title)
             }
         }
         .swipeActions(edge: .leading, allowsFullSwipe: false) {
-            makeReadAction(for: infopost)
+            makeReadActionView(for: infopost)
         }
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-            makeFavoriteAction(for: infopost)
+            makeFavoriteActionView(for: infopost)
         }
     }
 
     @ViewBuilder
-    func makeIndicator(for infopost: Infopost) -> some View {
+    func makeIndicatorView(for infopost: Infopost) -> some View {
         if let isRead = try? infopostsService.isPostRead(infopost, modelContext: modelContext),
            !isRead {
             Circle()
@@ -106,7 +106,7 @@ private extension InfopostsListScreen {
     }
 
     @ViewBuilder
-    func makeReadAction(for infopost: Infopost) -> some View {
+    func makeReadActionView(for infopost: Infopost) -> some View {
         if let isRead = try? infopostsService.isPostRead(infopost, modelContext: modelContext),
            !isRead {
             Button {
@@ -120,7 +120,7 @@ private extension InfopostsListScreen {
     }
 
     @ViewBuilder
-    func makeFavoriteAction(for infopost: Infopost) -> some View {
+    func makeFavoriteActionView(for infopost: Infopost) -> some View {
         if infopost.isFavoriteAvailable {
             let isFavorite = infopostsService.isFavorite(infopost, modelContext: modelContext)
             Button {
@@ -142,12 +142,12 @@ private extension InfopostsListScreen {
     }
 
     @ViewBuilder
-    var aboutProgramButton: some View {
+    var aboutProgramButtonView: some View {
         if let aboutInfopost {
             NavigationLink(destination: InfopostDetailScreen(infopost: aboutInfopost)) {
                 Image(systemName: "info.circle")
             }
-            .accessibilityIdentifier("aboutProgramButton")
+            .accessibilityIdentifier("aboutProgramButtonView")
         }
     }
 }

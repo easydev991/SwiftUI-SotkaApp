@@ -21,7 +21,7 @@ struct WorkoutPreviewScreen: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                executionTypePicker
+                executionTypePickerView
                 workoutContentView
                 Spacer()
                 bottomButtonsView
@@ -35,7 +35,7 @@ struct WorkoutPreviewScreen: View {
                 }
                 if viewModel.shouldShowEditButton {
                     ToolbarItem(placement: .topBarTrailing) {
-                        openEditorButton
+                        openEditorButtonView
                     }
                 }
             }
@@ -78,7 +78,7 @@ struct WorkoutPreviewScreen: View {
 }
 
 private extension WorkoutPreviewScreen {
-    var openEditorButton: some View {
+    var openEditorButtonView: some View {
         Button {
             analytics.log(.userAction(action: .editWorkout(dayNumber: "\(day)")))
             showEditorScreen.toggle()
@@ -92,7 +92,7 @@ private extension WorkoutPreviewScreen {
     }
 
     @ViewBuilder
-    var executionTypePicker: some View {
+    var executionTypePickerView: some View {
         if viewModel.shouldShowExecutionTypePicker(modelContext: modelContext, day: day) {
             WorkoutPreviewExecutionTypePicker(
                 selection: .init(
@@ -120,7 +120,7 @@ private extension WorkoutPreviewScreen {
                     makePlannedCountView(for: selectedExecutionType)
                     if !viewModel.wasOriginallyPassed {
                         Divider()
-                        makeRestTimePicker(
+                        makeRestTimePickerView(
                             .init(
                                 get: { viewModel.restTime },
                                 set: { viewModel.updateRestTime($0) }
@@ -129,7 +129,7 @@ private extension WorkoutPreviewScreen {
                     }
                     if viewModel.canEditComment {
                         Divider()
-                        commentEditor
+                        commentEditorView
                     }
                 }
             }
@@ -141,7 +141,7 @@ private extension WorkoutPreviewScreen {
     func makeTrainingRowView(for training: WorkoutPreviewTraining) -> some View {
         TrainingRowView(
             id: training.id,
-            image: makeExerciseImage(for: training),
+            image: makeExerciseImageView(for: training),
             title: makeExerciseTitle(for: training),
             count: training.count,
             onAction: { id, action in
@@ -163,7 +163,7 @@ private extension WorkoutPreviewScreen {
         )
     }
 
-    func makeRestTimePicker(_ value: Binding<Int>) -> some View {
+    func makeRestTimePickerView(_ value: Binding<Int>) -> some View {
         Picker(selection: value) {
             ForEach(Constants.restPickerOptions, id: \.self) { seconds in
                 Text(RestTimeComponents(totalSeconds: seconds).localizedString).tag(seconds)
@@ -174,7 +174,7 @@ private extension WorkoutPreviewScreen {
         .pickerStyle(.navigationLink)
     }
 
-    var commentEditor: some View {
+    var commentEditorView: some View {
         SWTextEditor(
             text: .init(
                 get: { viewModel.comment ?? "" },
@@ -189,7 +189,7 @@ private extension WorkoutPreviewScreen {
         .focused($isCommentFocused)
     }
 
-    func makeExerciseImage(for training: WorkoutPreviewTraining) -> Image {
+    func makeExerciseImageView(for training: WorkoutPreviewTraining) -> Image {
         if let customTypeId = training.customTypeId,
            let customExercise = CustomExercise.fetch(by: customTypeId, in: modelContext) {
             customExercise.image

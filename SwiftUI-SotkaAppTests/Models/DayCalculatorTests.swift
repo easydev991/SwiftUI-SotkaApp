@@ -2,6 +2,7 @@ import Foundation
 @testable import SwiftUI_SotkaApp
 import Testing
 
+@Suite("Калькулятор дней тренировок")
 struct DayCalculatorTests {
     private let calendar = Calendar(identifier: .iso8601)
 

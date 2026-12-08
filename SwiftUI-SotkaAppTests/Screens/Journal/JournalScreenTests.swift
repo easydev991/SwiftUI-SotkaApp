@@ -3,6 +3,7 @@ import Foundation
 import Testing
 
 @MainActor
+@Suite("Экран дневника")
 struct JournalScreenTests {
     @Test("Toolbar-пагинация в list скрыта при totalDays <= 100")
     func listPaginationControlsAreHiddenForBaseProgram() {

@@ -34,10 +34,10 @@ Follow these repo-specific conventions and commands.
 ## Build/Lint/Format Commands
 
 - Builds and tests — via **xcode MCP** (`BuildProject`, `RunAllTests`, `RunSomeTests` with `targetName` + `testIdentifier`). An MCP call error is NOT a reason for fallback — fix the command and retry. Do not run tests with shell `xcodebuild`.
-- In every xcode MCP call pass `workspaceIdentifier` explicitly — the `workspace-…` ID from `XcodeListWorkspaces`. Without it the call fails when several projects are open, and a guessed ID may switch schemes in another project.
+- In every xcode MCP call pass `workspaceIdentifier` explicitly — the `workspace-…` ID from `XcodeListWorkspaces`. Without it the call fails when several projects are open, and a guessed ID may switch schemes in another project. These two rules are enforced by the ZCode hook (`scripts/zcode_tool_guard.py`).
 - `make setup` - Install all tools (Homebrew, rbenv, Ruby, bundler, fastlane, swiftformat, swiftlint).
 - `make format` - Format Swift code with swiftformat + markdown files with markdownlint.
-- `make check` - Read-only checks (fixes nothing): `swiftformat --lint .`, `swiftlint lint --strict --quiet`, `markdownlint --dot "**/*.md"`, `make test_scripts`. A missing tool prints «запусти make setup» and exits with error.
+- `make check` - Read-only checks (fixes nothing): `swiftformat --lint .`, `swiftlint lint --strict --quiet`, `markdownlint --dot "**/*.md"`, `make test_scripts`, `make check_localization` (scripts/check_localization.py). A missing tool prints «запусти make setup» and exits with error.
 - Git hooks are hard gates: `pre-commit` runs swiftlint (`--strict`) and `swiftformat --lint` on staged `*.swift` plus markdownlint on staged `*.md`; `pre-push` runs `swiftformat --lint .`, `markdownlint --dot "**/*.md"` and `make test_scripts`. A missing tool fails the hook — no skip.
 - swiftlint gates staged `*.swift` in the pre-commit hook (`--strict`): violations fail the commit — fix them (`swiftlint --fix <files>` or manually) and commit again; do not bypass the hook. Formatting rules are disabled in `.swiftlint.yml` on purpose (swiftformat owns formatting).
 - Watch tests run through xcode MCP too: switch scheme to `SotkaWatch Watch AppTests` (`XcodeSwitchScheme`, test plan `SotkaWatch-UnitTests`) and run via `RunSomeTests`/`RunAllTests`; only for watch-target changes.
@@ -70,7 +70,7 @@ Key `.swiftformat` settings applied by `make format`:
 ## SwiftUI View Conventions
 
 - Parameterless view fragments: computed property with `View` suffix (e.g., `var emptyStateView: some View`).
-- Parameterized view fragments: function with `make` prefix (e.g., `func makeIconButton(for type: IconType) -> some View`).
+- Parameterized view fragments: function with `make` prefix and `View` suffix (e.g., `func makeIconButtonView(for type: IconType) -> some View`). A `func` without parameters must be a `var` instead.
 - Use `@ViewBuilder` only for real conditional/multi-view composition, NOT for simple containers (VStack, HStack).
 - Keep one primary component per file.
 
@@ -95,7 +95,6 @@ Key `.swiftformat` settings applied by `make format`:
 - Prefer protocol types for dependencies.
 - Mark UI/stateful domain objects with `@MainActor`.
 - Adopt `Sendable` where cross-concurrency usage is expected.
-- No force unwrapping (`!`) in production or tests. Use `try #require(optional)` in tests.
 
 ## Error Handling and Logging
 
@@ -109,6 +108,7 @@ Key `.swiftformat` settings applied by `make format`:
 
 - Use modern SwiftUI + SwiftData + Observation stack.
 - Never use UIKit/Core Data unless SwiftUI cannot implement required functionality.
+- No force unwrapping (`!`) in production or tests — проверяется линтом (`force_unwrapping`, `make check`); в тестах — `try #require(optional)`.
 - Never leave unused code after refactoring.
 - Never add code without explicit request.
 - Test offline functionality for every feature.
@@ -119,6 +119,7 @@ Key `.swiftformat` settings applied by `make format`:
 2. Make smallest safe change set; avoid unrelated refactors.
 3. Build+test via xcode MCP (details above and in `testing` skill); an MCP call error — fix the command and retry, no fallback.
 4. Run `make format` after code changes.
+5. Acceptance gate: `make check` clean, build and tests green (via xcode MCP).
 
 ## Practical File Pointers
 

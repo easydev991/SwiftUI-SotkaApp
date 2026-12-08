@@ -4,6 +4,7 @@ import SwiftUI
 import Testing
 
 extension AllInfopostsTests {
+    @Suite("Секции инфопостов")
     struct InfopostSectionTests {
         // MARK: - Тесты свойства days
 

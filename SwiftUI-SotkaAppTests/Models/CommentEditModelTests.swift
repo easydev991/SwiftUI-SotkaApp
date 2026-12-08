@@ -1,6 +1,7 @@
 @testable import SwiftUI_SotkaApp
 import Testing
 
+@Suite("Модель редактирования комментария")
 struct CommentEditModelTests {
     typealias SUT = CommentEditModel
 

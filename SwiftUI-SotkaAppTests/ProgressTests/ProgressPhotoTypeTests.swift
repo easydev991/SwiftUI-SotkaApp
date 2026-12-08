@@ -3,6 +3,7 @@ import Foundation
 import Testing
 
 extension AllProgressTests {
+    @Suite("Типы фотографий прогресса")
     struct ProgressPhotoTypeTests {
         @Test("deleteRequestName возвращает правильные названия для DELETE запросов")
         func deleteRequestNameReturnsCorrectNamesForDeleteRequests() {

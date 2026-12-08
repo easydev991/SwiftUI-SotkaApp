@@ -14,8 +14,8 @@ struct CircularTimerView: View {
 
     var body: some View {
         ZStack {
-            backgroundCircle
-            foregroundCircle
+            backgroundCircleView
+            foregroundCircleView
             timerTextView
         }
         .frame(maxWidth: 250, maxHeight: 250)
@@ -33,12 +33,12 @@ private extension CircularTimerView {
         return String(format: "%02d:%02d", minutes, seconds)
     }
 
-    var backgroundCircle: some View {
+    var backgroundCircleView: some View {
         Circle()
             .stroke(Color.gray.opacity(0.3), lineWidth: 8)
     }
 
-    var foregroundCircle: some View {
+    var foregroundCircleView: some View {
         Circle()
             .trim(from: 0, to: 1.0 - progress)
             .stroke(

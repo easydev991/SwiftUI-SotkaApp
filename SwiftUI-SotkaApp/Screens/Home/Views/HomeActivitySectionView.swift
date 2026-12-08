@@ -79,7 +79,7 @@ private extension HomeActivitySectionView {
             } else {
                 HStack(spacing: 12) {
                     ForEach(DayActivityType.allCases, id: \.self) {
-                        makeButton(for: $0)
+                        makeButtonView(for: $0)
                             .buttonStyle(.plain)
                     }
                 }
@@ -90,7 +90,7 @@ private extension HomeActivitySectionView {
         .padding([.horizontal, .bottom], 12)
     }
 
-    func makeButton(for activityType: DayActivityType) -> some View {
+    func makeButtonView(for activityType: DayActivityType) -> some View {
         Button {
             actionFor(activityType, day: currentDay)
         } label: {

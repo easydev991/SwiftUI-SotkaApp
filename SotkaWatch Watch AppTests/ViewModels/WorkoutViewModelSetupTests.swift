@@ -3,6 +3,7 @@ import Foundation
 import Testing
 
 @MainActor
+@Suite("Подготовка данных тренировки")
 struct WorkoutViewModelSetupTests {
     @Test("Должен инициализировать данные тренировки для типа .cycles")
     func setupWorkoutDataForCycles() {

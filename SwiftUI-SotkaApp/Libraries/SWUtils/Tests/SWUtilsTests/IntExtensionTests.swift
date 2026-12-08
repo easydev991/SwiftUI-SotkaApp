@@ -1,6 +1,7 @@
 import SWUtils
 import Testing
 
+@Suite("Расширения Int")
 struct IntExtensionTests {
     // MARK: - stringFromInt Tests
 

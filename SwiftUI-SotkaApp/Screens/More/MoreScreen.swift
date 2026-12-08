@@ -17,34 +17,34 @@ struct MoreScreen: View {
         NavigationStack {
             List {
                 Section(.profile) {
-                    logoutButton
+                    logoutButtonView
                 }
                 Section(.settings) {
-                    appThemeAndIconButton
-                    appLanguageButton
+                    appThemeAndIconButtonView
+                    appLanguageButtonView
                     #if DEBUG
-                    debugCurrentDayPicker
+                    debugCurrentDayPickerView
                     #endif
-                    workoutSettingsButton
+                    workoutSettingsButtonView
                 }
                 if currentDay > 1 {
                     Section(.moreScreenResetProgramSection) {
-                        resetProgramButton
+                        resetProgramButtonView
                     }
                 }
                 Section(.aboutApp) {
-                    rateAppButton
-                    feedbackButton
-                    officialSiteButton
-                    shareAppButton
-                    appVersionText
+                    rateAppButtonView
+                    feedbackButtonView
+                    officialSiteButtonView
+                    shareAppButtonView
+                    appVersionTextView
                 }
                 Section(.otherApps) {
-                    swParksButton
-                    daysCounterButton
+                    swParksButtonView
+                    daysCounterButtonView
                 }
                 Section(.supportTheProject) {
-                    githubButton
+                    githubButtonView
                 }
             }
             .navigationTitle(.more)
@@ -55,7 +55,7 @@ struct MoreScreen: View {
 }
 
 private extension MoreScreen {
-    var logoutButton: some View {
+    var logoutButtonView: some View {
         Button(.logOut) {
             showLogoutDialog = true
         }
@@ -73,7 +73,7 @@ private extension MoreScreen {
         }
     }
 
-    var appThemeAndIconButton: some View {
+    var appThemeAndIconButtonView: some View {
         NavigationLink(destination: ThemeIconScreen(analytics: analytics)) {
             Text(.themeIconScreenTitle)
         }
@@ -81,7 +81,7 @@ private extension MoreScreen {
     }
 
     @ViewBuilder
-    var appLanguageButton: some View {
+    var appLanguageButtonView: some View {
         @Bindable var settings = appSettings
         let isRussian = locale.identifier.split(separator: "_").first == "ru"
         let currentLanguage: AppLanguage = isRussian ? .russian : .english
@@ -106,7 +106,7 @@ private extension MoreScreen {
     }
 
     #if DEBUG
-    var debugCurrentDayPicker: some View {
+    var debugCurrentDayPickerView: some View {
         Picker(.currentDay, selection: .init(
             get: { statusManager.currentDayCalculator?.currentDay ?? 1 },
             set: { statusManager.setCurrentDayForDebug($0) }
@@ -119,14 +119,14 @@ private extension MoreScreen {
     }
     #endif
 
-    var workoutSettingsButton: some View {
+    var workoutSettingsButtonView: some View {
         NavigationLink(destination: WorkoutSettingsScreen()) {
             Text(.workoutSettingsScreen)
         }
         .accessibilityIdentifier("workoutSettingsButton")
     }
 
-    var feedbackButton: some View {
+    var feedbackButtonView: some View {
         Button(.sendFeedback) {
             analytics.log(.userAction(action: .openFeedback))
             appSettings.sendFeedback()
@@ -134,7 +134,7 @@ private extension MoreScreen {
         .accessibilityIdentifier("sendFeedbackButton")
     }
 
-    var resetProgramButton: some View {
+    var resetProgramButtonView: some View {
         Button(.moreScreenResetProgramButton) {
             analytics.log(.userAction(action: .openResetProgramDialog))
             showResetDialog = true
@@ -156,7 +156,7 @@ private extension MoreScreen {
     }
 
     @ViewBuilder
-    var rateAppButton: some View {
+    var rateAppButtonView: some View {
         if let appReviewLink = Constants.appReviewURL {
             Link(.rateTheApp, destination: appReviewLink)
                 .accessibilityIdentifier("rateAppButton")
@@ -164,7 +164,7 @@ private extension MoreScreen {
     }
 
     @ViewBuilder
-    var officialSiteButton: some View {
+    var officialSiteButtonView: some View {
         if let officialSiteLink = Constants.workoutSuURL {
             Link(.officialWebsite, destination: officialSiteLink)
                 .accessibilityIdentifier("officialSiteButton")
@@ -172,7 +172,7 @@ private extension MoreScreen {
     }
 
     @ViewBuilder
-    var shareAppButton: some View {
+    var shareAppButtonView: some View {
         if let model = ShareAppURL(localeIdentifier: locale.identifier, appId: Constants.appId) {
             ShareLink(item: model.url) {
                 Text(.shareTheApp)
@@ -181,7 +181,7 @@ private extension MoreScreen {
         }
     }
 
-    var appVersionText: some View {
+    var appVersionTextView: some View {
         HStack {
             Text(.appVersion)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -191,7 +191,7 @@ private extension MoreScreen {
     }
 
     @ViewBuilder
-    var swParksButton: some View {
+    var swParksButtonView: some View {
         if let githubLink = Constants.swParksAppURL {
             Link(.streetWorkoutParks, destination: githubLink)
                 .accessibilityIdentifier("swParksButton")
@@ -199,7 +199,7 @@ private extension MoreScreen {
     }
 
     @ViewBuilder
-    var daysCounterButton: some View {
+    var daysCounterButtonView: some View {
         if let daysCounterLink = Constants.daysCounterAppURL {
             Link(.daysCounter, destination: daysCounterLink)
                 .accessibilityIdentifier("daysCounterButton")
@@ -207,7 +207,7 @@ private extension MoreScreen {
     }
 
     @ViewBuilder
-    var githubButton: some View {
+    var githubButtonView: some View {
         if let githubLink = Constants.githubPageURL {
             Link(.gitHub, destination: githubLink)
                 .accessibilityIdentifier("githubButton")

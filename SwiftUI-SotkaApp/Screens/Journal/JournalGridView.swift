@@ -32,7 +32,7 @@ struct JournalGridView: View {
             isPresented: .constant(dayForConfirmationDialog != nil),
             titleVisibility: .visible
         ) {
-            confirmationDialogContent
+            confirmationDialogContentView
         } message: {
             if let day = dayForConfirmationDialog {
                 Text(.journalDeleteEntryMessage(day))
@@ -93,7 +93,7 @@ private extension JournalGridView {
             spacing: 8
         ) {
             ForEach(section.days, id: \.self) { day in
-                makeDayButton(for: day)
+                makeDayButtonView(for: day)
                     .disabled(!JournalGridPagination.isDayEnabled(day: day, currentDay: currentDay))
             }
             if selectedPage == 0, pageDaysRange.upperBound == DayCalculator.baseProgramDays,
@@ -105,7 +105,7 @@ private extension JournalGridView {
         }
     }
 
-    func makeDayButton(for day: Int) -> some View {
+    func makeDayButtonView(for day: Int) -> some View {
         let activity = activitiesByDay[day]
         let textColor = activity != nil ? Color.contrastText : .swMainText
         let activityColor = activity?.activityType?.color ?? Color.gray.opacity(0.2)
@@ -164,7 +164,7 @@ private extension JournalGridView {
     }
 
     @ViewBuilder
-    var confirmationDialogContent: some View {
+    var confirmationDialogContentView: some View {
         if let dayForConfirmationDialog,
            let activity = activitiesByDay[dayForConfirmationDialog] {
             Button(.journalDelete, role: .destructive) {

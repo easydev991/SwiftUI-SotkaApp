@@ -3,6 +3,7 @@ import Testing
 
 /// Регрессионные тесты нотификации currentActivity через PHONE_COMMAND_AUTH_STATUS (Этап 9)
 @MainActor
+@Suite("Сброс активности при статусе авторизации")
 struct HomeViewModelAuthStatusActivityTests {
     /// Repro Этапа 9: при удалении активности iPhone пушит AUTH_STATUS без ключа currentActivity.
     /// Сервис должен сбросить currentActivity в nil, иначе протухшее значение блокирует

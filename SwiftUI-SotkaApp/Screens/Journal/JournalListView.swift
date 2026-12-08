@@ -18,7 +18,7 @@ struct JournalListView: View {
     var body: some View {
         Group {
             if shouldRenderFlatPage {
-                List(flatDays, id: \.self, rowContent: makeRowViewForList)
+                List(flatDays, id: \.self, rowContent: makeRowViewForListView)
             } else {
                 List(sectionDays, rowContent: makeSectionView)
             }
@@ -29,7 +29,7 @@ struct JournalListView: View {
             isPresented: $dayForConfirmationDialog.mappedToBool(),
             titleVisibility: .visible
         ) {
-            confirmationDialogContent
+            confirmationDialogContentView
         } message: {
             if let day = dayForConfirmationDialog {
                 Text(.journalDeleteEntryMessage(day))
@@ -84,7 +84,7 @@ private extension JournalListView {
         }
     }
 
-    func makeRowViewForList(for day: Int) -> some View {
+    func makeRowViewForListView(for day: Int) -> some View {
         makeRowView(for: day)
             .listRowInsets(
                 .init(
@@ -163,7 +163,7 @@ private extension JournalListView {
     }
 
     @ViewBuilder
-    var confirmationDialogContent: some View {
+    var confirmationDialogContentView: some View {
         if let dayForConfirmationDialog,
            let activity = activitiesByDay[dayForConfirmationDialog] {
             Button(.journalDelete, role: .destructive) {

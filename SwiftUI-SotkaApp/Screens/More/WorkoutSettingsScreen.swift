@@ -9,22 +9,22 @@ struct WorkoutSettingsScreen: View {
         List {
             @Bindable var settings = appSettings
             Section {
-                customExercisesButton
+                customExercisesButtonView
             }
             Section {
-                notificationToggle
+                notificationToggleView
                 if settings.workoutNotificationsEnabled {
-                    makeNotificationTimePicker($settings.workoutNotificationTime)
+                    makeNotificationTimePickerView($settings.workoutNotificationTime)
                 }
             }
             Section(.moreScreenRestGroup) {
-                makeRestTimePicker($settings.restTime)
-                makeTimerSoundToggle($settings.playTimerSound)
+                makeRestTimePickerView($settings.restTime)
+                makeTimerSoundToggleView($settings.playTimerSound)
                 if settings.playTimerSound {
-                    makeTimerSoundPicker($settings.timerSound)
+                    makeTimerSoundPickerView($settings.timerSound)
                 }
                 if UIDevice.current.userInterfaceIdiom == .phone {
-                    makeVibrateToggle($settings.vibrate)
+                    makeVibrateToggleView($settings.vibrate)
                 }
             }
         }
@@ -43,14 +43,14 @@ struct WorkoutSettingsScreen: View {
 }
 
 private extension WorkoutSettingsScreen {
-    var customExercisesButton: some View {
+    var customExercisesButtonView: some View {
         NavigationLink(destination: CustomExercisesScreen()) {
             Text(.customExercises)
         }
         .accessibilityIdentifier("customExercisesButton")
     }
 
-    var notificationToggle: some View {
+    var notificationToggleView: some View {
         Toggle(
             .workoutNotifications,
             isOn: .init(
@@ -62,7 +62,7 @@ private extension WorkoutSettingsScreen {
         )
     }
 
-    func makeNotificationTimePicker(_ value: Binding<Date>) -> some View {
+    func makeNotificationTimePickerView(_ value: Binding<Date>) -> some View {
         DatePicker(
             .notificationTime,
             selection: value,
@@ -70,15 +70,15 @@ private extension WorkoutSettingsScreen {
         )
     }
 
-    func makeTimerSoundToggle(_ value: Binding<Bool>) -> some View {
+    func makeTimerSoundToggleView(_ value: Binding<Bool>) -> some View {
         Toggle(.timerSoundToggle, isOn: value)
     }
 
-    func makeVibrateToggle(_ value: Binding<Bool>) -> some View {
+    func makeVibrateToggleView(_ value: Binding<Bool>) -> some View {
         Toggle(.timerVibrateToggle, isOn: value)
     }
 
-    func makeTimerSoundPicker(_ value: Binding<TimerSound>) -> some View {
+    func makeTimerSoundPickerView(_ value: Binding<TimerSound>) -> some View {
         Picker(.moreScreenTimerSound, selection: value) {
             ForEach(TimerSound.allCases, id: \.self) { sound in
                 Text(sound.displayName).tag(sound)
@@ -87,7 +87,7 @@ private extension WorkoutSettingsScreen {
         .pickerStyle(.navigationLink)
     }
 
-    func makeRestTimePicker(_ value: Binding<Int>) -> some View {
+    func makeRestTimePickerView(_ value: Binding<Int>) -> some View {
         Picker(.restTimePicker, selection: value) {
             ForEach(Constants.restPickerOptions, id: \.self) { seconds in
                 Text(RestTimeComponents(totalSeconds: seconds).localizedString).tag(seconds)

@@ -21,17 +21,17 @@ struct WorkoutExerciseEditorRowView: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            actionButton
+            actionButtonView
             ActivityRowView(
                 image: image,
                 title: title,
                 count: nil
             )
-            dragHandle
+            dragHandleView
         }
     }
 
-    private var actionButton: some View {
+    private var actionButtonView: some View {
         Button(
             role: mode == .removable ? .destructive : nil,
             action: onAction
@@ -45,7 +45,7 @@ struct WorkoutExerciseEditorRowView: View {
     }
 
     @ViewBuilder
-    private var dragHandle: some View {
+    private var dragHandleView: some View {
         #if !os(watchOS)
         if mode == .removable {
             Image(systemName: "line.3.horizontal")

@@ -1,4 +1,4 @@
-.PHONY: help setup setup_hook setup_snapshot setup_fastlane setup_ssh setup_markdownlint setup_periphery update update_fastlane update_swiftformat update_readme_versions test_readme_versions test_scripts test_ui_preflight_script test_get_video_titles_script get_video_titles check format screenshots ui_preflight_test_ui ui_preflight_screenshots upload_screenshots testflight fastlane increment_build test_ui scan_unused_code
+.PHONY: help setup setup_hook setup_snapshot setup_fastlane setup_ssh setup_markdownlint setup_periphery update update_fastlane update_swiftformat update_readme_versions test_readme_versions test_scripts test_ui_preflight_script test_get_video_titles_script test_new_test_script test_check_localization_script test_zcode_tool_guard_script get_video_titles check_localization check format screenshots ui_preflight_test_ui ui_preflight_screenshots upload_screenshots testflight fastlane increment_build test_ui scan_unused_code
 
 # Цвета и шрифт
 YELLOW=\033[1;33m
@@ -253,6 +253,22 @@ test_ui_preflight_script:
 test_get_video_titles_script:
 	@python3 -m unittest scripts.tests.test_get_video_titles
 
+## test_new_test_script: Запустить unit-тесты скрипта new_test.py
+test_new_test_script:
+	@python3 -m unittest scripts.tests.test_new_test
+
+## test_check_localization_script: Запустить unit-тесты скрипта check_localization.py
+test_check_localization_script:
+	@python3 -m unittest scripts.tests.test_check_localization
+
+## test_zcode_tool_guard_script: Запустить unit-тесты скрипта zcode_tool_guard.py
+test_zcode_tool_guard_script:
+	@python3 -m unittest scripts.tests.test_zcode_tool_guard
+
+## check_localization: Проверить, что у переводимых ключей Localizable.xcstrings есть переводы ru и en
+check_localization:
+	@python3 scripts/check_localization.py --root .
+
 ## get_video_titles: Обновить локальный JSON с заголовками YouTube-видео
 get_video_titles:
 	@if [ -z "$$YOUTUBE_API_KEY" ]; then \
@@ -262,15 +278,14 @@ get_video_titles:
 	fi
 	@python3 scripts/get_video_titles.py
 
-	@$(MAKE) test_ui_preflight_script
-
-	@$(MAKE) test_get_video_titles_script
-
 ## test_scripts: Запустить все тесты python-скриптов (быстро, <1 c)
 test_scripts:
 	@$(MAKE) test_readme_versions
 	@$(MAKE) test_ui_preflight_script
 	@$(MAKE) test_get_video_titles_script
+	@$(MAKE) test_new_test_script
+	@$(MAKE) test_check_localization_script
+	@$(MAKE) test_zcode_tool_guard_script
 
 ## update_fastlane: Обновить только fastlane и его зависимости
 update_fastlane:
@@ -313,6 +328,8 @@ check:
 	@swiftlint lint --strict --quiet
 	@printf "$(YELLOW)markdownlint...$(RESET)\n"
 	@markdownlint --dot "**/*.md"
+	@printf "$(YELLOW)check_localization...$(RESET)\n"
+	@$(MAKE) check_localization
 	@printf "$(YELLOW)make test_scripts...$(RESET)\n"
 	@$(MAKE) test_scripts
 	@printf "$(GREEN)Все проверки пройдены$(RESET)\n"

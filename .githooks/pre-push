@@ -1,8 +1,17 @@
 #!/bin/sh
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
-# Только уже чистые проверки: swiftlint --strict подключается отдельно после этапа 5
-# (на текущем долге строгий линт даёт exit 2 и заблокировал бы любой push).
+# Строгий линт Swift-кода перед push
+if ! command -v swiftlint >/dev/null 2>&1; then
+  echo "Ошибка: swiftlint не найден. Запусти make setup (brew install swiftlint)." >&2
+  exit 1
+fi
+echo "Строгий линт Swift-кода..."
+if ! swiftlint lint --strict --quiet; then
+  echo "Ошибка: swiftlint --strict нашёл нарушения. Исправь их и закоммить снова." >&2
+  exit 1
+fi
+echo "Строгий линт в порядке."
 
 # Проверка форматирования Swift-кода перед push
 if ! command -v swiftformat >/dev/null 2>&1; then

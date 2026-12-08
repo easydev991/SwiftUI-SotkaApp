@@ -3,6 +3,7 @@ import Foundation
 import Testing
 
 @MainActor
+@Suite("Управление этапами тренировки")
 struct WorkoutViewModelStepManagementTests {
     @Test("Должен завершать текущий этап и переходить к следующему")
     func completeCurrentStep() throws {

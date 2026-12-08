@@ -2,6 +2,7 @@ import Foundation
 @testable import SwiftUI_SotkaApp
 import Testing
 
+@Suite("Тип активности дня")
 struct DayActivityTypeTests {
     @Test("DayActivityType имеет правильные rawValue")
     func dayActivityTypeRawValues() {

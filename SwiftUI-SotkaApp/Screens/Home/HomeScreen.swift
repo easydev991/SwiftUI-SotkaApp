@@ -42,7 +42,7 @@ struct HomeScreen: View {
                         .padding()
                     }
                     .scrollBounceBehavior(.basedOnSize)
-                    .sheet(item: $sheetItem, content: makeSheetContent)
+                    .sheet(item: $sheetItem, content: makeSheetContentView)
                 } else {
                     loadingView
                 }
@@ -148,7 +148,7 @@ private extension HomeScreen {
     }
 
     @ViewBuilder
-    func makeSheetContent(for item: DayActivitySheetItem) -> some View {
+    func makeSheetContentView(for item: DayActivitySheetItem) -> some View {
         switch item {
         case let .comment(activity):
             EditCommentSheet(activity: activity)

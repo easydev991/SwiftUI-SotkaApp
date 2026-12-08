@@ -3,6 +3,7 @@ import Foundation
 import Testing
 
 @MainActor
+@Suite("ViewModel главного экрана часов")
 struct HomeViewModelTests {
     @Test("Инициализирует ViewModel с начальными значениями")
     func initializesViewModelWithDefaultValues() {

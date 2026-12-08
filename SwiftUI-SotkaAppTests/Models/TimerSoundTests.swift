@@ -2,6 +2,7 @@ import Foundation
 @testable import SwiftUI_SotkaApp
 import Testing
 
+@Suite("Звук таймера тренировки")
 struct TimerSoundTests {
     @Test("Должен возвращать правильное расширение файла")
     func fileExtension() {

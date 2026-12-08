@@ -4,6 +4,7 @@ import Testing
 import WatchConnectivity
 
 @MainActor
+@Suite("Связь часов с iPhone")
 struct WatchConnectivityServiceTests {
     @Test("Инициализирует WCSession при создании")
     func initializesWCSessionOnCreation() {
@@ -146,7 +147,7 @@ struct WatchConnectivityServiceTests {
     }
 
     @Test("Выбрасывает ошибку при отправке типа активности когда сессия недоступна")
-    func throwsErrorWhenSessionUnavailableForActivityType() async throws {
+    func throwsErrorWhenSessionUnavailableForActivityType() async {
         let authService = WatchAuthService()
         let mockSession = MockWCSession(isReachable: false)
         let service = WatchConnectivityService(authService: authService, sessionProtocol: mockSession)
@@ -157,7 +158,7 @@ struct WatchConnectivityServiceTests {
     }
 
     @Test("Выбрасывает ошибку при отправке результата тренировки когда сессия недоступна")
-    func throwsErrorWhenSessionUnavailableForWorkoutResult() async throws {
+    func throwsErrorWhenSessionUnavailableForWorkoutResult() async {
         let authService = WatchAuthService()
         let mockSession = MockWCSession(isReachable: false)
         let service = WatchConnectivityService(authService: authService, sessionProtocol: mockSession)
@@ -169,7 +170,7 @@ struct WatchConnectivityServiceTests {
     }
 
     @Test("Выбрасывает ошибку при запросе текущей активности когда сессия недоступна")
-    func throwsErrorWhenSessionUnavailableForCurrentActivity() async throws {
+    func throwsErrorWhenSessionUnavailableForCurrentActivity() async {
         let authService = WatchAuthService()
         let mockSession = MockWCSession(isReachable: false)
         let service = WatchConnectivityService(authService: authService, sessionProtocol: mockSession)
@@ -180,7 +181,7 @@ struct WatchConnectivityServiceTests {
     }
 
     @Test("Выбрасывает ошибку при запросе данных тренировки когда сессия недоступна")
-    func throwsErrorWhenSessionUnavailableForWorkoutData() async throws {
+    func throwsErrorWhenSessionUnavailableForWorkoutData() async {
         let authService = WatchAuthService()
         let mockSession = MockWCSession(isReachable: false)
         let service = WatchConnectivityService(authService: authService, sessionProtocol: mockSession)
@@ -368,7 +369,7 @@ struct WatchConnectivityServiceTests {
     }
 
     @Test("Выбрасывает ошибку при ошибке отправки сообщения")
-    func throwsErrorWhenMessageSendFails() async throws {
+    func throwsErrorWhenMessageSendFails() async {
         let authService = WatchAuthService()
         let mockSession = MockWCSession(isReachable: true)
         mockSession.shouldSucceed = false
@@ -397,7 +398,7 @@ struct WatchConnectivityServiceTests {
     }
 
     @Test("Выбрасывает ошибку при удалении активности когда сессия недоступна")
-    func throwsErrorWhenSessionUnavailableForDeleteActivity() async throws {
+    func throwsErrorWhenSessionUnavailableForDeleteActivity() async {
         let authService = WatchAuthService()
         let mockSession = MockWCSession(isReachable: false)
         let service = WatchConnectivityService(authService: authService, sessionProtocol: mockSession)
@@ -408,7 +409,7 @@ struct WatchConnectivityServiceTests {
     }
 
     @Test("Выбрасывает ошибку при ошибке отправки команды удаления")
-    func throwsErrorWhenDeleteActivityMessageSendFails() async throws {
+    func throwsErrorWhenDeleteActivityMessageSendFails() async {
         let authService = WatchAuthService()
         let mockSession = MockWCSession(isReachable: true)
         mockSession.shouldSucceed = false

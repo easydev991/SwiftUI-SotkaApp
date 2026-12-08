@@ -3,6 +3,7 @@ import Foundation
 import Testing
 
 @MainActor
+@Suite("Главный экран")
 struct HomeScreenTests {
     private let now = Date(timeIntervalSince1970: 1_700_000_000)
 

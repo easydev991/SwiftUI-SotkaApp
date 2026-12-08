@@ -22,7 +22,7 @@ struct CustomExercisesScreen: View {
             } else {
                 exercisesListView
                     .searchable(text: $searchQuery, placement: .navigationBarDrawer(displayMode: .automatic))
-                    .overlay { emptySearchViewIfNeeded }
+                    .overlay { emptySearchIfRequiredView }
             }
         }
         .animation(.bouncy, value: customExercises.isEmpty)
@@ -116,7 +116,7 @@ private extension CustomExercisesScreen {
         .accessibilityIdentifier("emptyStateView")
     }
 
-    var emptySearchViewIfNeeded: some View {
+    var emptySearchIfRequiredView: some View {
         ZStack {
             if filteredExercises.isEmpty, !searchQuery.isEmpty {
                 ContentUnavailableView.search

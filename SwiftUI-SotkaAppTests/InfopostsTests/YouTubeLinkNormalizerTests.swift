@@ -3,6 +3,7 @@ import Foundation
 import Testing
 
 extension AllInfopostsTests {
+    @Suite("Нормализация YouTube-ссылок")
     struct YouTubeLinkNormalizerTests {
         private let normalizer = YouTubeLinkNormalizer()
 

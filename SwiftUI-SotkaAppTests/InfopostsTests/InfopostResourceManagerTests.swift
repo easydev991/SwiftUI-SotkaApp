@@ -3,6 +3,7 @@ import Foundation
 import Testing
 
 extension AllInfopostsTests {
+    @Suite("Ресурсы инфопостов")
     struct InfopostResourceManagerTests {
         @Test(
             .disabled(
@@ -38,7 +39,7 @@ extension AllInfopostsTests {
             }
         }
 
-        @Test
+        @Test("Новая временная директория заменяет существующую")
         func createTempDirectoryRemovesExisting() async throws {
             let fileManager = FileManager.default
             let manager = InfopostResourceManager()
@@ -78,7 +79,7 @@ extension AllInfopostsTests {
             }
         }
 
-        @Test
+        @Test("Копирование ресурсов обрабатывает HTML с изображениями")
         func extractImageNamesFromHTML() throws {
             let manager = InfopostResourceManager()
 
@@ -101,7 +102,7 @@ extension AllInfopostsTests {
             #expect(result.contains("img/"))
         }
 
-        @Test
+        @Test("Копирование ресурсов распознаёт разные пути изображений")
         func extractImageNamesWithDifferentPatterns() throws {
             let manager = InfopostResourceManager()
 
@@ -124,7 +125,7 @@ extension AllInfopostsTests {
             #expect(!result.isEmpty)
         }
 
-        @Test
+        @Test("Копирование ресурсов оставляет HTML без изображений неизменным")
         func extractImageNamesWithNoImages() throws {
             let manager = InfopostResourceManager()
 
@@ -154,7 +155,7 @@ extension AllInfopostsTests {
             #expect(result == htmlContent)
         }
 
-        @Test
+        @Test("Копирование ресурсов обрабатывает расширения изображений в HTML")
         func updateImageExtensionsInHTML() throws {
             let manager = InfopostResourceManager()
 
@@ -175,7 +176,7 @@ extension AllInfopostsTests {
             #expect(result.contains("img/"))
         }
 
-        @Test
+        @Test("Копирование ресурсов создаёт временную директорию")
         func copyResourcesCreatesDirectories() throws {
             let fileManager = FileManager.default
             let manager = InfopostResourceManager()
@@ -203,7 +204,7 @@ extension AllInfopostsTests {
             #expect(fileManager.fileExists(atPath: tempDirectory.path))
         }
 
-        @Test
+        @Test("Копирование ресурсов возвращает пустой HTML без изменений")
         func copyResourcesWithEmptyHTML() throws {
             let manager = InfopostResourceManager()
 

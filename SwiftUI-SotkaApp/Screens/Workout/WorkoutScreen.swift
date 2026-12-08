@@ -23,12 +23,12 @@ struct WorkoutScreen: View {
             @Bindable var vm = viewModel
             List {
                 if vm.shouldShowExercisesReminder {
-                    exercisesReminderSection
+                    exercisesReminderSectionView
                 }
-                warmUpSection
-                workoutStepsSection
-                coolDownSection
-                stopWorkoutButtonSection
+                warmUpSectionView
+                workoutStepsSectionView
+                coolDownSectionView
+                stopWorkoutButtonSectionView
             }
             .navigationTitle(.workoutScreenTitle)
             .navigationBarTitleDisplayMode(.inline)
@@ -56,7 +56,7 @@ struct WorkoutScreen: View {
 }
 
 private extension WorkoutScreen {
-    var exercisesReminderSection: some View {
+    var exercisesReminderSectionView: some View {
         Section(.workoutScreenExercisesReminder) {
             ForEach(viewModel.trainings) { training in
                 ActivityRowView(
@@ -68,7 +68,7 @@ private extension WorkoutScreen {
         }
     }
 
-    var warmUpSection: some View {
+    var warmUpSectionView: some View {
         WorkoutRowView(
             title: WorkoutStep.warmUp.localizedTitle,
             state: viewModel.getStepState(for: .warmUp),
@@ -79,7 +79,7 @@ private extension WorkoutScreen {
     }
 
     @ViewBuilder
-    var workoutStepsSection: some View {
+    var workoutStepsSectionView: some View {
         switch viewModel.getEffectiveExecutionType() {
         case .cycles:
             ForEach(viewModel.getCycleSteps()) { stepState in
@@ -112,7 +112,7 @@ private extension WorkoutScreen {
         }
     }
 
-    var coolDownSection: some View {
+    var coolDownSectionView: some View {
         WorkoutRowView(
             title: WorkoutStep.coolDown.localizedTitle,
             state: viewModel.getStepState(for: .coolDown),
@@ -127,7 +127,7 @@ private extension WorkoutScreen {
         )
     }
 
-    var stopWorkoutButtonSection: some View {
+    var stopWorkoutButtonSectionView: some View {
         Section {
             Button(.workoutScreenStopWorkoutButton, role: .destructive) {
                 showStopWorkoutConfirmation = true

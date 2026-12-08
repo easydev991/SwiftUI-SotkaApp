@@ -15,9 +15,9 @@ struct WorkoutExerciseEditorScreen: View {
     var body: some View {
         NavigationStack {
             List {
-                dayExercisesSection
-                standardExercisesSection
-                customExercisesSection
+                dayExercisesSectionView
+                standardExercisesSectionView
+                customExercisesSectionView
             }
             .sheet(isPresented: $showCreateExerciseScreen) {
                 NavigationStack {
@@ -51,7 +51,7 @@ private extension WorkoutExerciseEditorScreen {
         editableExercises.count > 1
     }
 
-    var dayExercisesSection: some View {
+    var dayExercisesSectionView: some View {
         Section(.workoutExerciseEditorDayExercises) {
             ForEach(editableExercises) { exercise in
                 WorkoutExerciseEditorRowView(
@@ -70,7 +70,7 @@ private extension WorkoutExerciseEditorScreen {
         }
     }
 
-    var standardExercisesSection: some View {
+    var standardExercisesSectionView: some View {
         Section(.workoutExerciseEditorStandardExercises) {
             ForEach(ExerciseType.standardExercises, id: \.rawValue) { exerciseType in
                 WorkoutExerciseEditorRowView(
@@ -85,7 +85,7 @@ private extension WorkoutExerciseEditorScreen {
         }
     }
 
-    var customExercisesSection: some View {
+    var customExercisesSectionView: some View {
         Section(.workoutExerciseEditorCustomExercises) {
             ForEach(customExercises) { customExercise in
                 WorkoutExerciseEditorRowView(

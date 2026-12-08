@@ -3,6 +3,7 @@ import Foundation
 import Testing
 
 @MainActor
+@Suite("Этапы тренировки в режиме подходов")
 struct WorkoutViewModelSetsTests {
     @Test("Должен создавать правильную последовательность этапов для типа .sets с несколькими упражнениями")
     func initializeStepStatesForSetsWithMultipleExercises() {

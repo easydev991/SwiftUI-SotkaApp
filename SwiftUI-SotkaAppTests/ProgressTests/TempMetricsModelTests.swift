@@ -4,6 +4,7 @@ import SwiftData
 import Testing
 
 extension AllProgressTests {
+    @Suite("Временная модель метрик прогресса")
     struct TempMetricsModelTests {
         @Test("Инициализация с пустыми значениями")
         func initWithEmptyValues() {
@@ -341,7 +342,7 @@ extension AllProgressTests {
             #expect(!model.hasAnyFilledValue)
         }
 
-        @Test("CustomStringConvertible description")
+        @Test("Описание модели содержит все заполненные метрики")
         func customStringConvertibleDescription() {
             let model = TempMetricsModel(
                 pullUps: "10",

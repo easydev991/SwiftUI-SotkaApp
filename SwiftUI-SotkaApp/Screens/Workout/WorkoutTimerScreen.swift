@@ -25,7 +25,7 @@ struct WorkoutTimerScreen: View {
             Spacer()
             timerView
             Spacer()
-            finishButton
+            finishButtonView
         }
         .padding()
         .background(Color.swBackground)
@@ -135,7 +135,7 @@ private extension WorkoutTimerScreen {
         )
     }
 
-    var finishButton: some View {
+    var finishButtonView: some View {
         Button(.timerScreenFinishButton) {
             finishTimer(force: true)
         }

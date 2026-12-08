@@ -34,9 +34,9 @@ struct CustomExerciseScreen: View {
 
     private var regularView: some View {
         VStack(alignment: .leading, spacing: 20) {
-            titleSection
-            iconSection
-            datesSection
+            titleSectionView
+            iconSectionView
+            datesSectionView
             Spacer()
         }
         .padding()
@@ -55,9 +55,9 @@ struct CustomExerciseScreen: View {
         }
     }
 
-    private var titleSection: some View {
+    private var titleSectionView: some View {
         VStack(alignment: .leading, spacing: 8) {
-            makeSectionHeader("Exercise name")
+            makeSectionHeaderView("Exercise name")
             Text(exercise.name)
                 .font(.title2)
                 .fontWeight(.medium)
@@ -67,9 +67,9 @@ struct CustomExerciseScreen: View {
         .accessibilityValue(exercise.name)
     }
 
-    private var iconSection: some View {
+    private var iconSectionView: some View {
         VStack(alignment: .leading, spacing: 8) {
-            makeSectionHeader(String(localized: .icon))
+            makeSectionHeaderView(String(localized: .icon))
             exercise.image
                 .resizable().scaledToFit()
                 .frame(width: 64, height: 64)
@@ -80,12 +80,12 @@ struct CustomExerciseScreen: View {
         .accessibilityLabel(.exerciseIcon)
     }
 
-    private var datesSection: some View {
+    private var datesSectionView: some View {
         VStack(alignment: .leading, spacing: 12) {
-            makeSectionHeader(String(localized: .dates))
+            makeSectionHeaderView(String(localized: .dates))
             VStack(alignment: .leading, spacing: 8) {
-                makeDateRow(label: String(localized: .created), date: exercise.createDate)
-                makeDateRow(label: String(localized: .modified), date: exercise.modifyDate)
+                makeDateRowView(label: String(localized: .created), date: exercise.createDate)
+                makeDateRowView(label: String(localized: .modified), date: exercise.modifyDate)
             }
         }
         .accessibilityElement()
@@ -94,13 +94,13 @@ struct CustomExerciseScreen: View {
 }
 
 private extension CustomExerciseScreen {
-    func makeSectionHeader(_ title: String) -> some View {
+    func makeSectionHeaderView(_ title: String) -> some View {
         Text(title)
             .font(.headline)
             .foregroundStyle(.secondary)
     }
 
-    func makeDateRow(label: String, date: Date) -> some View {
+    func makeDateRowView(label: String, date: Date) -> some View {
         HStack {
             Text(label)
                 .foregroundStyle(.secondary)

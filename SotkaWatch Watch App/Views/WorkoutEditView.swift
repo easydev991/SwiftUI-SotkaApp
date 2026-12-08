@@ -13,8 +13,8 @@ struct WorkoutEditView: View {
 
     var body: some View {
         List {
-            dayExercisesSection
-            standardExercisesSection
+            dayExercisesSectionView
+            standardExercisesSectionView
         }
         .navigationTitle(.workoutExerciseEditorTitle)
         .navigationBarTitleDisplayMode(.inline)
@@ -34,7 +34,7 @@ struct WorkoutEditView: View {
         editableExercises.count > 1
     }
 
-    private var dayExercisesSection: some View {
+    private var dayExercisesSectionView: some View {
         Section(.workoutExerciseEditorDayExercises) {
             ForEach(editableExercises) { exercise in
                 WorkoutExerciseEditorRowView(
@@ -56,7 +56,7 @@ struct WorkoutEditView: View {
         }
     }
 
-    private var standardExercisesSection: some View {
+    private var standardExercisesSectionView: some View {
         Section(.workoutExerciseEditorStandardExercises) {
             ForEach(ExerciseType.standardExercises, id: \.rawValue) { exerciseType in
                 WorkoutExerciseEditorRowView(

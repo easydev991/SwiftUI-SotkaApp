@@ -10,7 +10,7 @@
 ## Технологический стек
 
 - Минимальная версия iOS 17.0
-- Swift 6.0 + SwiftUI + SwiftData + Observation
+- Swift 6.0 + SwiftUI + SwiftData + Observation (режим Swift 6 включён и в watch-таргетах: `SotkaWatch Watch App`, `SotkaWatch Watch AppTests`, `SotkaWatch Watch AppUITests` — `SWIFT_VERSION = 6.0`, строгая проверка конкурентности включается автоматически)
 - OSLog для логирования
 - TipKit для подсказок
 - Локальные пакеты (`SwiftUI-SotkaApp/Libraries/`): SWDesignSystem, SWUtils, CachedAsyncImage

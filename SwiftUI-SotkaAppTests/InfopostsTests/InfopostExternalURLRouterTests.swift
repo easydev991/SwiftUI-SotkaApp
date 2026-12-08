@@ -4,6 +4,7 @@ import Testing
 import WebKit
 
 extension AllInfopostsTests {
+    @Suite("Роутер внешних URL инфопостов")
     struct InfopostExternalURLRouterTests {
         private let router = InfopostExternalURLRouter()
 

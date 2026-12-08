@@ -20,10 +20,3 @@ logger.info("Синхронизировано \(count) элементов")
 logger.debug("Начинаем сохранение данных")
 logger.debug("Время выполнения: \(duration)ms")
 ```
-
-## Обращение к self в логах (создаем локальную копию)
-
-```swift
-let workoutId = self.workout.id
-logger.info("Тренировка \(workoutId) сохранена")
-```
