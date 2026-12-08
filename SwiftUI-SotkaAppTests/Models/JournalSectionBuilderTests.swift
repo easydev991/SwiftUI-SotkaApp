@@ -2,6 +2,7 @@ import Foundation
 @testable import SwiftUI_SotkaApp
 import Testing
 
+@Suite("Построитель секций дневника")
 struct JournalSectionBuilderTests {
     @Test("Для 100 дней возвращаются только базовые секции")
     func buildsBaseSectionsForOneHundredDays() {

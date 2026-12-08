@@ -1,6 +1,6 @@
 # Примеры unit-тестов
 
-Все сниппеты — из реальных тестов проекта. Образцы-файлы: `ReviewManagerTests.swift`, `ReviewStorageTests.swift`, `JournalPagePersistenceTests.swift`, `MockUserDefaults.swift`.
+Сниппеты — из реальных тестов проекта, кроме явно помеченных «условный пример». Образцы-файлы: `ReviewManagerTests.swift`, `ReviewStorageTests.swift`, `JournalPagePersistenceTests.swift`, `MockUserDefaults.swift`.
 
 ## Базовый синтаксис
 
@@ -99,6 +99,7 @@ func returnsPreparationForSpecialFiles(fileName: String) { ... }
 ## Проверка конкретной ошибки
 
 ```swift
+// условный пример — сервиса MyService в проекте нет
 @Test("Должен выбрасывать ошибку для несуществующего пользователя")
 func testUserNotFound() {
     #expect(throws: MyServiceError.userNotFound) {
@@ -110,6 +111,7 @@ func testUserNotFound() {
 ## Комментарии: плохо vs хорошо
 
 ```swift
+// условный пример — сервиса validateUser в проекте нет
 // ПЛОХО — комментарий дублирует #expect
 @Test
 func testUserValidation() {

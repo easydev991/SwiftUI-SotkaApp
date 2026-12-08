@@ -34,6 +34,10 @@ description: Правила работы с документацией прое�
 - `workout-preview-screen.md` - документация по экрану превью тренировки
 - `workout-screen.md` - документация по экрану выполнения тренировки
 - `workout-timer-screen.md` - документация по экрану таймера тренировки
+- `analytics-architecture.md` - архитектура аналитики
+- `apple-watch-development-plan.md` - план разработки watch-приложения
+- `calendar-extension.md` - документация по calendar extension
+- `youtube-video-titles-workflow.md` - воркфлоу заголовков YouTube-видео
 
 ## Обязательные правила работы с документацией
 

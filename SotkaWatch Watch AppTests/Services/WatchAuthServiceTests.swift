@@ -3,6 +3,7 @@ import Foundation
 import Testing
 
 @MainActor
+@Suite("Авторизация на часах")
 struct WatchAuthServiceTests {
     @Test("Инициализируется с isAuthorized = false")
     func initializesWithFalseAuthStatus() {

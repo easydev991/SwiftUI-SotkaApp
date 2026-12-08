@@ -2,6 +2,7 @@ import Foundation
 @testable import SwiftUI_SotkaApp
 import Testing
 
+@Suite("Модель главного экрана")
 struct HomeScreenModelTests {
     private let now = Date()
 

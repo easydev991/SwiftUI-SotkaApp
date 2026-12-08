@@ -4,10 +4,11 @@ import Testing
 
 extension AllInfopostsTests {
     /// Тесты для свойства shortTitle в модели Infopost
+    @Suite("Короткий заголовок инфопоста")
     struct InfopostShortTitleTests {
         // MARK: - Тесты для shortTitle
 
-        @Test
+        @Test("shortTitle убирает префикс дня из заголовка")
         func shortTitleRemovesDayPrefix() {
             // Given
             let infopost = Infopost(
@@ -26,7 +27,7 @@ extension AllInfopostsTests {
             #expect(shortTitle == "Вот и все")
         }
 
-        @Test
+        @Test("shortTitle убирает префикс дня вместе с точкой и пробелом")
         func shortTitleRemovesDayPrefixWithSpace() {
             // Given
             let infopost = Infopost(
@@ -45,7 +46,7 @@ extension AllInfopostsTests {
             #expect(shortTitle == "Начинаем тренировки")
         }
 
-        @Test
+        @Test("shortTitle оставляет заголовок без точки без изменений")
         func shortTitleHandlesTitleWithoutDot() {
             // Given
             let infopost = Infopost(
@@ -64,7 +65,7 @@ extension AllInfopostsTests {
             #expect(shortTitle == "О программе")
         }
 
-        @Test
+        @Test("shortTitle при нескольких точках обрезает только префикс дня")
         func shortTitleHandlesTitleWithMultipleDots() {
             // Given
             let infopost = Infopost(
@@ -83,7 +84,7 @@ extension AllInfopostsTests {
             #expect(shortTitle == "Продолжаем. Не останавливаемся")
         }
 
-        @Test
+        @Test("shortTitle возвращает пустую строку для пустого заголовка после точки")
         func shortTitleHandlesEmptyTitleAfterDot() {
             // Given
             let infopost = Infopost(
@@ -102,7 +103,7 @@ extension AllInfopostsTests {
             #expect(shortTitle == "")
         }
 
-        @Test
+        @Test("shortTitle работает для заголовка без пробела после точки")
         func shortTitleHandlesTitleWithoutSpaceAfterDot() {
             // Given
             let infopost = Infopost(
@@ -121,7 +122,7 @@ extension AllInfopostsTests {
             #expect(shortTitle == "Тренировка без пробела")
         }
 
-        @Test
+        @Test("shortTitle работает для английского заголовка")
         func shortTitleHandlesEnglishTitle() {
             // Given
             let infopost = Infopost(
@@ -140,7 +141,7 @@ extension AllInfopostsTests {
             #expect(shortTitle == "Start your journey")
         }
 
-        @Test
+        @Test("shortTitle работает для заголовка из одного слова")
         func shortTitleHandlesSingleWordTitle() {
             // Given
             let infopost = Infopost(

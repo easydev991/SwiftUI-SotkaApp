@@ -3,6 +3,7 @@ import Foundation
 import Testing
 
 extension AllProgressTests {
+    @Suite("Временная модель фотографии")
     struct TempPhotoModelTests {
         @Test("Инициализация с обычными данными")
         func initWithNormalData() {

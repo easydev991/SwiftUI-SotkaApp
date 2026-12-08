@@ -58,7 +58,7 @@ private extension HomeDayCountView {
                 .padding(.bottom, isIpad ? 12 : 8)
             Text(.congratulationsBody)
                 .multilineTextAlignment(.center)
-            rateAppButton
+            rateAppButtonView
         }
         .padding(.horizontal)
         .bold()
@@ -69,7 +69,7 @@ private extension HomeDayCountView {
         VStack(spacing: isIpad ? 20 : 12) {
             makeNumberView(for: calculator.currentDay)
                 .frame(height: isIpad ? 110 : 80)
-            rateAppButton
+            rateAppButtonView
         }
         .padding(.horizontal)
         .bold()
@@ -80,15 +80,15 @@ private extension HomeDayCountView {
         HStack(spacing: 0) {
             let currentDayTitle = String(localized: .currentDay)
             let daysLeftTitle = String(localized: .daysLeft)
-            makeDayStack(title: currentDayTitle, day: calculator.currentDay)
+            makeDayStackView(title: currentDayTitle, day: calculator.currentDay)
             Rectangle()
                 .fill(Color.swSeparators)
                 .frame(width: 1, height: isIpad ? 110 : 80)
-            makeDayStack(title: daysLeftTitle, day: calculator.daysLeft)
+            makeDayStackView(title: daysLeftTitle, day: calculator.daysLeft)
         }
     }
 
-    func makeDayStack(title: String, day: Int) -> some View {
+    func makeDayStackView(title: String, day: Int) -> some View {
         VStack(spacing: isIpad ? 8 : 4) {
             Text(title)
                 .font(isIpad ? .body : .footnote)
@@ -112,7 +112,7 @@ private extension HomeDayCountView {
     }
 
     @ViewBuilder
-    private var rateAppButton: some View {
+    private var rateAppButtonView: some View {
         if let appReviewLink = Constants.appReviewURL {
             Link(.rateTheApp, destination: appReviewLink)
                 .buttonStyle(SWButtonStyle(icon: .star, mode: .filled, size: .small))

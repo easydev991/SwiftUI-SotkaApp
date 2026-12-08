@@ -55,7 +55,7 @@ struct JournalScreen: View {
         .toolbar {
             if displayMode == .list {
                 ToolbarItem {
-                    sortButton
+                    sortButtonView
                 }
                 if #available(iOS 26.0, *) {
                     ToolbarSpacer(.fixed)
@@ -63,17 +63,17 @@ struct JournalScreen: View {
             }
             if shouldShowPaginationControls {
                 ToolbarItem {
-                    pagePicker
+                    pagePickerView
                 }
                 ToolbarItem {
-                    previousPageButton
+                    previousPageButtonView
                 }
                 ToolbarItem {
-                    nextPageButton
+                    nextPageButtonView
                 }
             }
             ToolbarItem(placement: .topBarTrailing) {
-                displayModeButton
+                displayModeButtonView
             }
         }
         .animation(.default, value: displayMode)
@@ -129,7 +129,7 @@ extension JournalScreen {
 }
 
 private extension JournalScreen {
-    var sortButton: some View {
+    var sortButtonView: some View {
         Menu {
             Picker(.journalListSortButtonLabel, selection: $sortOrder) {
                 ForEach(SortOrder.allCases, id: \.self) {
@@ -142,7 +142,7 @@ private extension JournalScreen {
         .accessibilityValue(sortOrder.localizedTitle)
     }
 
-    var displayModeButton: some View {
+    var displayModeButtonView: some View {
         Menu {
             Picker(.journalDisplayMode, selection: $displayMode) {
                 ForEach(DisplayMode.allCases) {
@@ -157,7 +157,7 @@ private extension JournalScreen {
         .accessibilityIdentifier("JournalDisplayModeButton")
     }
 
-    var pagePicker: some View {
+    var pagePickerView: some View {
         Menu {
             Picker(.journalRange, selection: $selectedPage) {
                 ForEach(0 ..< pageCount, id: \.self) { page in
@@ -170,7 +170,7 @@ private extension JournalScreen {
         }
     }
 
-    var previousPageButton: some View {
+    var previousPageButtonView: some View {
         Button {
             selectedPage = Self.previousPage(from: clampedSelectedPage, totalDays: totalDays)
         } label: {
@@ -180,7 +180,7 @@ private extension JournalScreen {
         .accessibilityLabel(.journalRangePrevious)
     }
 
-    var nextPageButton: some View {
+    var nextPageButtonView: some View {
         Button {
             selectedPage = Self.nextPage(from: clampedSelectedPage, totalDays: totalDays)
         } label: {

@@ -3,6 +3,7 @@ import Foundation
 import Testing
 
 @MainActor
+@Suite("Настройки уведомлений тренировок")
 struct AppSettingsNotificationTests {
     private let notificationsEnabledKey = "WorkoutTrainNotification"
     private let notificationTimeKey = "WorkoutTrainNotificationDate"

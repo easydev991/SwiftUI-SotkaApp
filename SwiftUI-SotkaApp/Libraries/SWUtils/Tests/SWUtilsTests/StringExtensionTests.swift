@@ -1,6 +1,7 @@
 import SWUtils
 import Testing
 
+@Suite("Расширения String")
 struct StringExtensionTests {
     // MARK: - isValidNonNegativeInteger Tests
 

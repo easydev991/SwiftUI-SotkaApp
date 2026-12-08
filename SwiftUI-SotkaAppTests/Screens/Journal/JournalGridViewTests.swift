@@ -3,6 +3,7 @@ import Foundation
 import Testing
 
 @MainActor
+@Suite("Сетка дневника")
 struct JournalGridViewTests {
     @Test("Контролы пагинации показываются только при totalDays > 100")
     func showsPaginationControlsOnlyWhenExtended() {

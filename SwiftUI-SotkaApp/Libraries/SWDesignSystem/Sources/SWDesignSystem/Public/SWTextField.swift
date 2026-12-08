@@ -39,7 +39,7 @@ public struct SWTextField: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            textField
+            textFieldView
                 .lineLimit(lineLimit)
                 .tint(.swAccent)
                 .foregroundStyle(Color.swMainText)
@@ -49,7 +49,7 @@ public struct SWTextField: View {
                         .strokeBorder(borderColor, lineWidth: 1)
                         .animation(.default, value: isFocused)
                 }
-            errorMessageViewIfNeeded
+            errorMessageIfRequiredView
                 .transition(.slide.combined(with: .opacity))
         }
         .animation(.default, value: errorState)
@@ -79,7 +79,7 @@ public extension SWTextField {
 
 private extension SWTextField {
     @ViewBuilder
-    var textField: some View {
+    var textFieldView: some View {
         if isSecure {
             SecureField(.init(placeholder), text: $text)
         } else {
@@ -93,7 +93,7 @@ private extension SWTextField {
     }
 
     @ViewBuilder
-    var errorMessageViewIfNeeded: some View {
+    var errorMessageIfRequiredView: some View {
         if let message = errorState?.message {
             Text(.init(message))
                 .font(.subheadline)

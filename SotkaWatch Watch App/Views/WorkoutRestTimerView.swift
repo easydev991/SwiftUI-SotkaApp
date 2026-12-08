@@ -28,7 +28,7 @@ struct WorkoutRestTimerView: View {
         .navigationTitle(.timerScreenTitle)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
-                finishButton
+                finishButtonView
             }
         }
         .onAppear {
@@ -111,7 +111,7 @@ struct WorkoutRestTimerView: View {
 }
 
 private extension WorkoutRestTimerView {
-    var finishButton: some View {
+    var finishButtonView: some View {
         Button {
             finishTimer(force: true)
         } label: {

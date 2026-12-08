@@ -3,6 +3,7 @@ import Foundation
 import Testing
 
 @MainActor
+@Suite("Режим выбранной активности")
 struct SelectedActivityViewModeTests {
     @Test("Создает .workout кейс когда activity == .workout и data != nil")
     func createsWorkoutCaseWhenActivityIsWorkoutAndDataExists() {

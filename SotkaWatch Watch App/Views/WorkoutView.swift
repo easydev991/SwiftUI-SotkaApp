@@ -64,7 +64,7 @@ struct WorkoutView: View {
             .navigationTitle(viewModel.getNavigationTitle())
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    stopWorkoutButton
+                    stopWorkoutButtonView
                 }
             }
             .onAppear {
@@ -117,7 +117,7 @@ private extension WorkoutView {
     var warmUpView: some View {
         VStack(spacing: 20) {
             Text(.workoutStepWarmUp).font(.headline)
-            actionButton
+            actionButtonView
         }
     }
 
@@ -157,7 +157,7 @@ private extension WorkoutView {
                     )
                 }
             }
-            actionButton
+            actionButtonView
         }
         .padding(.vertical)
     }
@@ -165,15 +165,15 @@ private extension WorkoutView {
     var coolDownView: some View {
         VStack(spacing: 20) {
             Text(.workoutStepCoolDown).font(.headline)
-            actionButton
+            actionButtonView
         }
     }
 
-    var actionButton: some View {
+    var actionButtonView: some View {
         Button(.done, action: viewModel.completeCurrentStep)
     }
 
-    var stopWorkoutButton: some View {
+    var stopWorkoutButtonView: some View {
         Button {
             showStopWorkoutConfirmation = true
         } label: {

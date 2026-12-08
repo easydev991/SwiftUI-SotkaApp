@@ -3,10 +3,11 @@ import Foundation
 import Testing
 
 extension AllInfopostsTests {
+    @Suite("Отображение секции инфопостов")
     struct InfopostSectionDisplayTests {
         // MARK: - Тесты создания модели
 
-        @Test
+        @Test("Секция с контентом создаётся с заполненными полями")
         func createInfopostSectionDisplayWithContent() {
             // Arrange
             let section = InfopostSection.base
@@ -32,7 +33,7 @@ extension AllInfopostsTests {
             #expect(sectionDisplay.hasContent)
         }
 
-        @Test
+        @Test("Секция без постов создаётся свёрнутой и без контента")
         func createInfopostSectionDisplayWithoutContent() {
             // Arrange
             let section = InfopostSection.base
@@ -57,7 +58,7 @@ extension AllInfopostsTests {
 
         // MARK: - Тесты computed properties
 
-        @Test
+        @Test("hasContent истинно при непустом списке постов")
         func hasContentReturnsTrueWhenInfopostsNotEmpty() {
             // Arrange
             let section = InfopostSection.preparation
@@ -77,7 +78,7 @@ extension AllInfopostsTests {
             #expect(sectionDisplay.hasContent)
         }
 
-        @Test
+        @Test("hasContent ложно при пустом списке постов")
         func hasContentReturnsFalseWhenInfopostsEmpty() {
             // Arrange
             let section = InfopostSection.turbo
@@ -95,7 +96,7 @@ extension AllInfopostsTests {
             #expect(!sectionDisplay.hasContent)
         }
 
-        @Test
+        @Test("localizedTitle совпадает с названием секции")
         func titleReturnsCorrectLocalizedStringKey() {
             // Arrange
             let section = InfopostSection.conclusion
@@ -117,7 +118,7 @@ extension AllInfopostsTests {
 
         // MARK: - Тесты идентичности
 
-        @Test
+        @Test("id совпадает с секцией")
         func idEqualsSection() {
             // Arrange
             let section = InfopostSection.advanced
@@ -139,7 +140,7 @@ extension AllInfopostsTests {
 
         // MARK: - Тесты с разными секциями
 
-        @Test
+        @Test("Модель создаётся для всех секций")
         func allSectionsCanBeCreated() {
             // Arrange
             let allSections = InfopostSection.allCases
@@ -163,7 +164,7 @@ extension AllInfopostsTests {
 
         // MARK: - Тесты состояния сворачивания
 
-        @Test
+        @Test("Состояние сворачивания сохраняется в модели")
         func collapsedStateIsPreserved() {
             // Arrange
             let section = InfopostSection.base

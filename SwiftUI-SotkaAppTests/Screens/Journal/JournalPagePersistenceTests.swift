@@ -2,7 +2,7 @@ import Foundation
 @testable import SwiftUI_SotkaApp
 import Testing
 
-@Suite("JournalPagePersistence")
+@Suite("Сохранение страницы дневника")
 struct JournalPagePersistenceTests {
     @Test("Восстанавливает сохранённую страницу в пределах валидного диапазона")
     func restoresSavedPageWithinRange() throws {

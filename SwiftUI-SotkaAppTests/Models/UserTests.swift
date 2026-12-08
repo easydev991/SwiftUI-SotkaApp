@@ -3,7 +3,7 @@ import SwiftData
 @testable import SwiftUI_SotkaApp
 import Testing
 
-@Suite("User Model Tests")
+@Suite("Модель пользователя")
 struct UserTests {
     // MARK: - Private Helper Methods
 
@@ -164,7 +164,7 @@ struct UserTests {
         #expect(!user.isMaximumsFilled(for: 25))
     }
 
-    @Test(arguments: [
+    @Test("Заполненность максимумов зависит от дня прогресса", arguments: [
         (1, 1, true),
         (25, 1, true),
         (48, 1, true),

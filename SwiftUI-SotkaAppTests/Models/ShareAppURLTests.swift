@@ -2,7 +2,7 @@ import Foundation
 @testable import SwiftUI_SotkaApp
 import Testing
 
-@Suite("ShareAppURL Tests")
+@Suite("Ссылка для шаринга приложения")
 struct ShareAppURLTests {
     @Test("Должен создавать URL для русской локали")
     func russianLocale() throws {

@@ -23,7 +23,7 @@ make format
 
 ### Проверки без правок файлов
 
-Команда `make check` запускает только проверки (ничего не правит): `swiftformat --lint`, `swiftlint lint --strict`, `markdownlint --dot "**/*.md"`, `make test_scripts`. Если какого-то инструмента нет, команда выведет напоминание запустить `make setup` и завершится с ошибкой.
+Команда `make check` запускает только проверки (ничего не правит): `swiftformat --lint`, `swiftlint lint --strict`, `markdownlint --dot "**/*.md"`, `python3 scripts/check_localization.py` и `make test_scripts`. Если какого-то инструмента нет, команда выведет напоминание запустить `make setup` и завершится с ошибкой.
 
 ```shell
 make check
@@ -32,7 +32,7 @@ make check
 ### Как это работает
 
 1. `pre-commit` хук синхронизирует бейджи версий `Xcode/Swift/iOS` в `README.md`, проверяет застейдженные `*.swift` через `swiftlint --strict` и `swiftformat --lint`, а застейдженные `*.md` — через `markdownlint`
-2. `pre-push` хук проверяет форматирование Swift-кода (`swiftformat --lint .`), Markdown-файлы (`markdownlint --dot`) и запускает тесты скриптов (`make test_scripts`)
+2. `pre-push` хук проверяет форматирование Swift-кода (`swiftformat --lint .`), строгий линт всего репозитория (`swiftlint lint --strict`), Markdown-файлы (`markdownlint --dot`) и запускает тесты скриптов (`make test_scripts`)
 3. Отсутствие любого из инструментов в хуках — ошибка, а не пропуск проверки
 4. При нарушении правил форматирования git выдаст ошибку и подскажет команду для запуска `SwiftFormat`
 5. Запускаем команду в терминале и выполняется форматирование кода

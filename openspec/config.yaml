@@ -3,8 +3,8 @@ schema: spec-driven
 context: |
   Language: ru — все артефакты OpenSpec пишутся на русском.
   Структурные заголовки и ключевые слова SHALL/MUST остаются на английском.
-  Задача считается выполненной только при чистом `make format` и зелёной сборке/тестах
-  (приоритет — xcode MCP, фоллбек — make build/test).
+  Задача считается выполненной только при чистом `make check` и зелёных сборке/тестах
+  (только через xcode MCP, shell-фоллбек запрещён).
   Read-only режим: сетевые фичи и авторизация не возвращаются; новые sync-флаги
   (isSynced/shouldDelete/lastModified) не добавляются — они deprecated.
 skillsScope: project

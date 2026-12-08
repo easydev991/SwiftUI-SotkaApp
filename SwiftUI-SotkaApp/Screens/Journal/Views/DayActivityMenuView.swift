@@ -13,7 +13,7 @@ struct DayActivityMenuView: View {
             Label(.day(number: day), systemImage: "calendar")
             Divider()
             if let activity {
-                makeActivityMenuContent(activity)
+                makeActivityMenuContentView(activity)
             } else {
                 ForEach(DayActivityType.allCases) { activityType in
                     Button(activityType.localizedTitle) {
@@ -26,7 +26,7 @@ struct DayActivityMenuView: View {
     }
 
     @ViewBuilder
-    private func makeActivityMenuContent(_ activity: DayActivity) -> some View {
+    private func makeActivityMenuContentView(_ activity: DayActivity) -> some View {
         if let currentActivityType = activity.activityType {
             if currentActivityType == .workout {
                 Button(.journalEdit) {

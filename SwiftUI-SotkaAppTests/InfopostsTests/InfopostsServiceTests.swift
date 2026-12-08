@@ -5,6 +5,7 @@ import Testing
 
 extension AllInfopostsTests {
     @MainActor
+    @Suite("Сервис инфопостов")
     struct InfopostsServiceTests {
         // MARK: - Private Methods
 
@@ -20,7 +21,7 @@ extension AllInfopostsTests {
 
         // MARK: - Тесты загрузки инфопостов
 
-        @Test
+        @Test("Загрузка возвращает инфопосты всех типов")
         func loadAvailableInfopostsSuccess() throws {
             // Arrange
             let service = createService(language: "ru")
@@ -41,7 +42,7 @@ extension AllInfopostsTests {
             #expect(allInfopostIds.contains("d100"))
         }
 
-        @Test
+        @Test("Загруженные инфопосты имеют русский язык")
         func loadAvailableInfopostsWithRussianLanguage() throws {
             // Arrange
             let service = createService(language: "ru")
@@ -62,7 +63,7 @@ extension AllInfopostsTests {
 
         // MARK: - Тесты загрузки конкретного инфопоста
 
-        @Test
+        @Test("Пост about загружается с непустым содержимым")
         func loadAboutInfopostSuccess() throws {
             // Arrange
             let service = createService(language: "ru")
@@ -80,7 +81,7 @@ extension AllInfopostsTests {
 
         // MARK: - Тесты работы с избранным
 
-        @Test
+        @Test("Избранное определяется по списку пользователя")
         func isInfopostFavoriteWhenUserExists() throws {
             // Arrange
             let service = createService(language: "ru")
@@ -112,7 +113,7 @@ extension AllInfopostsTests {
             #expect(!isNotFavorite)
         }
 
-        @Test
+        @Test("Без пользователя пост не в избранном")
         func isInfopostFavoriteWhenUserNotExists() throws {
             // Arrange
             let service = createService(language: "ru")
@@ -128,7 +129,7 @@ extension AllInfopostsTests {
             #expect(!isFavorite)
         }
 
-        @Test
+        @Test("Пост с запретом избранного не попадает в избранное")
         func isInfopostFavoriteWhenFavoriteNotAvailable() throws {
             // Arrange
             let service = createService(language: "ru")
@@ -157,7 +158,7 @@ extension AllInfopostsTests {
             #expect(!isFavorite)
         }
 
-        @Test
+        @Test("Избранные посты пользователя включают режим показа избранного")
         func loadFavoriteIdsWhenUserExists() throws {
             // Arrange
             let service = createService(language: "ru")
@@ -177,7 +178,7 @@ extension AllInfopostsTests {
             #expect(service.showDisplayModePicker)
         }
 
-        @Test
+        @Test("Без пользователя режим показа избранного выключен")
         func loadFavoriteIdsWhenUserNotExists() throws {
             // Arrange
             let service = createService(language: "ru")
@@ -191,7 +192,7 @@ extension AllInfopostsTests {
             #expect(!service.showDisplayModePicker)
         }
 
-        @Test
+        @Test("changeFavorite добавляет пост в избранное")
         func changeFavoriteAddToFavorites() throws {
             // Arrange
             let service = createService(language: "ru")
@@ -211,7 +212,7 @@ extension AllInfopostsTests {
             #expect(user.favoriteInfopostIds.count == 3)
         }
 
-        @Test
+        @Test("changeFavorite убирает пост из избранного")
         func changeFavoriteRemoveFromFavorites() throws {
             // Arrange
             let service = createService(language: "ru")
@@ -233,7 +234,7 @@ extension AllInfopostsTests {
             #expect(user.favoriteInfopostIds.contains("d3"))
         }
 
-        @Test
+        @Test("changeFavorite без пользователя выбрасывает userNotFound")
         func changeFavoriteWhenUserNotExists() throws {
             // Arrange
             let service = createService(language: "ru")
@@ -248,7 +249,7 @@ extension AllInfopostsTests {
 
         // MARK: - Тесты структуры инфопостов
 
-        @Test
+        @Test("Загруженные посты имеют заполненные поля и номер дня")
         func infopostsHaveCorrectStructure() throws {
             // Arrange
             let service = createService(language: "ru")
@@ -276,7 +277,7 @@ extension AllInfopostsTests {
             }
         }
 
-        @Test
+        @Test("Секция поста соответствует номеру дня")
         func infopostsHaveCorrectSections() throws {
             // Arrange
             let service = createService(language: "ru")
@@ -304,7 +305,7 @@ extension AllInfopostsTests {
 
         // MARK: - Тесты кэширования
 
-        @Test
+        @Test("Повторная загрузка возвращает те же посты")
         func loadAvailableInfopostsCaching() throws {
             // Arrange
             let service = createService(language: "ru")
@@ -331,7 +332,7 @@ extension AllInfopostsTests {
 
         // MARK: - Тесты фильтрации по полу
 
-        @Test
+        @Test("Суффикс women задаёт женский пол поста")
         func infopostFromFilenameWithWomenSuffix() {
             // Arrange
             let filename = "d0-women"
@@ -350,7 +351,7 @@ extension AllInfopostsTests {
             #expect(infopost.language == language)
         }
 
-        @Test
+        @Test("Файл без суффикса пола не задаёт пол поста")
         func infopostFromFilenameWithoutGenderSuffix() {
             // Arrange
             let filename = "d1"
@@ -369,7 +370,7 @@ extension AllInfopostsTests {
             #expect(infopost.language == language)
         }
 
-        @Test
+        @Test("Специальный файл сохраняет id и поля без пола")
         func infopostFromFilenameWithSpecialId() {
             // Arrange
             let filename = "about"
@@ -390,7 +391,7 @@ extension AllInfopostsTests {
 
         // MARK: - Тесты управления секциями
 
-        @Test
+        @Test("sectionsForDisplay возвращает секции с контентом")
         func sectionsForDisplayReturnsCorrectSections() throws {
             // Arrange
             let service = createService(language: "ru")
@@ -410,7 +411,7 @@ extension AllInfopostsTests {
             }
         }
 
-        @Test
+        @Test("sectionsForDisplay скрывает пустые секции")
         func sectionsForDisplayFiltersEmptySections() throws {
             // Arrange
             let service = createService(language: "ru")
@@ -426,7 +427,7 @@ extension AllInfopostsTests {
             }
         }
 
-        @Test
+        @Test("Нажатие на секцию переключает сворачивание")
         func didTapSectionTogglesCollapsedState() throws {
             // Arrange
             let service = createService(language: "ru")
@@ -451,7 +452,7 @@ extension AllInfopostsTests {
             #expect(!expandedSection.isCollapsed)
         }
 
-        @Test
+        @Test("Тройное нажатие оставляет секцию свёрнутой")
         func didTapSectionMultipleTimes() throws {
             // Arrange
             let service = createService(language: "ru")
@@ -471,7 +472,7 @@ extension AllInfopostsTests {
             #expect(finalSection.isCollapsed)
         }
 
-        @Test
+        @Test("Нажатия на разные секции сворачивают каждую")
         func didTapSectionDifferentSections() throws {
             // Arrange
             let service = createService(language: "ru")
@@ -493,7 +494,7 @@ extension AllInfopostsTests {
             #expect(finalSecondSection.isCollapsed)
         }
 
-        @Test
+        @Test("Выход из аккаунта сбрасывает сворачивание секций")
         func didLogoutResetsSectionsState() throws {
             // Arrange
             let service = createService(language: "ru")

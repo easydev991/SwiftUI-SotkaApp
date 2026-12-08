@@ -5,6 +5,7 @@ import Testing
 
 extension AllProgressTests {
     @MainActor
+    @Suite("Сервис прогресса")
     struct ProgressServiceTests {
         let modelContainer: ModelContainer
         let modelContext: ModelContext

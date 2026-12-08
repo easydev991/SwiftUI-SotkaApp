@@ -16,13 +16,13 @@ description: Экспертные правила тестирования iOS/wa
 
 ## Agent behavior contract
 
-1. **Unit-тесты — только Swift Testing**: `import Testing`, `@Test`, `#expect`, `#require`, `@Suite`. XCTest — только в `SwiftUI-SotkaAppUITests` для UI-тестов.
+1. **Unit-тесты — только Swift Testing, без XCTest**: проверяется линтом (`make check`).
 2. **Русские описания обязательно**: `@Test("Должен возвращать пустой массив при отсутствии данных")` и `@Suite("Тесты ReviewManager eligibility и координации")`.
-3. **Без force unwrap — нигде, включая тесты** (`.agents/rules/safe-optional-unwrapping.md`). Опционал разворачивай так: `let value = try #require(optionalValue)`, тест получает `throws`.
+3. **Без force unwrap — нигде, включая тесты**: проверяется линтом (`make check`); в тестах опционал разворачивай через `try #require(optionalValue)` (`throws` на функции).
 4. **`throws`/`async` только по необходимости**: есть `try` → `throws`; нет — без него. Есть `await` → `async`; нет — без него.
-5. **SwiftData — только in-memory**: `ModelConfiguration(isStoredInMemoryOnly: true)`. Тест никогда не пишет в реальный стор. Образец: `ReviewManagerTests.makeContainer()`.
-6. **UserDefaults — только изолированный**: `try MockUserDefaults.create()` (UUID-suite на тест). Никогда `UserDefaults.standard`.
-7. **Моки — из `SwiftUI-SotkaAppTests/Mocks/`** (`MockUserDefaults`, `MockStatusManager`, `MockReviewEventReporter`). Новые создавай только если готового нет; группируй по функциональности.
+5. **SwiftData — только in-memory**: `ModelConfiguration(isStoredInMemoryOnly: true)`. Тест никогда не пишет в реальный стор. Образец: `ReviewManagerTests.makeContainer()`. Единственное исключение — тесты миграции `SwiftDataMigrationTests.swift`: они намеренно открывают временный стор **на диске** (`ModelConfiguration("Migration…", schema:…, url: storeURL)` — миграция работает только с файловым URL), файл создаётся в `TemporaryDirectory` и удаляется в конце теста; правило линтера `swiftdata_not_in_memory_in_tests` для этого файла выключено фильтром пути в `.swiftlint.yml`.
+6. **UserDefaults — только изолированный**: `try MockUserDefaults.create()` (UUID-suite на тест); `UserDefaults.standard` проверяется линтом (`make check`).
+7. **Моки — из `SwiftUI-SotkaAppTests/Mocks/`** (`MockUserDefaults`, `MockStatusManager`, `MockReviewEventReporter`): проверяется линтом (`make check`). Новые создавай только если готового нет.
 8. **TDD: тест раньше реализации** — красный → зелёный → рефакторинг (`.agents/rules/test-driven-development.md`).
 9. **Запуск — только xcode MCP**: во всех вызовах явно передавай `workspaceIdentifier` (идентификатор вида `workspace-…` из `XcodeListWorkspaces` или текста ошибки) → `GetTestList` → `RunSomeTests` по 1–2 идентификаторам. Полный прогон (`RunAllTests`) — один раз в конце. Правило «один прогон → один отчёт»: `.agents/rules/test-execution.md`. Ошибка вызова MCP — не повод для fallback: исправь команду и повтори; shell-`xcodebuild` для тестов запрещён.
 10. **Watch-тесты — тоже xcode MCP**: `XcodeSwitchScheme("SotkaWatch Watch AppTests")` (план `SotkaWatch-UnitTests`, destination — watch-симулятор выберется сам) → `GetTestList` → `RunSomeTests`/`RunAllTests`. Только при изменениях watch-таргета. Первый ран на холодной сборке «молчит» минуты — норма.
@@ -41,6 +41,8 @@ description: Экспертные правила тестирования iOS/wa
 6. В конце — один полный прогон и один отчёт.
 
 ## Анатомия тест-файла
+
+Новый тест-файл создавай скаффолдом: `python3 scripts/new_test.py --type <Тип> --title "Русское название" --target ios|watch` (опционально `--aspect`, `--dir`, `--main-actor`, `--dry-run`). Каталоги таргетов — synchronized groups: файл на диске попадает в таргет без правки pbxproj.
 
 Канонический скелет (как в `ReviewManagerTests.swift`):
 
@@ -92,16 +94,13 @@ struct FooTests {
 
 | Грабли | Next best move |
 |---|---|
-| `let x = optional!` в тесте | `let x = try #require(optional)` + `throws` на функции |
-| Тест с SwiftData без контейнера бьёт по реальному стору | `ModelContainer(for: ..., configurations: ModelConfiguration(isStoredInMemoryOnly: true))` — сниппет в EXAMPLE.md |
-| `UserDefaults.standard` в тесте → взаимное загрязнение | `try MockUserDefaults.create()` — UUID-suite на каждый тест |
+| Тест с SwiftData без контейнера бьёт по реальному стору | `ModelContainer(for: ..., configurations: ModelConfiguration(isStoredInMemoryOnly: true))` — сниппет в EXAMPLE.md. Исключение — только `SwiftDataMigrationTests.swift` (временный стор на диске, `ModelConfiguration(…, url: storeURL)`); для этого файла линт-правило выключено фильтром пути |
 | Flaky async-тест, «иногда падает» | Пометь suite `@MainActor`, жди через `await`, а не `Task.sleep`; гоняй точечно `RunSomeTests` до стабилизации |
 | Хардкод имени симулятора в команде | Не хардкодь: xcode MCP выбирает destination сам (для watch-плана — watch-симулятор) |
 | Вызов MCP без `workspaceIdentifier` | Всегда передавай `workspace-…` из `XcodeListWorkspaces`; без него вызов падает или уходит в чужой проект |
 | Тест упал → сразу перезапуск | `GetConsoleOutput` → прочитай assertion → правь причину. Перезапуск — не отладка |
-| `#expect(x == true)` | `#expect(x)` / `#expect(!x)` |
 | Ожидаемая ошибка через do-catch | `#expect(throws: MyError.userNotFound) { try sut.method() }` |
-| Дубль существующего мока | Сначала загляни в `SwiftUI-SotkaAppTests/Mocks/` |
+| Запреты (`!`, `UserDefaults.standard`, `#expect(x == true)`, XCTest, мок вне `Mocks/`) | Проверяются линтом (`make check`) |
 
 ## «Ручные» проверки через mobile-mcp
 
@@ -114,8 +113,8 @@ struct FooTests {
 ## Verification checklist
 
 - [ ] `import Testing`; у каждого `@Test`/`@Suite` — русское описание
-- [ ] Нет `!`; опционалы через `try #require`; `throws`/`async` ровно там, где нужны
-- [ ] SwiftData — in-memory container; UserDefaults — изолированный suite, не `.standard`
+- [ ] Запреты (`!`, `UserDefaults.standard`, `#expect(x == true)`, XCTest в unit-тестах, мок вне `Mocks/`) — проверяется линтом (`make check`); опционалы через `try #require`; `throws`/`async` ровно там, где нужны
+- [ ] SwiftData — in-memory container (исключение — `SwiftDataMigrationTests`, п.5 контракта); UserDefaults — изолированный suite
 - [ ] Моки взяты из `SwiftUI-SotkaAppTests/Mocks/` или обоснованно добавлены туда
 - [ ] Точечный прогон через `RunSomeTests` зелёный; полный прогон — один раз
 - [ ] Отчёт — один, по одному прогону (правило `test-execution.md`)

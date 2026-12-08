@@ -2,6 +2,7 @@ import Foundation
 @testable import SwiftUI_SotkaApp
 import Testing
 
+@Suite("Типы упражнений")
 struct ExerciseTypeTests {
     @Test("ExerciseType имеет правильные rawValue")
     func exerciseTypeRawValues() {

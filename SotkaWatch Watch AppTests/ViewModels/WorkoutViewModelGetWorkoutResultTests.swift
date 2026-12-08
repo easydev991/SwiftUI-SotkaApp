@@ -3,6 +3,7 @@ import Foundation
 import Testing
 
 @MainActor
+@Suite("Результат тренировки")
 struct WorkoutViewModelGetWorkoutResultTests {
     @Test("Для executionType = .sets и interrupt = true должен возвращать WorkoutResult с count = plannedCount")
     func getWorkoutResultForSetsWithInterruptShouldReturnPlannedCount() throws {

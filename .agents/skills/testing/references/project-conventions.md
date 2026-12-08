@@ -12,9 +12,8 @@
 
 ## Опционалы: без force unwrap
 
-- `!` запрещён везде, включая тесты (`.agents/rules/safe-optional-unwrapping.md`).
-- В тестах единственный санкционированный способ разворота — `try #require(optionalValue)`.
-- В production-коде: `if let`, `guard let`, `??`, optional chaining — никогда `!`.
+- Запрет `!` и `UserDefaults.standard` проверяется линтом (`make check`) — см. `.agents/rules/safe-optional-unwrapping.md`.
+- В тестах опционалы разворачиваются через `try #require(optionalValue)`; в production-коде — `if let`, `guard let`, `??`, optional chaining.
 
 ## Офлайн-first и read-only
 
@@ -34,5 +33,5 @@
 - Предпочитай детерминированные тесты: in-memory `ModelContainer` для SwiftData, изолированный `UserDefaults` (см. EXAMPLE.md).
 - Моки — из `SwiftUI-SotkaAppTests/Mocks/` (`MockUserDefaults`, `MockStatusManager`, `MockReviewEventReporter`); новые добавляй туда же, если готовых нет.
 - Внедрение зависимостей — через init-параметры (см. `makeSUT` в EXAMPLE.md).
-- Русские описания в `@Test`/`@Suite`; комментарии в теле теста не нужны.
+- Русские описания в `@Test`/`@Suite` — проверяется линтом (`make check`); комментарии в теле теста не нужны.
 - В тестах нет ветвлений вида `if shouldThrow {} else {}` — один тест, один сценарий.

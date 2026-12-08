@@ -23,7 +23,7 @@ struct EditCommentSheet: View {
 
     var body: some View {
         VStack {
-            sheetHeader
+            sheetHeaderView
             VStack {
                 SWTextEditor(
                     text: commentBinding,
@@ -41,7 +41,7 @@ struct EditCommentSheet: View {
                     isFocused = true
                 }
                 Spacer()
-                saveButton
+                saveButtonView
             }
             .padding([.horizontal, .bottom])
         }
@@ -50,7 +50,7 @@ struct EditCommentSheet: View {
 }
 
 private extension EditCommentSheet {
-    var sheetHeader: some View {
+    var sheetHeaderView: some View {
         Text(String(localized: .dayActivityCommentTitle))
             .lineLimit(1)
             .font(.headline)
@@ -67,7 +67,7 @@ private extension EditCommentSheet {
             .padding(.bottom, 10)
     }
 
-    var saveButton: some View {
+    var saveButtonView: some View {
         Button(.dayActivityCommentSave) {
             isFocused = false
             activitiesService.updateComment(

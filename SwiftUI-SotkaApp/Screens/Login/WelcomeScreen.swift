@@ -32,12 +32,12 @@ private extension WelcomeScreen {
     var welcomeView: some View {
         VStack(spacing: 32) {
             Image(.launcherLogo)
-            offlineSection
+            offlineSectionView
         }
         .transition(.scale(2).combined(with: .opacity))
     }
 
-    var offlineSection: some View {
+    var offlineSectionView: some View {
         VStack(spacing: 8) {
             Button(.loginScreenSkipButton) {
                 destination = .offline

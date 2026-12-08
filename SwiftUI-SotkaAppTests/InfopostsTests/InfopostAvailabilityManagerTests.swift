@@ -2,6 +2,7 @@
 import Testing
 
 extension AllInfopostsTests {
+    @Suite("Доступность инфопостов")
     struct InfopostAvailabilityManagerTests {
         @Test("Подготовительные посты всегда доступны")
         func preparationPostsAlwaysAvailable() {
@@ -48,7 +49,7 @@ extension AllInfopostsTests {
             #expect(manager.isInfopostAvailable(postWithoutDay))
         }
 
-        @Test
+        @Test("Фильтр оставляет только доступные посты")
         func filterAvailablePosts() {
             let manager = InfopostAvailabilityManager(currentDay: 10, maxReadInfoPostDay: 0)
             let posts = [
@@ -62,7 +63,7 @@ extension AllInfopostsTests {
             #expect(availablePosts.count == 2)
         }
 
-        @Test
+        @Test("При нулевом текущем дне дневные посты недоступны")
         func edgeCaseCurrentDayZero() {
             let manager = InfopostAvailabilityManager(currentDay: 0, maxReadInfoPostDay: 0)
             let preparationPost = createInfopost(section: .preparation, dayNumber: nil)
@@ -72,7 +73,7 @@ extension AllInfopostsTests {
             #expect(!manager.isInfopostAvailable(day1Post))
         }
 
-        @Test
+        @Test("Отрицательный максимальный прочитанный день не блокирует доступ")
         func edgeCaseMaxReadInfoPostDayNegative() {
             let manager = InfopostAvailabilityManager(currentDay: 5, maxReadInfoPostDay: -1)
             let day3Post = createInfopost(section: .base, dayNumber: 3)

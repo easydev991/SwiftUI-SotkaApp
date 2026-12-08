@@ -58,11 +58,11 @@ struct SelectedActivityView: View {
         .padding(.horizontal)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
-                deleteButton
+                deleteButtonView
                     .accessibilityIdentifier("SelectedActivityView.deleteButton")
             }
             ToolbarItem(placement: .topBarTrailing) {
-                editButton
+                editButtonView
                     .accessibilityIdentifier("SelectedActivityView.editButton")
             }
         }
@@ -118,7 +118,7 @@ private extension SelectedActivityView {
         }
     }
 
-    var deleteButton: some View {
+    var deleteButtonView: some View {
         Button(role: .destructive) {
             shouldShowDeleteConfirmation = true
         } label: {
@@ -139,7 +139,7 @@ private extension SelectedActivityView {
     }
 
     @ViewBuilder
-    var editButton: some View {
+    var editButtonView: some View {
         if mode.isWorkout {
             Button {
                 onSelect(.workout)

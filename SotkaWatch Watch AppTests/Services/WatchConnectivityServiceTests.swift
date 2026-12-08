@@ -4,6 +4,7 @@ import Testing
 import WatchConnectivity
 
 @MainActor
+@Suite("Связь часов с iPhone")
 struct WatchConnectivityServiceTests {
     @Test("Инициализирует WCSession при создании")
     func initializesWCSessionOnCreation() {

@@ -3,6 +3,7 @@ import Foundation
 import Testing
 
 @MainActor
+@Suite("Заголовок навигации тренировки")
 struct WorkoutViewModelNavigationTitleTests {
     @Test("Должен возвращать пустой заголовок для разминки")
     func navigationTitleForWarmUp() {

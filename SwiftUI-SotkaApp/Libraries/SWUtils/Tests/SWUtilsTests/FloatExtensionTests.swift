@@ -1,6 +1,7 @@
 import SWUtils
 import Testing
 
+@Suite("Расширения Float")
 struct FloatExtensionTests {
     // MARK: - formattedForUI Tests
 
@@ -110,7 +111,7 @@ struct FloatExtensionTests {
 
     // MARK: - Round-trip Tests
 
-    @Test("Round-trip: Float -> UI String -> Float")
+    @Test("Круговое преобразование: Float -> строка -> Float")
     func roundTripFloatToUIStringToFloat() {
         let originalValue: Float = 70.5
         let uiString = originalValue.formattedForUI()
@@ -118,7 +119,7 @@ struct FloatExtensionTests {
         #expect(parsedValue == originalValue)
     }
 
-    @Test("Round-trip: UI String -> Float -> UI String")
+    @Test("Круговое преобразование: строка -> Float -> строка")
     func roundTripUIStringToFloatToUIString() throws {
         let originalString = "70,5"
         let floatValue = Float.fromUIString(originalString)

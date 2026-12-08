@@ -2,6 +2,7 @@ import Foundation
 @testable import SwiftUI_SotkaApp
 import Testing
 
+@Suite("Сервис аналитики")
 struct AnalyticsServiceTests {
     @Test("AnalyticsService fan-out: отправляет событие всем провайдерам в правильном порядке")
     func fanOutAndOrder() {

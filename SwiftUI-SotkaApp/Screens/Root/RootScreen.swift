@@ -15,8 +15,8 @@ struct RootScreen: View {
         @Bindable var settings = appSettings
         TabView(selection: $tab) {
             ForEach(Tab.allCases, id: \.self) { tab in
-                tab.tabContent(user: user)
-                    .tabItem { tab.tabItemLabel }
+                tab.makeTabContentView(user: user)
+                    .tabItem { tab.tabItemLabelView }
                     .tag(tab)
             }
         }
@@ -69,7 +69,7 @@ extension RootScreen {
             }
         }
 
-        var tabItemLabel: some View {
+        var tabItemLabelView: some View {
             Label(
                 localizedTitle,
                 systemImage: systemImageName
@@ -78,7 +78,7 @@ extension RootScreen {
         }
 
         @MainActor @ViewBuilder
-        fileprivate func tabContent(user: User?) -> some View {
+        fileprivate func makeTabContentView(user: User?) -> some View {
             switch self {
             case .home:
                 HomeScreen()
