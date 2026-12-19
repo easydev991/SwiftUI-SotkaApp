@@ -287,21 +287,25 @@ test_scripts:
 	@$(MAKE) test_check_localization_script
 	@$(MAKE) test_zcode_tool_guard_script
 
+# bundle outdated выходит с кодом 1 и при наличии обновлений, и при ошибке, а старый
+# bundler пишет текст ошибки в stdout — обновление подтверждает только строка
+# parseable "fastlane (newest ...)". stderr не прячем: там прогресс и текст ошибки.
 ## update_fastlane: Обновить только fastlane и его зависимости
 update_fastlane:
-	@bash -c '\
-	set -e; \
-	printf "$(YELLOW)Проверка наличия обновлений fastlane и его зависимостей...$(RESET)\n"; \
-	eval "$$(rbenv init -)"; \
-	rbenv shell $(RUBY_VERSION); \
-	if bundle outdated fastlane --parseable | grep .; then \
-		printf "$(YELLOW)Есть обновления для fastlane или его зависимостей, выполняется обновление...$(RESET)\n"; \
-		bundle update fastlane; \
-		printf "$(GREEN)fastlane и его зависимости обновлены. Не забудьте закоммитить новый Gemfile.lock!$(RESET)\n"; \
+	@printf "$(YELLOW)Проверка обновлений fastlane (bundle outdated, до пары минут)...$(RESET)\n"; \
+	txt="$$( $(BUNDLE_EXEC) bundle outdated fastlane --parseable)"; status=$$?; \
+	txt="$$(printf '%s\n' "$$txt" | grep .)"; \
+	if printf '%s\n' "$$txt" | grep -q '^fastlane (newest '; then \
+		printf "$(YELLOW)Есть обновления: %s$(RESET)\n" "$$txt"; \
+		printf "$(YELLOW)Обновление fastlane (bundle update)...$(RESET)\n"; \
+		$(BUNDLE_EXEC) bundle update fastlane || exit $$?; \
+		printf "$(GREEN)fastlane обновлён до версии %s вместе с зависимостями. Не забудьте закоммитить новый Gemfile.lock!$(RESET)\n" "$$(grep '^ *fastlane (' Gemfile.lock | head -1 | awk -F'[()]' '{print $$2}')"; \
+	elif [ "$$status" -ne 0 ]; then \
+		printf "$(RED)bundle outdated завершился с ошибкой (exit $$status)%s$(RESET)\n" "$${txt:+: $$txt}"; \
+		exit 1; \
 	else \
-		printf "$(GREEN)fastlane и его зависимости уже самые свежие$(RESET)\n"; \
-	fi; \
-	'
+		printf "$(GREEN)Обновлений нет, fastlane %s$(RESET)\n" "$$(grep '^ *fastlane (' Gemfile.lock | head -1 | awk -F'[()]' '{print $$2}')"; \
+	fi
 
 ## update_swiftformat: Обновить только swiftformat через Homebrew
 update_swiftformat:
