@@ -1,0 +1,41 @@
+{
+  "mcp": {
+    "servers": {
+      "xcode": {
+        "type": "stdio",
+        "command": "/usr/bin/xcrun",
+        "args": ["mcpbridge"],
+        "timeoutMs": 600000
+      }
+    }
+  },
+  "hooks": {
+    "enabled": true,
+    "events": {
+      "SessionStart": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "python3 \"${ZCODE_PROJECT_DIR}/.zcode/hooks/session-rules.py\"",
+              "timeoutMs": 5000,
+              "statusMessage": "Инжект проектных правил"
+            }
+          ]
+        }
+      ],
+      "PreToolUse": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "python3 \"${ZCODE_PROJECT_DIR}/scripts/zcode_tool_guard.py\"",
+              "timeoutMs": 5000,
+              "statusMessage": "Guard: shell-тесты, workspaceIdentifier, защищённая зона"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

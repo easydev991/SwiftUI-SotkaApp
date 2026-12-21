@@ -160,7 +160,11 @@ class WorkspaceIdentifierGuardTests(unittest.TestCase):
     def test_constant_covers_workspace_tools_and_excludes_id_sources(self) -> None:
         from scripts.zcode_tool_guard import WORKSPACE_ID_TOOLS
 
-        for name in ("BuildProject", "RunSomeTests", "RunAllTests", "XcodeSwitchScheme"):
+        for name in (
+            "BuildProject", "RunSomeTests", "RunAllTests", "XcodeSwitchScheme", "GetCodeCoverage",
+            "LocalizationStatus", "XcodeMessageSend", "XcodeRM", "StringCatalogReadMetadata",
+            "StringCatalogWriteStrings", "StringCatalogTranslationContext", "StringCatalogWriteTranslation",
+        ):
             self.assertIn(f"mcp__xcode__{name}", WORKSPACE_ID_TOOLS)
         for excluded in ("XcodeListWorkspaces", "XcodeOpenWorkspace", "XcodeNewProject", "DocumentationSearch"):
             self.assertNotIn(f"mcp__xcode__{excluded}", WORKSPACE_ID_TOOLS)

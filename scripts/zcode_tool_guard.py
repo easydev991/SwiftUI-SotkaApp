@@ -13,7 +13,7 @@ from pathlib import Path
 # Список xcode MCP-инструментов, чья схема требует параметр workspaceIdentifier.
 # Одноразовая константа: после обновления mcpbridge новый/переименованный инструмент
 # молча окажется вне неё.
-# Дата: 2026-12-08. Источник: схемы инструментов (LocalToolSearch, запрос
+# Дата: 2026-12-21. Источник: схемы инструментов (LocalToolSearch, запрос
 # `select:` по всем именам mcp__xcode__*). Команда обновления: LocalToolSearch
 # "select:mcp__xcode__AddEntitlement,...(все имена mcp__xcode__* из листинга
 # отложенных инструментов)", затем вычитка схем на наличие workspaceIdentifier.
@@ -29,6 +29,7 @@ WORKSPACE_ID_TOOLS = frozenset(
         "DeviceInteractionInstallAndRun",
         "DeviceInteractionStartWorkspaceSession",
         "GetBuildLog",
+        "GetCodeCoverage",
         "GetConsoleOutput",
         "GetCrashIssueLogs",
         "GetFieldPerformanceIssueLogs",
@@ -39,36 +40,33 @@ WORKSPACE_ID_TOOLS = frozenset(
         "GetTopFieldPerformanceIssues",
         "InvokeDebuggerCommand",
         "LocalizationPlanner",
+        "LocalizationStatus",
         "RenderPreview",
         "RunAllTests",
         "RunCodeSnippet",
         "RunProject",
         "RunSomeTests",
         "StopProject",
-        "StringCatalogContext",
-        "StringCatalogEdit",
         "StringCatalogRead",
+        "StringCatalogReadMetadata",
+        "StringCatalogTranslationContext",
+        "StringCatalogWriteStrings",
+        "StringCatalogWriteTranslation",
         "UpdateFileCompilerFlags",
         "UpdateTargetBuildSetting",
         "XcodeCloseWorkspace",
-        "XcodeGlob",
-        "XcodeGrep",
-        "XcodeLS",
         "XcodeListRunDestinations",
         "XcodeListSchemes",
         "XcodeListTargets",
         "XcodeListTemplates",
         "XcodeListTestPlans",
-        "XcodeMV",
-        "XcodeMakeDir",
+        "XcodeMessageSend",
         "XcodeNewTarget",
-        "XcodeRead",
         "XcodeRefreshCodeIssuesInFile",
+        "XcodeRM",
         "XcodeSwitchRunDestination",
         "XcodeSwitchScheme",
         "XcodeSwitchTestPlan",
-        "XcodeUpdate",
-        "XcodeWrite",
     )
 )
 

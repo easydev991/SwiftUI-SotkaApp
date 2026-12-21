@@ -35,3 +35,7 @@ SwiftUI-SotkaApp/GoogleService-Info.plist
 *.youtube_key
 
 __pycache__/
+
+# ZCode: артефакты воркфлоу
+.zcode/workflow-drafts/
+.zcode/workflow-runs/
