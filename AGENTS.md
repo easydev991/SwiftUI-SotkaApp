@@ -24,9 +24,10 @@ Follow these repo-specific conventions and commands.
 ## Source of Truth for Rules
 
 - Project rules: `.agents/rules/` (MDC files with `alwaysApply: true` contain mandatory conventions; auto-load into agent context via the root `opencode.json` → `instructions`).
+- Swift standards canon — my-tools: `.swiftlint.yml` and `.swiftformat` are generated copies synced from my-tools (`sync-swiftlint-for-petprojects` / `sync-swiftformat-for-petprojects`) — never hand-edit them. The deterministic Swift conventions (view fragments in `private extension <PrimaryType>`, one primary type per file, var→let preference) come from the same canon and are enforced by `make check-standards` / `make check-ios`.
 - Skills: `.agents/skills/` — load the relevant one before working in its area:
   - `testing` — writing/running unit & watch tests, mocks, xcode MCP test workflow, manual mobile-mcp checks;
-  - `localization` / `logs-language` / `documentation` / `format_and_build` / `do_this_work_only` — per their descriptions;
+  - `localization` / `logs-language` / `documentation` / `do_this_work_only` — per their descriptions;
   - `openspec*` — spec-driven changes workflow.
 - Contributor guide: `.github/CONTRIBUTING.md`.
 - Feature docs in `docs/` (feature-map, workout screens, progress, calendar-extension, ui-tests-and-screenshots, deployment) — read the relevant one before major edits.
@@ -37,8 +38,10 @@ Follow these repo-specific conventions and commands.
 - In every xcode MCP call pass `workspaceIdentifier` explicitly — the `workspace-…` ID from `XcodeListWorkspaces`. Without it the call fails when several projects are open, and a guessed ID may switch schemes in another project. These two rules are enforced by the ZCode hook (`scripts/zcode_tool_guard.py`).
 - `make setup` - Install all tools (Homebrew, rbenv, Ruby, bundler, fastlane, swiftformat, swiftlint).
 - `make format` - Format Swift code with swiftformat + markdown files with markdownlint.
-- `make check` - Read-only checks (fixes nothing): `swiftformat --lint .`, `swiftlint lint --strict --quiet`, `markdownlint --dot "**/*.md"`, `make test_scripts`, `make check_localization` (scripts/check_localization.py). A missing tool prints «запусти make setup» and exits with error.
-- Git hooks are hard gates: `pre-commit` runs swiftlint (`--strict`) and `swiftformat --lint` on staged `*.swift` plus markdownlint on staged `*.md`; `pre-push` runs `swiftformat --lint .`, `markdownlint --dot "**/*.md"` and `make test_scripts`. A missing tool fails the hook — no skip.
+- `make check` - Read-only checks (fixes nothing): `swiftformat --lint .`, `swiftlint lint --strict --quiet`, `markdownlint --dot "**/*.md"`, `make test_scripts`, `make check_localization` (scripts/check_localization.py), `make check-standards`, `make check-ios`. A missing tool exits with error — the message depends on the tool: swiftformat/swiftlint/markdownlint print «Запусти make setup», my-tools (`check-standards`/`check-ios`) print «Установи my-tools (install.sh)».
+- `make check-standards` - Swift structure standards (my-tools `check-swift-standards-for-petprojects --repo .`): one primary type per file, view fragments in `private extension`, placement. Without my-tools it fails with «установи my-tools (install.sh)».
+- `make check-ios` - Builds scheme `SwiftUI-SotkaApp` for an iOS simulator and runs the var→let audit over the build log (my-tools `check-var-let-for-petprojects`); fails on unmutated `var` findings or build errors. This make target is the only sanctioned shell-`xcodebuild` use.
+- Git hooks are hard gates: `pre-commit` runs swiftlint (`--strict`), `swiftformat --lint` and `check-swift-standards-for-petprojects --files` on staged `*.swift` plus markdownlint on staged `*.md`; `pre-push` runs `swiftformat --lint .`, `markdownlint --dot "**/*.md"`, `make test_scripts` and `check-swift-standards-for-petprojects --repo .`. A missing lint tool fails the hook — no skip; a missing my-tools binary only warns (public clones stay committable).
 - swiftlint gates staged `*.swift` in the pre-commit hook (`--strict`): violations fail the commit — fix them (`swiftlint --fix <files>` or manually) and commit again; do not bypass the hook. Formatting rules are disabled in `.swiftlint.yml` on purpose (swiftformat owns formatting).
 - Watch tests run through xcode MCP too: switch scheme to `SotkaWatch Watch AppTests` (`XcodeSwitchScheme`, test plan `SotkaWatch-UnitTests`) and run via `RunSomeTests`/`RunAllTests`; only for watch-target changes.
 - `make testflight` - Build, sign and upload the current build to TestFlight via fastlane.
@@ -72,7 +75,7 @@ Key `.swiftformat` settings applied by `make format`:
 - Parameterless view fragments: computed property with `View` suffix (e.g., `var emptyStateView: some View`).
 - Parameterized view fragments: function with `make` prefix and `View` suffix (e.g., `func makeIconButtonView(for type: IconType) -> some View`). A `func` without parameters must be a `var` instead.
 - Use `@ViewBuilder` only for real conditional/multi-view composition, NOT for simple containers (VStack, HStack).
-- Keep one primary component per file.
+- Keep one primary type per file; view fragments live in a `private extension <PrimaryType>` in the same file — both enforced by `make check-standards`.
 
 ## Naming Conventions
 
@@ -124,4 +127,4 @@ Key `.swiftformat` settings applied by `make format`:
 ## Practical File Pointers
 
 - SwiftFormat config: `.swiftformat`; SwiftLint config: `.swiftlint.yml`
-- App entry: `SwiftUI-SotkaApp/SwiftUI_SotkaAppApp.swift`
+- App entry: `SwiftUI-SotkaApp/SwiftUISotkaApp.swift`

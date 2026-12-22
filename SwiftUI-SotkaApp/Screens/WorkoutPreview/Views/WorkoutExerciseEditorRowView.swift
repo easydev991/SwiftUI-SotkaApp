@@ -1,19 +1,19 @@
 import SWDesignSystem
 import SwiftUI
 
-enum WorkoutExerciseEditorRowMode {
-    case removable
-    case addable
+struct WorkoutExerciseEditorRowView: View {
+    enum WorkoutExerciseEditorRowMode {
+        case removable
+        case addable
 
-    var systemImageName: String {
-        switch self {
-        case .removable: "minus"
-        case .addable: "plus"
+        var systemImageName: String {
+            switch self {
+            case .removable: "minus"
+            case .addable: "plus"
+            }
         }
     }
-}
 
-struct WorkoutExerciseEditorRowView: View {
     let image: Image
     let title: String
     let mode: WorkoutExerciseEditorRowMode
@@ -30,8 +30,10 @@ struct WorkoutExerciseEditorRowView: View {
             dragHandleView
         }
     }
+}
 
-    private var actionButtonView: some View {
+private extension WorkoutExerciseEditorRowView {
+    var actionButtonView: some View {
         Button(
             role: mode == .removable ? .destructive : nil,
             action: onAction
@@ -45,7 +47,7 @@ struct WorkoutExerciseEditorRowView: View {
     }
 
     @ViewBuilder
-    private var dragHandleView: some View {
+    var dragHandleView: some View {
         #if !os(watchOS)
         if mode == .removable {
             Image(systemName: "line.3.horizontal")

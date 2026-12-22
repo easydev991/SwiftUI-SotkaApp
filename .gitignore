@@ -39,3 +39,6 @@ __pycache__/
 # ZCode: артефакты воркфлоу
 .zcode/workflow-drafts/
 .zcode/workflow-runs/
+
+# Планы инициатив не публикуются
+.agents/plans/

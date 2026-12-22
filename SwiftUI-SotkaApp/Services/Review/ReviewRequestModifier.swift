@@ -1,12 +1,7 @@
 import StoreKit
 import SwiftUI
 
-struct ReviewRequestTriggerID: Hashable {
-    let pendingRequest: ReviewMilestone?
-    let scenePhase: ScenePhase
-}
-
-private struct ReviewRequestModifier: ViewModifier {
+struct ReviewRequestModifier: ViewModifier {
     @Environment(ReviewManager.self) private var reviewManager
     @Environment(\.requestReview) private var requestReview
     @Environment(\.scenePhase) private var scenePhase
@@ -44,11 +39,5 @@ private struct ReviewRequestModifier: ViewModifier {
 
         requestReview()
         reviewManager.markConsumed()
-    }
-}
-
-extension View {
-    func reviewRequestHandling(requestDelay: TimeInterval = 0.8) -> some View {
-        modifier(ReviewRequestModifier(requestDelay: requestDelay))
     }
 }

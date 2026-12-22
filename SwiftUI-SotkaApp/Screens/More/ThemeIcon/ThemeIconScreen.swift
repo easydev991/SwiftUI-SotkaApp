@@ -1,6 +1,9 @@
 import SWDesignSystem
 import SwiftUI
 
+// swiftlint:disable:next banned_import - UIApplication.alternateIconName — смена иконки
+import UIKit
+
 struct ThemeIconScreen: View {
     @Environment(AppSettings.self) private var appSettings
     @Environment(\.analyticsService) private var analytics
@@ -29,8 +32,60 @@ struct ThemeIconScreen: View {
         }
     }
 
+    enum IconVariant: String, CaseIterable, Equatable {
+        case primary = "AppIcon1"
+        case one = "AppIcon2"
+        case two = "AppIcon3"
+
+        var alternateName: String? {
+            switch self {
+            case .primary:
+                nil
+            default:
+                rawValue
+            }
+        }
+
+        var listImage: Image {
+            Image("\(rawValue)Small")
+        }
+
+        @MainActor
+        var isSelected: Bool {
+            UIApplication.shared.alternateIconName == alternateName
+        }
+
+        @MainActor
+        var accessibilityLabel: String {
+            let baseLabel = switch self {
+            case .primary:
+                String(localized: .iconVariantPrimary)
+            default:
+                String(localized: .iconVariant(variantNumber))
+            }
+            let status = isSelected
+                ? String(localized: .iconVariantSelected)
+                : String(localized: .iconVariantNotSelected)
+            return "\(baseLabel), \(status)"
+        }
+
+        init(name: String?) {
+            self = IconVariant(rawValue: name ?? "") ?? .primary
+        }
+
+        private var variantNumber: Int {
+            switch self {
+            case .primary: 1
+            case .one: 2
+            case .two: 3
+            }
+        }
+    }
+}
+
+private extension ThemeIconScreen {
     @ViewBuilder
-    private var themePickerView: some View {
+    var themePickerView: some View {
         @Bindable var settings = appSettings
         Picker(.themeIconScreenThemePicker, selection: $settings.appTheme) {
             ForEach(AppTheme.allCases) {
@@ -40,7 +95,7 @@ struct ThemeIconScreen: View {
         .accessibilityIdentifier("themePickerView")
     }
 
-    private var iconsGridView: some View {
+    var iconsGridView: some View {
         LazyVGrid(
             columns: [GridItem(.adaptive(minimum: 65), alignment: .leading)],
             spacing: 32
@@ -57,7 +112,7 @@ struct ThemeIconScreen: View {
         .accessibilityIdentifier("appIconsGrid")
     }
 
-    private func makeView(for icon: IconVariant) -> some View {
+    func makeView(for icon: IconVariant) -> some View {
         icon
             .listImage
             .resizable()

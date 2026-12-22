@@ -19,8 +19,10 @@ struct WorkoutPreviewButtonsView: View {
             notPassedDayButtonsView
         }
     }
+}
 
-    private var notPassedDayButtonsView: some View {
+private extension WorkoutPreviewButtonsView {
+    var notPassedDayButtonsView: some View {
         VStack(spacing: 12) {
             Button(.workoutPreviewStartTraining, action: onStartTraining)
                 .disabled(!canStartTraining)
@@ -42,7 +44,7 @@ struct WorkoutPreviewButtonsView: View {
         }
     }
 
-    private var passedDayButtonsView: some View {
+    var passedDayButtonsView: some View {
         HStack(spacing: 12) {
             Button(.workoutPreviewSave, action: onSave)
                 #if os(watchOS)
@@ -57,7 +59,7 @@ struct WorkoutPreviewButtonsView: View {
         }
     }
 
-    private var workoutCompletedButtonsView: some View {
+    var workoutCompletedButtonsView: some View {
         Button(.workoutPreviewSave, action: onSave)
             #if os(watchOS)
                 .tint(Color.swAccent)

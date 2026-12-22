@@ -3,8 +3,8 @@ import Foundation
 import Testing
 
 @MainActor
-@Suite("Сервис воспроизведения аудио")
-struct AudioPlayerServiceTests {
+@Suite("Менеджер воспроизведения аудио")
+struct AudioPlayerManagerTests {
     @Test("Метод play должен возвращать false до настройки звука")
     func playReturnsFalseBeforeSetup() {
         let manager = AudioPlayerManager()

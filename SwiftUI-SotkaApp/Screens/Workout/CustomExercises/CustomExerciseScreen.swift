@@ -31,8 +31,10 @@ struct CustomExerciseScreen: View {
         .scrollBounceBehavior(.basedOnSize)
         .trackScreen(.customExercise)
     }
+}
 
-    private var regularView: some View {
+private extension CustomExerciseScreen {
+    var regularView: some View {
         VStack(alignment: .leading, spacing: 20) {
             titleSectionView
             iconSectionView
@@ -55,7 +57,7 @@ struct CustomExerciseScreen: View {
         }
     }
 
-    private var titleSectionView: some View {
+    var titleSectionView: some View {
         VStack(alignment: .leading, spacing: 8) {
             makeSectionHeaderView("Exercise name")
             Text(exercise.name)
@@ -67,7 +69,7 @@ struct CustomExerciseScreen: View {
         .accessibilityValue(exercise.name)
     }
 
-    private var iconSectionView: some View {
+    var iconSectionView: some View {
         VStack(alignment: .leading, spacing: 8) {
             makeSectionHeaderView(String(localized: .icon))
             exercise.image
@@ -80,7 +82,7 @@ struct CustomExerciseScreen: View {
         .accessibilityLabel(.exerciseIcon)
     }
 
-    private var datesSectionView: some View {
+    var datesSectionView: some View {
         VStack(alignment: .leading, spacing: 12) {
             makeSectionHeaderView(String(localized: .dates))
             VStack(alignment: .leading, spacing: 8) {
@@ -91,9 +93,7 @@ struct CustomExerciseScreen: View {
         .accessibilityElement()
         .accessibilityLabel(.exerciseDates)
     }
-}
 
-private extension CustomExerciseScreen {
     func makeSectionHeaderView(_ title: String) -> some View {
         Text(title)
             .font(.headline)

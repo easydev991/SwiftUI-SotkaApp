@@ -24,9 +24,11 @@ struct DayActivityMenuView: View {
             }
         }
     }
+}
 
+private extension DayActivityMenuView {
     @ViewBuilder
-    private func makeActivityMenuContentView(_ activity: DayActivity) -> some View {
+    func makeActivityMenuContentView(_ activity: DayActivity) -> some View {
         if let currentActivityType = activity.activityType {
             if currentActivityType == .workout {
                 Button(.journalEdit) {

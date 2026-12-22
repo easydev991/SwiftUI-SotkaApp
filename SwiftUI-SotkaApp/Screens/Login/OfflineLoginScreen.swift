@@ -2,7 +2,7 @@ import SWDesignSystem
 import SwiftData
 import SwiftUI
 
-struct OfflineLoginView: View {
+struct OfflineLoginScreen: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(AuthHelperImp.self) private var authHelper
     @Environment(\.analyticsService) private var analytics
@@ -33,7 +33,7 @@ struct OfflineLoginView: View {
     }
 }
 
-private extension OfflineLoginView {
+private extension OfflineLoginScreen {
     var subtitleView: some View {
         VStack(spacing: 8) {
             Group {
@@ -111,7 +111,7 @@ private extension OfflineLoginView {
 #if DEBUG
 #Preview {
     NavigationStack {
-        OfflineLoginView(
+        OfflineLoginScreen(
             closeAction: {}
         )
         .padding()

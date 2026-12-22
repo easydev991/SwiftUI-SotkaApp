@@ -66,49 +66,6 @@ struct EditCustomExerciseScreen: View {
         .loadingOverlay(if: isSaving)
     }
 
-    private var exerciseNameSectionView: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(.exerciseName)
-                .font(.headline)
-                .foregroundStyle(.secondary)
-
-            TextField(String(localized: .enterExerciseName), text: $exerciseName)
-                .textFieldStyle(.roundedBorder)
-                .focused($isFirstFieldFocused)
-                .onAppear { isFirstFieldFocused = true }
-        }
-        .accessibilityElement()
-        .accessibilityLabel(.exerciseName)
-        .accessibilityValue(exerciseName)
-    }
-
-    private var iconSectionView: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text(.chooseIcon)
-                .font(.headline)
-                .foregroundStyle(.secondary)
-
-            LazyVGrid(
-                columns: [
-                    .init(
-                        .adaptive(minimum: 40),
-                        spacing: 16,
-                        alignment: .leading
-                    )
-                ],
-                spacing: 16
-            ) {
-                ForEach(
-                    ExerciseType.CustomType.allCases,
-                    id: \.rawValue,
-                    content: makeIconButtonView
-                )
-            }
-        }
-        .accessibilityElement()
-        .accessibilityLabel(.exerciseIcon)
-    }
-
     private var backButtonTitle: String {
         oldItem == nil
             ? String(localized: .close)
@@ -180,6 +137,49 @@ extension EditCustomExerciseScreen {
 }
 
 private extension EditCustomExerciseScreen {
+    var exerciseNameSectionView: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(.exerciseName)
+                .font(.headline)
+                .foregroundStyle(.secondary)
+
+            TextField(String(localized: .enterExerciseName), text: $exerciseName)
+                .textFieldStyle(.roundedBorder)
+                .focused($isFirstFieldFocused)
+                .onAppear { isFirstFieldFocused = true }
+        }
+        .accessibilityElement()
+        .accessibilityLabel(.exerciseName)
+        .accessibilityValue(exerciseName)
+    }
+
+    var iconSectionView: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text(.chooseIcon)
+                .font(.headline)
+                .foregroundStyle(.secondary)
+
+            LazyVGrid(
+                columns: [
+                    .init(
+                        .adaptive(minimum: 40),
+                        spacing: 16,
+                        alignment: .leading
+                    )
+                ],
+                spacing: 16
+            ) {
+                ForEach(
+                    ExerciseType.CustomType.allCases,
+                    id: \.rawValue,
+                    content: makeIconButtonView
+                )
+            }
+        }
+        .accessibilityElement()
+        .accessibilityLabel(.exerciseIcon)
+    }
+
     func makeIconButtonView(for customType: ExerciseType.CustomType) -> some View {
         let isSelected = selectedImageId == customType.rawValue
         return Button {

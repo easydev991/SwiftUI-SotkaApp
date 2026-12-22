@@ -95,7 +95,8 @@
 		67569A282EDD9BBA0078089C /* Exceptions for "SwiftUI-SotkaApp" folder in "SotkaWatch Watch App" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Extensions/CurrentDayEnvironmentKey.swift,
+				"Extensions/EnvironmentValues+CurrentDay.swift",
+				"Extensions/View+CurrentDay.swift",
 				Models/DayCalculator.swift,
 				Models/SWSharedModels/Constants.swift,
 				Models/SWSharedModels/RestTimeComponents.swift,

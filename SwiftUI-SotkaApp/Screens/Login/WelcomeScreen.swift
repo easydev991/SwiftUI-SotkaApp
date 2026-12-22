@@ -12,7 +12,7 @@ struct WelcomeScreen: View {
                 case .welcome:
                     welcomeView
                 case .offline:
-                    OfflineLoginView(closeAction: { destination = .welcome })
+                    OfflineLoginScreen(closeAction: { destination = .welcome })
                 }
             }
             .animation(.spring, value: destination)

@@ -1,12 +1,12 @@
 import Foundation
 
-enum InfopostExternalRouteDecision: Equatable {
-    case allow
-    case cancel
-    case openExternally(URL)
-}
-
 struct InfopostExternalURLRouter {
+    enum InfopostExternalRouteDecision: Equatable {
+        case allow
+        case cancel
+        case openExternally(URL)
+    }
+
     func decision(for requestURL: URL?) -> InfopostExternalRouteDecision {
         guard let requestURL,
               requestURL.scheme?.lowercased() == "sotka",

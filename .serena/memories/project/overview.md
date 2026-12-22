@@ -18,7 +18,7 @@ iOS fitness app (SotkaApp) for tracking 100-day workout programs. Supports iOS 1
 - Single-user data model
 
 ## Key Files
-- Entry: `SwiftUI-SotkaApp/SwiftUI_SotkaAppApp.swift`
+- Entry: `SwiftUI-SotkaApp/SwiftUISotkaApp.swift`
 - API Client: `SwiftUI-SotkaApp/Services/SWClient.swift`
 - Constants: `SwiftUI-SotkaApp/Models/SWSharedModels/Constants.swift`
 - Tests: `SwiftUI-SotkaAppTests/`

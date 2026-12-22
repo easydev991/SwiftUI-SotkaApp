@@ -236,14 +236,6 @@ final class AppSettings {
     }
 }
 
-enum NotificationError: Error, LocalizedError {
-    case denied
-
-    var errorDescription: String? {
-        String(localized: .errorNotificationPermission)
-    }
-}
-
 private extension AppSettings {
     enum Key: String {
         case appTheme

@@ -58,10 +58,3 @@ enum ImageProcessor {
         image.jpegData(compressionQuality: quality)
     }
 }
-
-private extension Logger {
-    static let imageProcessor = Logger(
-        subsystem: Bundle.main.bundleIdentifier ?? "SotkaApp",
-        category: String(describing: ImageProcessor.self)
-    )
-}

@@ -40,6 +40,15 @@ class BashGuardTests(unittest.TestCase):
     def test_make_other_target_passes(self) -> None:
         self.assertIsNone(decide("Bash", {"command": "make test_scripts"}))
 
+    def test_make_check_ios_passes(self) -> None:
+        # Контракт этапа 2 (swift-standards-adoption): make-цель check-ios с
+        # shell-xcodebuild внутри разрешена — bare xcodebuild остаётся
+        # запрещённым (test_xcodebuild_denied). Фиксирует текущее поведение
+        # guard от дрейфа.
+        self.assertIsNone(decide("Bash", {"command": "make check-ios"}))
+        self.assertIsNone(decide("Bash", {"command": "make -C . check-ios"}))
+        self.assertIsNone(decide("Bash", {"command": "make check-standards"}))
+
     def test_fastlane_screenshots_denied(self) -> None:
         self.assertEqual("deny", decision(decide("Bash", {"command": "fastlane screenshots"})))
 

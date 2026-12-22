@@ -297,36 +297,34 @@ private extension EditProgressScreen {
             logger.error("Ошибка сохранения прогресса: \(error)")
         }
     }
-}
 
-// MARK: - ProgressInputRow
+    struct ProgressInputRow: View {
+        let dataType: UserProgress.DataType
+        @Binding var value: String
+        let keyboardType: UIKeyboardType
+        let focus: FocusState<EditProgressScreen.FocusableField?>.Binding
+        let field: EditProgressScreen.FocusableField
 
-private struct ProgressInputRow: View {
-    let dataType: UserProgress.DataType
-    @Binding var value: String
-    let keyboardType: UIKeyboardType
-    let focus: FocusState<EditProgressScreen.FocusableField?>.Binding
-    let field: EditProgressScreen.FocusableField
-
-    var body: some View {
-        HStack(spacing: 12) {
-            dataType.icon
-                .resizable()
-                .scaledToFit()
-                .frame(width: 24, height: 24)
-                .foregroundStyle(.blue)
-            Text(dataType.localizedTitle)
-                .foregroundStyle(Color.swMainText)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            SWTextField(
-                placeholder: String(localized: .progressEditEnter),
-                text: $value,
-                isFocused: focus.wrappedValue == field,
-                inputValidation: dataType == .weight ? .decimalNumber : .integer
-            )
-            .keyboardType(keyboardType)
-            .frame(width: 100)
-            .focused(focus, equals: field)
+        var body: some View {
+            HStack(spacing: 12) {
+                dataType.icon
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 24, height: 24)
+                    .foregroundStyle(.blue)
+                Text(dataType.localizedTitle)
+                    .foregroundStyle(Color.swMainText)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                SWTextField(
+                    placeholder: String(localized: .progressEditEnter),
+                    text: $value,
+                    isFocused: focus.wrappedValue == field,
+                    inputValidation: dataType == .weight ? .decimalNumber : .integer
+                )
+                .keyboardType(keyboardType)
+                .frame(width: 100)
+                .focused(focus, equals: field)
+            }
         }
     }
 }

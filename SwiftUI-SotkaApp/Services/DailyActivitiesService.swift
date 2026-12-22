@@ -38,7 +38,7 @@ final class DailyActivitiesService {
         if let existingActivity = existingActivities.first(where: {
             $0.day == activity.day && $0.user?.id == user.id && !$0.shouldDelete
         }) {
-            let trainingsSnapshot = activity.trainings.map(\.trainingReplacementSnapshot)
+            let trainingsSnapshot = activity.trainings.map(TrainingReplacementSnapshot.init(training:))
             logger
                 .info(
                     "[createDailyActivity] Найдена существующая активность: день=\(existingActivity.day), старый count=\(existingActivity.count ?? -1), modifyDate=\(existingActivity.modifyDate)"
@@ -374,6 +374,13 @@ private extension DailyActivitiesService {
         let customTypeId: String?
         let sortOrder: Int?
 
+        init(training: DayActivityTraining) {
+            self.count = training.count
+            self.typeId = training.typeId
+            self.customTypeId = training.customTypeId
+            self.sortOrder = training.sortOrder
+        }
+
         var dayActivityTraining: DayActivityTraining {
             DayActivityTraining(
                 count: count,
@@ -382,16 +389,5 @@ private extension DailyActivitiesService {
                 sortOrder: sortOrder
             )
         }
-    }
-}
-
-private extension DayActivityTraining {
-    var trainingReplacementSnapshot: DailyActivitiesService.TrainingReplacementSnapshot {
-        .init(
-            count: count,
-            typeId: typeId,
-            customTypeId: customTypeId,
-            sortOrder: sortOrder
-        )
     }
 }

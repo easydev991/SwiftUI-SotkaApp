@@ -13,7 +13,7 @@
 ## Форматирование кода
 
 - Используем [SwiftFormat](https://github.com/nicklockwood/SwiftFormat) для форматирования кода
-- Правила форматирования перечислены в файле [.swiftformat](../.swiftformat)
+- Правила форматирования перечислены в файле [.swiftformat](../.swiftformat) (сгенерированная sync-копия канона my-tools — руками не править)
 - Все правила можно найти [тут](https://github.com/nicklockwood/SwiftFormat/blob/master/Rules.md)
 - Для запуска форматирования нужно в папке с проектом выполнить команду:
 
@@ -23,7 +23,7 @@ make format
 
 ### Проверки без правок файлов
 
-Команда `make check` запускает только проверки (ничего не правит): `swiftformat --lint`, `swiftlint lint --strict`, `markdownlint --dot "**/*.md"`, `python3 scripts/check_localization.py` и `make test_scripts`. Если какого-то инструмента нет, команда выведет напоминание запустить `make setup` и завершится с ошибкой.
+Команда `make check` запускает только проверки (ничего не правит): `swiftformat --lint`, `swiftlint lint --strict`, `markdownlint --dot "**/*.md"`, `python3 scripts/check_localization.py`, `make test_scripts`, `make check-standards` (стандарты Swift my-tools: структура типов, view-фрагменты, placement) и `make check-ios` (сборка схемы под симулятор + var→let аудит). Если какого-то инструмента нет, команда выведет подсказку (линтеры — «запусти make setup», my-tools — «установи my-tools (install.sh)») и завершится с ошибкой.
 
 ```shell
 make check
@@ -31,9 +31,9 @@ make check
 
 ### Как это работает
 
-1. `pre-commit` хук синхронизирует бейджи версий `Xcode/Swift/iOS` в `README.md`, проверяет застейдженные `*.swift` через `swiftlint --strict` и `swiftformat --lint`, а застейдженные `*.md` — через `markdownlint`
-2. `pre-push` хук проверяет форматирование Swift-кода (`swiftformat --lint .`), строгий линт всего репозитория (`swiftlint lint --strict`), Markdown-файлы (`markdownlint --dot`) и запускает тесты скриптов (`make test_scripts`)
-3. Отсутствие любого из инструментов в хуках — ошибка, а не пропуск проверки
+1. `pre-commit` хук синхронизирует бейджи версий `Xcode/Swift/iOS` в `README.md`, проверяет застейдженные `*.swift` через `swiftlint --strict`, `swiftformat --lint` и `check-swift-standards-for-petprojects --files`, а застейдженные `*.md` — через `markdownlint`
+2. `pre-push` хук проверяет форматирование Swift-кода (`swiftformat --lint .`), Markdown-файлы (`markdownlint --dot`), стандарты Swift по всему репо (`check-swift-standards-for-petprojects --repo .`) и запускает тесты скриптов (`make test_scripts`)
+3. Отсутствие линтера в хуках — ошибка, а не пропуск проверки; отсутствие my-tools (`check-swift-standards-for-petprojects`) — только предупреждение (публичные клоны остаются коммити́бельными)
 4. При нарушении правил форматирования git выдаст ошибку и подскажет команду для запуска `SwiftFormat`
 5. Запускаем команду в терминале и выполняется форматирование кода
 

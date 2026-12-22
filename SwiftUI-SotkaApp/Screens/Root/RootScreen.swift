@@ -35,8 +35,8 @@ struct RootScreen: View {
     }
 }
 
-extension RootScreen {
-    private enum Tab: CaseIterable {
+private extension RootScreen {
+    enum Tab: CaseIterable {
         case home
         case journal
         case progress
