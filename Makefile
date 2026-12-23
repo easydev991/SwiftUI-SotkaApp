@@ -326,7 +326,7 @@ update_swiftformat:
 		printf "$(GREEN)swiftformat уже самой свежей версии ($$INSTALLED_VER)$(RESET)\n"; \
 	fi
 
-## check: Запустить только проверки (ничего не правит): swiftformat --lint, swiftlint --strict, markdownlint, check_localization, тесты скриптов, стандарты my-tools, сборка + var→let
+## check: Запустить только проверки (ничего не правит): swiftformat --lint, swiftlint --strict, markdownlint, check_localization, тесты скриптов, стандарты my-tools, чистая Release-сборка + var→let и предупреждения компилятора
 check:
 	@if ! command -v swiftformat >/dev/null 2>&1 || ! command -v swiftlint >/dev/null 2>&1 || ! command -v markdownlint >/dev/null 2>&1; then \
 		printf "$(RED)Отсутствуют инструменты (swiftformat/swiftlint/markdownlint). Запусти make setup$(RESET)\n"; \
@@ -359,15 +359,17 @@ check-standards:
 	@printf "$(YELLOW)Стандарты Swift (check-swift-standards-for-petprojects --repo .)...$(RESET)\n"
 	@check-swift-standards-for-petprojects --repo .
 
-## check-ios: Сборка схемы SwiftUI-SotkaApp под iOS-симулятор (shell-xcodebuild, лог во временный каталог вне репо) + var→let по логу (my-tools)
+## check-ios: Чистая Release-сборка схемы SwiftUI-SotkaApp под iOS-симулятор (shell-xcodebuild, лог во временный каталог вне репо) + var→let и предупреждения компилятора по логу (my-tools)
+# Release — паритет с TestFlight; clean — полный лог: инкрементальная сборка
+# печатает диагностики только перекомпилированных файлов.
 check-ios:
-	@if ! command -v check-var-let-for-petprojects >/dev/null 2>&1; then \
-		printf "$(RED)check-var-let-for-petprojects не найден. Установи my-tools (install.sh)$(RESET)\n"; \
+	@if ! command -v check-var-let-for-petprojects >/dev/null 2>&1 || ! command -v check-compiler-warnings-for-petprojects >/dev/null 2>&1; then \
+		printf "$(RED)check-var-let-for-petprojects / check-compiler-warnings-for-petprojects не найдены. Установи my-tools (install.sh)$(RESET)\n"; \
 		exit 1; \
 	fi
-	@printf "$(YELLOW)Сборка SwiftUI-SotkaApp (xcodebuild, $(IOS_SIM_DEST)) — первый прогон может занять несколько минут...$(RESET)\n"; \
+	@printf "$(YELLOW)Чистая Release-сборка SwiftUI-SotkaApp (xcodebuild, $(IOS_SIM_DEST)) — может занять несколько минут...$(RESET)\n"; \
 	log_dir=$$(mktemp -d); log=$$log_dir/check-ios-build.log; \
-	if ! xcodebuild -project SwiftUI-SotkaApp.xcodeproj -scheme SwiftUI-SotkaApp -destination '$(IOS_SIM_DEST)' build >"$$log" 2>&1; then \
+	if ! xcodebuild -project SwiftUI-SotkaApp.xcodeproj -scheme SwiftUI-SotkaApp -configuration Release -destination '$(IOS_SIM_DEST)' clean build >"$$log" 2>&1; then \
 		printf "$(RED)Сборка не удалась. Последние строки лога:$(RESET)\n"; \
 		tail -n 40 "$$log"; \
 		rm -f "$$log"; rmdir "$$log_dir"; \
@@ -376,6 +378,11 @@ check-ios:
 	printf "$(GREEN)Сборка в порядке$(RESET)\n"; \
 	printf "$(YELLOW)var→let по логу сборки (check-var-let-for-petprojects)...$(RESET)\n"; \
 	if ! check-var-let-for-petprojects "$$log"; then \
+		rm -f "$$log"; rmdir "$$log_dir"; \
+		exit 1; \
+	fi; \
+	printf "$(YELLOW)Предупреждения компилятора по логу сборки (check-compiler-warnings-for-petprojects)...$(RESET)\n"; \
+	if ! check-compiler-warnings-for-petprojects "$$log"; then \
 		rm -f "$$log"; rmdir "$$log_dir"; \
 		exit 1; \
 	fi; \

@@ -23,7 +23,7 @@ make format
 
 ### Проверки без правок файлов
 
-Команда `make check` запускает только проверки (ничего не правит): `swiftformat --lint`, `swiftlint lint --strict`, `markdownlint --dot "**/*.md"`, `python3 scripts/check_localization.py`, `make test_scripts`, `make check-standards` (стандарты Swift my-tools: структура типов, view-фрагменты, placement) и `make check-ios` (сборка схемы под симулятор + var→let аудит). Если какого-то инструмента нет, команда выведет подсказку (линтеры — «запусти make setup», my-tools — «установи my-tools (install.sh)») и завершится с ошибкой.
+Команда `make check` запускает только проверки (ничего не правит): `swiftformat --lint`, `swiftlint lint --strict`, `markdownlint --dot "**/*.md"`, `python3 scripts/check_localization.py`, `make test_scripts`, `make check-standards` (стандарты Swift my-tools: структура типов, view-фрагменты, placement) и `make check-ios` (чистая Release-сборка схемы под симулятор + var→let аудит + гейт предупреждений компилятора). Если какого-то инструмента нет, команда выведет подсказку (линтеры — «запусти make setup», my-tools — «установи my-tools (install.sh)») и завершится с ошибкой.
 
 ```shell
 make check
