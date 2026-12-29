@@ -1,4 +1,5 @@
-# Автоматически генерируемые файлы
+# Markdown вне линта: генерируемые сборкой, вендорные и служебные файлы —
+# осмысленной документации в них нет.
 fastlane/README.md
 
 # Xcode и build файлы
@@ -6,16 +7,27 @@ fastlane/README.md
 **/DerivedData/**/*.md
 **/Durations/**/*.md
 
-# iOS системные файлы
+# Gradle и build файлы
+**/.gradle/**/*.md
+**/buildSrc/**/*.md
+**/app/build/**/*.md
+
+# Системные файлы
 **/.externalNativeBuild/**/*.md
+**/.cxx/**/*.md
 **/captures/**/*.md
+
+# OpenSpec delta-спеки: заголовок "#Delta:<capability>" — обязательный
+# синтаксис openspec-валидатора, правило MD018 к нему неприменимо
+# (** — покрывает и openspec/changes/archive/<change>/specs/**)
+openspec/changes/**/specs/**
 
 # Временные файлы
 **/tmp/**/*.md
 **/temp/**/*.md
 
 # Навыки openspec поставляются CLI и перезаписываются `openspec update`
-.agents/skills/openspec-*/
+.agents/skills/openspec*/
 
 # Содержимое .opencode игнорируется его собственным .opencode/.gitignore (вендорские node_modules и lock-файлы)
 .opencode/

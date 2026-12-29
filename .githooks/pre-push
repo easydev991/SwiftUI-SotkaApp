@@ -1,59 +1,198 @@
 #!/bin/sh
-export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+# Канонический pre-push хук pet-репозиториев (my-tools). Копируется в
+# <репо>/.githooks/pre-push командой sync-githooks-for-petprojects; правки —
+# только здесь. Пер-репо различия — override-файлы
+# configs/githooks/pre-push-overrides/<Репо>.sh: их секции вставляются sync'ом
+# по якорям «# my-tools:anchor:<имя>» (vars — сразу после строки якоря,
+# eof — в конец файла).
+#
+# Гейты включаются типом файлов диапазона push, а не безусловно:
+# swift-проверки — при *.swift (swiftlint --strict и swiftformat --lint
+# по $swift_root, check-swift-standards --repo), markdownlint — при *.md,
+# make "$scripts_target" — при scripts//Makefile и существовании таргета
+# (проба make -n). Прямые инструменты обязательны: отсутствие — ошибка,
+# push не продолжается; check-swift-standards (my-tools) — с guard:
+# предупреждение и пропуск. PATH дополняется brew-путями: GUI-клиент
+# запускает хук со своим PATH, где brew-инструмент может быть не виден.
+set -u
 
-# Строгий линт Swift-кода перед push
-if ! command -v swiftlint >/dev/null 2>&1; then
-  echo "Ошибка: swiftlint не найден. Запусти make setup (brew install swiftlint)." >&2
-  exit 1
-fi
-echo "Строгий линт Swift-кода..."
-if ! swiftlint lint --strict --quiet; then
-  echo "Ошибка: swiftlint --strict нашёл нарушения. Исправь их и закоммить снова." >&2
-  exit 1
-fi
-echo "Строгий линт в порядке."
-
-# Проверка форматирования Swift-кода перед push
-if ! command -v swiftformat >/dev/null 2>&1; then
-  echo "Ошибка: swiftformat не найден. Запусти make setup (brew install swiftformat)." >&2
-  exit 1
-fi
-echo "Проверка форматирования Swift-кода..."
-if ! swiftformat --lint .; then
-  echo "Ошибка: Код не отформатирован. Запустите 'make format' для исправления." >&2
-  exit 1
-fi
-echo "Форматирование Swift-кода в порядке."
-
-# Проверка Markdown-файлов перед push
-if ! command -v markdownlint >/dev/null 2>&1; then
-  echo "Ошибка: markdownlint не найден. Запусти make setup (npm install -g markdownlint-cli)." >&2
-  exit 1
-fi
-echo "Проверка Markdown-файлов..."
-if ! markdownlint --dot "**/*.md"; then
-  echo "Ошибка: markdownlint нашёл нарушения. Запустите 'make format' для исправления." >&2
-  exit 1
-fi
-echo "Markdown-файлы в порядке."
-
-# Быстрая проверка стандартов Swift (my-tools, repo-wide, без сборки) — та же
-# команда, что в Stop/opencode-слоях. Guard command -v: без my-tools —
-# предупреждение в stderr, push не блокируется; деградация касается только
-# команды my-tools, прямые гейты выше — ошибки, не пропуски.
-if command -v check-swift-standards-for-petprojects >/dev/null 2>&1; then
-  echo "Проверка стандартов Swift (my-tools)..."
-  if ! check-swift-standards-for-petprojects --repo .; then
-    echo "Ошибка: check-swift-standards-for-petprojects нашёл нарушения стандартов. Исправь их и запушь снова." >&2
-    exit 1
-  fi
-  echo "Стандарты Swift в порядке."
-else
-  echo "Предупреждение: check-swift-standards-for-petprojects не найден. Установи my-tools (install.sh) — проверка стандартов пропущена." >&2
+# Brew-пути в начало PATH.
+# MY_TOOLS_HOOK_NO_BREW_PATH=1 отключает дополнение: bats-тесты гейтов гоняют
+# хук со стабами на PATH, а brew-пути абсолютны и перекрыли бы стабы
+# (и стаб-кейсы, и guard-тесты «инструмента нет»).
+if [ "${MY_TOOLS_HOOK_NO_BREW_PATH-}" != "1" ]; then
+	export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 fi
 
-# Тесты python-скриптов хуков (быстрые, <1 c)
-if ! make test_scripts; then
-  echo "Ошибка: тесты скриптов не прошли. Запусти make test_scripts для деталей." >&2
-  exit 1
+# Переменные канона. Дефолты ДО якоря: override вставляется сразу после строки
+# якоря и переопределяет их; якорь до дефолтов сделал бы override мёртвым —
+# канон молча переприсвоил бы переменные.
+swift_root=.
+scripts_target=test_scripts
+# my-tools:anchor:vars
+
+# Резолвер диапазона push. stdin pre-push — строки «local_ref local_sha
+# remote_ref remote_sha»; заданные env PUSH_FROM/PUSH_TO (ручной прогон)
+# заменяют чтение stdin. Удаление ветки (local_sha из нулей) — гейтов нет,
+# exit 0; несколько refs — любой delete даёт exit 0, иначе побеждает
+# последний не-delete ref. Первый push новой ветки (remote_sha из нулей) —
+# PUSH_FROM не задаётся, база ниже по fallback, PUSH_TO — local_sha.
+if [ -z "${PUSH_FROM-}" ]; then
+	while read -r _local_ref local_sha _remote_ref remote_sha; do
+		if printf '%s\n' "$local_sha" | grep -qv '[^0]'; then
+			exit 0
+		fi
+		if printf '%s\n' "$remote_sha" | grep -q '[^0]'; then
+			PUSH_FROM="$remote_sha"
+			PUSH_TO="$local_sha"
+		else
+			PUSH_FROM=
+			PUSH_TO="$local_sha"
+		fi
+	done
 fi
+
+# База диапазона: PUSH_FROM, иначе fallback @{u} → origin/main → main.
+# Базы нет или диапазон пуст — гейтов не нужно, push не роняем.
+base="${PUSH_FROM-}"
+if [ -z "$base" ]; then
+	base=$(git rev-parse --abbrev-ref '@{u}' 2>/dev/null)
+	if [ -z "$base" ]; then
+		if git rev-parse --verify -q origin/main >/dev/null 2>&1; then
+			base=origin/main
+		elif git rev-parse --verify -q main >/dev/null 2>&1; then
+			base=main
+		fi
+	fi
+fi
+head="${PUSH_TO:-HEAD}"
+if [ -z "$base" ]; then
+	echo "pre-push: база диапазона не найдена (@{u}, origin/main, main) — проверки пропущены." >&2
+	exit 0
+fi
+mb=$(git merge-base "$base" "$head" 2>/dev/null) || mb=
+if [ -z "$mb" ]; then
+	echo "pre-push: merge-base для $base..$head не найден — проверки пропущены." >&2
+	exit 0
+fi
+changed_files=$(git diff --name-only "$mb" "$head")
+if [ -z "$changed_files" ]; then
+	echo "pre-push: диапазон $base..$head пуст — проверки пропущены." >&2
+	exit 0
+fi
+# То же без удалений: гейт тестов скриптов смотрит на него — удаление файла
+# не меняет логику оставшихся.
+changed_files_kept=$(git diff --name-only --diff-filter=d "$mb" "$head")
+
+# Swift-гейты: только при *.swift в диапазоне.
+if printf '%s\n' "$changed_files" | grep -q '\.swift$'; then
+	if ! command -v swiftlint >/dev/null 2>&1; then
+		echo "Ошибка: swiftlint не найден — установи его (brew install swiftlint) и повтори push." >&2
+		exit 1
+	fi
+	echo "Проверка идиоматики Swift-кода (swiftlint --strict)..."
+	if ! swiftlint lint --strict --quiet "$swift_root"; then
+		echo "Ошибка: swiftlint --strict нашёл нарушения или предупреждения. Исправь их и закоммить снова." >&2
+		exit 1
+	fi
+	if ! command -v swiftformat >/dev/null 2>&1; then
+		echo "Ошибка: swiftformat не найден — установи его (brew install swiftformat) и повтори push." >&2
+		exit 1
+	fi
+	echo "Проверка форматирования Swift-кода..."
+	if ! swiftformat --lint "$swift_root"; then
+		echo "Ошибка: Swift-код не отформатирован. Запусти форматирование и закоммить снова." >&2
+		exit 1
+	fi
+	# check-swift-standards — не прямой инструмент: без my-tools предупреждение
+	# и пропуск, push продолжается (публичные клоны).
+	if command -v check-swift-standards-for-petprojects >/dev/null 2>&1; then
+		echo "Проверка стандартов Swift-кода (check-swift-standards)..."
+		if ! check-swift-standards-for-petprojects --repo "$swift_root"; then
+			echo "Ошибка: check-swift-standards нашёл нарушения структуры/размещения (список выше)." >&2
+			exit 1
+		fi
+	else
+		echo "Предупреждение: check-swift-standards-for-petprojects не найден (my-tools не установлен) — проверка стандартов пропущена." >&2
+	fi
+fi
+
+# Markdown-гейт: только при *.md в диапазоне.
+if printf '%s\n' "$changed_files" | grep -q '\.md$'; then
+	if ! command -v markdownlint >/dev/null 2>&1; then
+		echo "Ошибка: markdownlint не найден — установи его (npm install -g markdownlint-cli) и повтори push." >&2
+		exit 1
+	fi
+	echo "Проверка Markdown-файлов..."
+	if ! markdownlint --dot '**/*.md'; then
+		echo "Ошибка: markdownlint нашёл нарушения. Исправь их и закоммить снова." >&2
+		exit 1
+	fi
+fi
+
+# Тесты скриптов: при scripts//Makefile в диапазоне и существовании таргета.
+# make обязателен, как остальные прямые инструменты гейтов: без него проба
+# ниже молча превратилась бы в «цели нет». Проба make -n различает «нет
+# цели» (пропуск) от другой ошибки Makefile (ошибка пуша, не тихий пропуск).
+#
+# Тесты создают собственные репо во временных каталогах, поэтому состояние
+# git клиента пуша им чужое — и не передаётся в make:
+# - всё GIT_* снимается, кроме GIT_AUTHOR_*/GIT_COMMITTER_* (их тесты
+#   задают сами); состав переменных зависит от клиента, поэтому белый список;
+# - git берётся полный: у клиентского может не быть нужных субкоманд
+#   (у бандла GitHub Desktop нет git-subtree). Если текущий git в PATH без
+#   subtree, первым ставится exec-path полного (/usr/bin, затем brew) — в нём
+#   только git и субкоманды, остальные инструменты не перекрываются.
+# git --exec-path читает GIT_EXEC_PATH из окружения, поэтому проверки и
+# подстановка идут с ним снятым. Подстановка — после резолвера диапазона,
+# на git-вызовы самого хука не влияет.
+script_env="env"
+for _git_var in $(env | sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do
+	case "$_git_var" in
+		GIT_AUTHOR_* | GIT_COMMITTER_*) ;;
+		*) script_env="$script_env -u $_git_var" ;;
+	esac
+done
+unset _git_var
+_git_cur="$(command -v git 2>/dev/null)"
+_git_has_subtree() {
+	[ -n "${1:-}" ] && [ -x "$1" ] && [ -e "$(env -u GIT_EXEC_PATH "$1" --exec-path 2>/dev/null)/git-subtree" ]
+}
+if ! _git_has_subtree "$_git_cur"; then
+	for _git_bin in /usr/bin/git /opt/homebrew/bin/git /usr/local/bin/git; do
+		if _git_has_subtree "$_git_bin"; then
+			PATH="$(env -u GIT_EXEC_PATH "$_git_bin" --exec-path):$PATH"
+			export PATH
+			break
+		fi
+	done
+fi
+unset -f _git_has_subtree
+unset _git_cur _git_bin
+if printf '%s\n' "$changed_files" | grep -Eq '^scripts/|^Makefile$'; then
+	if ! printf '%s\n' "$changed_files_kept" | grep -Eq '^scripts/|^Makefile$'; then
+		echo "В push только удаления в scripts/ — тесты скриптов пропущены."
+	else
+		if ! command -v make >/dev/null 2>&1; then
+			echo "Ошибка: make не найден в PATH." >&2
+			exit 1
+		fi
+		if $script_env make -n "$scripts_target" >/dev/null 2>&1; then
+			echo "Запуск тестов скриптов (make $scripts_target)..."
+			if ! $script_env make "$scripts_target"; then
+				echo "Ошибка: make $scripts_target не прошёл. Запусти make $scripts_target для деталей." >&2
+				exit 1
+			fi
+		elif $script_env make -n "$scripts_target" 2>&1 | grep -q "No rule to make target"; then
+			echo "Цели make $scripts_target нет — тесты скриптов пропущены."
+		else
+			echo "Ошибка: make -n $scripts_target упал не на «нет цели» — проверь Makefile." >&2
+			exit 1
+		fi
+	fi
+fi
+
+# Все range-гейты прошли; eof-секция override дописывается ниже — последний
+# оператор не exit, чтобы она оставалась достижимой.
+:
+# my-tools:anchor:eof

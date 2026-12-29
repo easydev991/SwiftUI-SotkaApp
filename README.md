@@ -19,7 +19,7 @@
 ## Git hooks
 
 - `make setup_hook` подключает git-хуки из версионированной папки `.githooks` (git `core.hooksPath`): `pre-commit`, `pre-push`, `pre-commit-readme-versions`.
-- `pre-commit` обновляет бейджи версий в этом README и гейтит застейдженные файлы: `*.swift` — swiftlint (`--strict`), swiftformat и проверка стандартов my-tools; `*.md` — markdownlint. `pre-push` прогоняет swiftformat, markdownlint, тесты скриптов и проверку стандартов по всему репо; без my-tools проверка стандартов — предупреждение (детали — в [AGENTS.md](AGENTS.md)).
+- `pre-commit` обновляет бейджи версий в этом README и гейтит застейдженные файлы: `*.swift` — swiftlint (`--strict`), swiftformat и проверка стандартов my-tools; `*.md` — markdownlint. `pre-push` гейтит по диапазону push: `*.swift` — swiftlint, swiftformat и стандарты my-tools; `*.md` — markdownlint; `scripts/`/`Makefile` — тесты скриптов; без my-tools проверка стандартов — предупреждение (детали — в [AGENTS.md](AGENTS.md)).
 - Для ручного обновления бейджей: `make update_readme_versions`.
 
 ## Скриншоты
